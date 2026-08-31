@@ -1,0 +1,206 @@
+/* Wild Sanctuary — shared behaviour.
+   Three jobs: reveal on scroll, donation preset selection, and making the
+   consultation form actually send something. No build step, no dependencies. */
+(function () {
+  'use strict';
+
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* --- Reveal ----------------------------------------------------------- */
+  function reveal() {
+    var targets = document.querySelectorAll('.rise, .scale-col');
+    if (!targets.length) return;
+
+    if (reduceMotion || !('IntersectionObserver' in window)) {
+      targets.forEach(function (el) { el.classList.add('seen'); });
+      return;
+    }
+
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add('seen');
+        io.unobserve(entry.target);
+      });
+    }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+
+    targets.forEach(function (el) { io.observe(el); });
+  }
+
+  /* --- Giving -----------------------------------------------------------
+     Presets behave as a single-choice group, and submitting hands the chosen
+     amount to the visitor's mail client. There is no payment processor yet,
+     and the form says so rather than pretending. */
+  function giving() {
+    var buttons = Array.prototype.slice.call(document.querySelectorAll('.gift'));
+    if (!buttons.length) return;
+
+    var custom = document.getElementById('gift-custom');
+    var form = document.querySelector('[data-give]');
+    var status = form ? form.querySelector('.form-status') : null;
+
+    buttons.forEach(function (button) {
+      button.addEventListener('click', function () {
+        buttons.forEach(function (b) {
+          b.setAttribute('aria-pressed', String(b === button));
+        });
+        if (custom) custom.value = '';
+      });
+    });
+
+    /* Typing a custom amount clears the presets — one amount at a time. */
+    if (custom) {
+      custom.addEventListener('input', function () {
+        if (custom.value.trim() === '') return;
+        buttons.forEach(function (b) { b.setAttribute('aria-pressed', 'false'); });
+      });
+    }
+
+    function chosenAmount() {
+      if (custom && custom.value.trim() !== '') {
+        return custom.value.trim().replace(/^\$/, '');
+      }
+      var pressed = buttons.filter(function (b) {
+        return b.getAttribute('aria-pressed') === 'true';
+      })[0];
+      return pressed ? pressed.getAttribute('data-amount') : '';
+    }
+
+    if (!form) return;
+
+    form.addEventListener('submit', function (event) {
+      event.preventDefault();
+
+      var amount = chosenAmount();
+      if (!amount) {
+        if (status) status.textContent = 'Choose an amount, or enter your own, and we will take it from there.';
+        if (buttons[0]) buttons[0].focus();
+        return;
+      }
+
+      var subject = 'Wild Sanctuary — a gift of $' + amount;
+      var body = 'I would like to give $' + amount + ' toward reaching the land.\n\n' +
+        'Please tell me how to send it.\n';
+
+      window.location.href = form.getAttribute('data-give') +
+        '?subject=' + encodeURIComponent(subject) +
+        '&body=' + encodeURIComponent(body);
+
+      if (status) {
+        status.textContent = 'Your email app should open with a $' + amount +
+          ' gift ready to send. If it does not, call +1 704-771-9093.';
+      }
+    });
+  }
+
+  /* --- Consultation form ------------------------------------------------
+     There is no backend yet. Rather than post into a void, hand the message
+     to the visitor's mail client already filled in, and say so plainly. */
+  function contactForm() {
+    var form = document.querySelector('[data-mailto]');
+    if (!form) return;
+
+    var status = form.querySelector('.form-status');
+
+    form.addEventListener('submit', function (event) {
+      event.preventDefault();
+
+      if (!form.reportValidity()) {
+        var firstInvalid = form.querySelector(':invalid');
+        if (firstInvalid) firstInvalid.focus();
+        return;
+      }
+
+      var data = new FormData(form);
+      var name = (data.get('name') || '').toString().trim();
+      var email = (data.get('email') || '').toString().trim();
+      var topic = (data.get('topic') || '').toString().trim();
+      var message = (data.get('message') || '').toString().trim();
+
+      var subject = topic ? 'Wild Sanctuary — ' + topic : 'Wild Sanctuary enquiry';
+      var body = [
+        name ? 'From: ' + name : '',
+        email ? 'Email: ' + email : '',
+        topic ? 'About: ' + topic : '',
+        '',
+        message
+      ].filter(Boolean).join('\n');
+
+      window.location.href = form.getAttribute('data-mailto') +
+        '?subject=' + encodeURIComponent(subject) +
+        '&body=' + encodeURIComponent(body);
+
+      if (status) {
+        status.textContent =
+          'Your email app should open with this message ready to send. ' +
+          'If it does not, call +1 704-771-9093 or write to guide@wildsanctuary.love.';
+      }
+    });
+  }
+
+  /* --- Nav ---------------------------------------------------------------
+     The bar is transparent over the page head so the photograph reaches the
+     top edge. Below the head it can sit over litter, cream, moss or humus, and
+     no single text colour is legible on all four — so it goes solid. */
+  function stickyNav() {
+    var root = document.documentElement;
+    function onScroll() { root.classList.toggle('is-scrolled', window.scrollY > 40); }
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+  }
+
+  /* --- Mobile menu -------------------------------------------------------
+     Below 768px the nav links leave the bar and become a full-screen overlay.
+     All the motion is in CSS; this only owns the open/closed state, the scroll
+     lock, and the ways out of it. */
+  function mobileMenu() {
+    var toggle = document.querySelector('.nav-toggle');
+    var menu = document.getElementById('nav-menu');
+    if (!toggle || !menu) return;
+
+    var root = document.documentElement;
+    /* Everything the overlay covers. Without this a keyboard user tabs straight
+       off the last menu link and into page content they cannot see. */
+    var behind = [document.getElementById('main'), document.querySelector('.footer')]
+      .filter(Boolean);
+
+    function setOpen(open) {
+      root.classList.toggle('is-menu-open', open);
+      toggle.setAttribute('aria-expanded', String(open));
+      /* The overlay covers the viewport; letting the page scroll behind it
+         means closing the menu drops you somewhere you did not choose. */
+      document.body.style.overflow = open ? 'hidden' : '';
+      behind.forEach(function (el) { el.inert = open; });
+    }
+
+    function isOpen() { return toggle.getAttribute('aria-expanded') === 'true'; }
+
+    toggle.addEventListener('click', function () { setOpen(!isOpen()); });
+
+    /* Same-page anchors would otherwise leave the overlay covering the target */
+    menu.addEventListener('click', function (event) {
+      if (event.target.closest('a')) setOpen(false);
+    });
+
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape' && isOpen()) {
+        setOpen(false);
+        toggle.focus();
+      }
+    });
+
+    /* Crossing back above the breakpoint leaves the links in the bar but the
+       scroll lock still applied, so release it on resize. */
+    window.matchMedia('(min-width: 768px)').addEventListener('change', function (event) {
+      if (event.matches && isOpen()) setOpen(false);
+    });
+  }
+
+  function init() { reveal(); giving(); contactForm(); stickyNav(); mobileMenu(); }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', init);
+  } else {
+    init();
+  }
+}());

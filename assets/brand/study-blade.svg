@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" role="img" aria-label="blade">
+    <g transform="translate(500 500) scale(1.27) translate(-500 -520)" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M 500 830 C 678 693.57 626.28 397.69 420 210 C 342.69 434.29 369.76 733.35 500 830 Z" stroke="#34432B" stroke-width="13"/>
+      <path d="M 500 830 C 497.92 641.17 470.72 430.37 450.49 344.74" stroke="#34432B" stroke-width="8.06"/>
+      <path d="M 503.03 690.94 Q 535.63 576.41 544.66 445.44" stroke="#34432B" stroke-width="5.72"/>
+      <path d="M 503.03 690.94 Q 439.88 588.76 387.41 465.73" stroke="#34432B" stroke-width="5.72"/>
+      <path d="M 489.7 587.6 Q 527.64 495.96 528.9 393.73" stroke="#34432B" stroke-width="5.72"/>
+      <path d="M 489.7 587.6 Q 427.53 508.87 388.19 411.89" stroke="#34432B" stroke-width="5.72"/>
+      <path d="M 476.36 484.27 Q 512.13 416.48 508.2 342.66" stroke="#34432B" stroke-width="5.72"/>
+      <path d="M 476.36 484.27 Q 421.59 428.16 393.16 357.5" stroke="#34432B" stroke-width="5.72"/>
+      <path d="M 463.03 380.94 Q 489.5 337.92 482.95 292.17" stroke="#34432B" stroke-width="5.72"/>
+      <path d="M 463.03 380.94 Q 421.69 346.67 402.01 302.61" stroke="#34432B" stroke-width="5.72"/>
+    </g>
+</svg>
