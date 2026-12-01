@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Experience — Wild Sanctuary</title>
+    <meta name="description" content="A sanctuary for the living, too" />
+
+    <meta property="og:title" content="Experience — Wild Sanctuary" />
+    <meta property="og:description" content="A sanctuary for the living, too" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Wild Sanctuary" />
+    <meta name="theme-color" content="#241F19" />
+
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23241F19'/%3E%3Ccircle cx='16' cy='11' r='4.6' fill='%239BAF88'/%3E%3Cg stroke='%23B5762A' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M6 20h20'/%3E%3Cpath d='M6 25h20'/%3E%3C/g%3E%3C/svg%3E"
+    />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@1,400&family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..600,0..100,0..1;1,9..144,300..600,0..100,0..1&family=Geist+Mono:wght@400..500&family=Italiana&family=Source+Sans+3:ital,wght@0,300..700;1,400&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/styles.css" />
+
+    <!-- Sets the flag that gates .rise's opacity: 0 start state. Inline and
+       render-blocking on purpose: if the scroll reveals were hidden by default
+       with no script running, every .rise block on the page would stay
+       invisible. Nothing else may depend on this class. -->
+    <script>
+      document.documentElement.classList.add('js');
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to main content</a>
+
+    <header class="nav">
+      <div class="nav-inner">
+        <a class="nav-logo" href="index.html">Wild Sanctuary</a>
+        <!-- Hidden above 767px; below it this is the only way into the menu. -->
+        <button
+          class="nav-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="nav-menu"
+        >
+          <span class="nav-bars" aria-hidden="true"></span>
+          <span class="nav-toggle-text" data-label="open">Menu</span>
+          <span class="nav-toggle-text" data-label="close">Close</span>
+        </button>
+        <nav id="nav-menu" aria-label="Main">
+          <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li>
+              <a href="experience.html" aria-current="page">Experience</a>
+            </li>
+            <li><a href="support.html">Support Us</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="pagehead" aria-labelledby="page-title">
+        <div
+          class="pagehead-media"
+          aria-hidden="true"
+          style="
+            background-image: url('assets/photos/trails/green-woodland-path.jpg');
+          "
+        ></div>
+        <div class="wrap">
+          <p class="eyebrow">Experience</p>
+          <h1 id="page-title">A sanctuary for the living, too</h1>
+        </div>
+      </section>
+      <section
+        class="band band--litter"
+        id="availability"
+        aria-labelledby="availability-title"
+      >
+        <div class="wrap">
+          <div class="head">
+            <p class="eyebrow">Growing the sanctuary</p>
+            <h2 id="availability-title">Help shape what comes next</h2>
+          </div>
+          <p class="lead">
+            We are gathering land, resources, and community. Visits, stays,
+            events, and memberships below describe our plans for the future.
+            Join the conversation while we bring them to life.
+          </p>
+        </div>
+      </section>
+      <section class="band band--paper" aria-labelledby="land-title">
+        <div class="wrap">
+          <div class="head rise">
+            <p class="eyebrow">Our Community</p>
+            <h2 id="land-title">A sanctuary for the living, too</h2>
+            <p class="lead">
+              Our vision: a place to walk, learn, grieve, and gather — long
+              before you return to it.
+            </p>
+          </div>
+          <div class="grid grid--3">
+            <a class="tile rise card-link" href="#visit"
+              ><h3>Trails</h3>
+              <p>
+                Walking paths through the Forest, open to families visiting
+                their people.
+              </p>
+            </a>
+            <a class="tile rise rise--1 card-link" href="#visit"
+              ><h3>Edible gardens</h3>
+              <p>
+                Permaculture beds and food forest plantings, tended alongside
+                the memorial groves.
+              </p>
+            </a>
+            <a class="tile rise rise--2 card-link" href="#stay"
+              ><h3>Grief tending stay</h3>
+              <p>
+                Natural housing on the land, so a family can stay close in the
+                days that matter most.
+              </p>
+            </a>
+            <a class="tile rise card-link" href="#visit"
+              ><h3>Education programs</h3>
+              <p>
+                Death literacy, natural burial, permaculture, and land
+                stewardship — taught where it happens.
+              </p>
+            </a>
+            <a class="tile rise rise--1 card-link" href="#events"
+              ><h3>Events &amp; ceremony</h3>
+              <p>
+                Seasonal gatherings, ceremony, and celebrations of life held on
+                the grounds.
+              </p>
+            </a>
+            <a class="tile rise rise--2 card-link" href="#events"
+              ><h3>Retreats</h3>
+              <p>
+                Space to reconnect through rest, reflection, and shared
+                practice.
+              </p>
+            </a>
+          </div>
+        </div>
+      </section>
+      <nav class="section-nav wrap" aria-label="Experience sections">
+        <a href="#visit">Visit & memberships</a
+        ><a href="#volunteer">Volunteer</a><a href="#stay">Book your stay</a
+        ><a href="#events">Host your event</a>
+      </nav>
+      <section
+        class="band band--paper"
+        id="visit"
+        aria-labelledby="visit-title"
+      >
+        <div class="wrap">
+          <div class="head">
+            <p class="eyebrow">Visit & Memberships</p>
+            <h2 id="visit-title">A place to return, throughout life</h2>
+          </div>
+          <p class="lead">
+            Walk the trails, spend time in the gardens, join community events,
+            and learn on the land.
+          </p>
+          <p class="availability">
+            Planned annual memberships — registration is not open yet.
+          </p>
+          <div class="grid grid--3">
+            <div class="tile">
+              <h3>Individual</h3>
+              <p class="membership-price">$45 <span>/ year</span></p>
+              <p>One individual</p>
+            </div>
+            <div class="tile">
+              <h3>Two people</h3>
+              <p class="membership-price">$63 <span>/ year</span></p>
+              <p>Two individuals</p>
+            </div>
+            <div class="tile">
+              <h3>Family</h3>
+              <p class="membership-price">$81 <span>/ year</span></p>
+              <p>A family membership</p>
+            </div>
+          </div>
+          <div class="prose stack-top">
+            <p>
+              Individual membership is planned to be included when you choose to
+              return to the Earth in our Friends and Family Forest.
+            </p>
+            <p>
+              Our intended visiting hours are sunrise to sunset, year-round,
+              except for event closures. Opening dates, parking information, and
+              a community calendar will be shared when the land is ready.
+            </p>
+          </div>
+          <div class="btn-row stack-top">
+            <a
+              class="btn btn--ground"
+              href="mailto:guide@wildsanctuary.love?subject=Membership%20interest"
+              >Ask about membership</a
+            ><a class="btn btn--line" href="support.html"
+              >Support the sanctuary</a
+            >
+          </div>
+        </div>
+      </section>
+      <section
+        class="band band--humus"
+        id="volunteer"
+        aria-labelledby="volunteer-title"
+      >
+        <div class="wrap">
+          <div class="head">
+            <p class="eyebrow">Volunteer Opportunities</p>
+            <h2 id="volunteer-title">Bring your time, care, and gifts</h2>
+          </div>
+          <p>
+            Whether you hope to come once or on a consistent basis, you are
+            welcome. We will host volunteer days for specific projects as the
+            sanctuary takes shape.
+          </p>
+          <p>
+            Work trades may be available when we have space and an aligned
+            opportunity. Reach out to tell us about yourself.
+          </p>
+          <div class="btn-row stack-top">
+            <a
+              class="btn btn--sand"
+              href="mailto:guide@wildsanctuary.love?subject=Volunteer%20interest"
+              >Join the volunteer interest list</a
+            ><a
+              class="btn btn--ghost"
+              href="mailto:guide@wildsanctuary.love?subject=Work%20trade%20interest"
+              >Ask about work trade</a
+            >
+          </div>
+        </div>
+      </section>
+      <section class="band band--litter" id="stay" aria-labelledby="stay-title">
+        <div class="wrap">
+          <div class="head">
+            <p class="eyebrow">Book Your Stay</p>
+            <h2 id="stay-title">Room to rest and reconnect</h2>
+          </div>
+          <p>
+            Whether you desire to stay amongst the sanctuary to disconnect,
+            reconnect, or tend your grief, you are welcome in our vision.
+          </p>
+          <p>
+            Stays are planned for the future. We will share photographs,
+            accommodation details, and booking availability as the land and
+            housing become ready.
+          </p>
+          <a
+            class="btn btn--ground"
+            href="mailto:guide@wildsanctuary.love?subject=Future%20stay%20inquiry"
+            >Ask about future stays</a
+          >
+        </div>
+      </section>
+      <section
+        class="band band--paper"
+        id="events"
+        aria-labelledby="events-title"
+      >
+        <div class="wrap">
+          <div class="head">
+            <p class="eyebrow">Host Your Event</p>
+            <h2 id="events-title">A setting for life’s transitions</h2>
+          </div>
+          <p>
+            Life is full of transitions and celebrations. We would love to be a
+            special place for a reunion, wedding, celebration of life, retreat,
+            workshop, or something in between.
+          </p>
+          <p>
+            Event hosting is planned for the future. Reach out to share what you
+            have in mind and discuss possibilities, pricing, and availability as
+            the sanctuary develops.
+          </p>
+          <a
+            class="btn btn--ground"
+            href="mailto:guide@wildsanctuary.love?subject=Event%20inquiry"
+            >Discuss your event</a
+          >
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="wrap">
+        <div class="footer-grid">
+          <div>
+            <h2>Wild Sanctuary</h2>
+            <p class="footer-tag">Where life gives life.</p>
+            <p class="footer-about">
+              Wild Sanctuary is a faith-based nonprofit for the living and the
+              dead. We inspire more harmonious relationships with nature — and
+              the nature we are. We are working toward burial grounds that
+              conserve and regenerate the land, nurturing a loving connection to
+              the place we all call home: Earth and body.
+            </p>
+          </div>
+          <div>
+            <h3>Explore</h3>
+            <ul>
+              <li><a href="index.html">Home</a></li>
+              <li><a href="about.html">About</a></li>
+              <li><a href="services.html">Services</a></li>
+              <li><a href="experience.html">Experience</a></li>
+              <li><a href="support.html">Support us</a></li>
+            </ul>
+          </div>
+          <div>
+            <h3>Contact</h3>
+            <ul>
+              <li>
+                <a
+                  href="mailto:guide@wildsanctuary.love?subject=Mailing%20list%20interest"
+                  >Request mailing list updates</a
+                >
+              </li>
+              <li>
+                <a href="mailto:guide@wildsanctuary.love"
+                  >guide@wildsanctuary.love</a
+                >
+              </li>
+              <li><a href="tel:+17047719093">+1 704-771-9093</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-base">
+          <span>&copy; 2026 Wild Sanctuary</span>
+          <span>All my relations</span>
+        </div>
+      </div>
+    </footer>
+
+    <script src="js/site.js" defer></script>
+  </body>
+</html>

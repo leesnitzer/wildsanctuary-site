@@ -1,293 +1,471 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Wild Sanctuary — Where life gives life</title>
-  <meta name="description" content="A conservation forest where the dead return to living soil and the living are welcome. Natural burial, soil transformation, and memorial trees — Friends &amp; Family Forest.">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Wild Sanctuary — Where life gives life</title>
+    <meta
+      name="description"
+      content="A conservation forest where the dead return to living soil and the living are welcome. Natural burial, soil transformation, and memorial trees — Friends &amp; Family Forest."
+    />
 
-  <meta property="og:title" content="Wild Sanctuary — Where life gives life">
-  <meta property="og:description" content="A conservation forest where the dead return to living soil and the living are welcome.">
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Wild Sanctuary">
-  <meta name="theme-color" content="#241F19">
+    <meta
+      property="og:title"
+      content="Wild Sanctuary — Where life gives life"
+    />
+    <meta
+      property="og:description"
+      content="A conservation forest where the dead return to living soil and the living are welcome."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Wild Sanctuary" />
+    <meta name="theme-color" content="#241F19" />
 
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23241F19'/%3E%3Ccircle cx='16' cy='11' r='4.6' fill='%239BAF88'/%3E%3Cg stroke='%23B5762A' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M6 20h20'/%3E%3Cpath d='M6 25h20'/%3E%3C/g%3E%3C/svg%3E">
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23241F19'/%3E%3Ccircle cx='16' cy='11' r='4.6' fill='%239BAF88'/%3E%3Cg stroke='%23B5762A' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M6 20h20'/%3E%3Cpath d='M6 25h20'/%3E%3C/g%3E%3C/svg%3E"
+    />
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@1,400&family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..600,0..100,0..1;1,9..144,300..600,0..100,0..1&family=Geist+Mono:wght@400..500&family=Italiana&family=Source+Sans+3:ital,wght@0,300..700;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@1,400&family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..600,0..100,0..1;1,9..144,300..600,0..100,0..1&family=Geist+Mono:wght@400..500&family=Italiana&family=Source+Sans+3:ital,wght@0,300..700;1,400&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/styles.css" />
 
-  <!-- Sets the flag that gates .rise's opacity: 0 start state. Inline and
+    <!-- Sets the flag that gates .rise's opacity: 0 start state. Inline and
        render-blocking on purpose: if the scroll reveals were hidden by default
        with no script running, every .rise block on the page would stay
        invisible. Nothing else may depend on this class. -->
-  <script>document.documentElement.classList.add('js')</script>
-</head>
-<body>
-  <a class="skip" href="#main">Skip to main content</a>
+    <script>
+      document.documentElement.classList.add('js');
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to main content</a>
 
-  <header class="nav">
-    <div class="nav-inner">
-      <a class="nav-logo" href="index.html">Wild Sanctuary</a>
-      <!-- Hidden above 767px; below it this is the only way into the menu. -->
-      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu">
-        <span class="nav-bars" aria-hidden="true"></span>
-        <span class="nav-toggle-text" data-label="open">Menu</span>
-        <span class="nav-toggle-text" data-label="close">Close</span>
-      </button>
-      <nav id="nav-menu" aria-label="Main">
-        <ul class="nav-links">
-          <li><a href="index.html" aria-current="page">Home</a></li>
-          <li><a href="about.html">About</a></li>
-          <li><a href="services.html">Services</a></li>
-        </ul>
-      </nav>
-    </div>
-  </header>
-
-  <main id="main">
-
-    <!-- Hero: air above, ground below, a named surface line where they meet -->
-    <section class="hero" aria-labelledby="hero-title">
-      <div class="hero-forest" aria-hidden="true"></div>
-      <div class="wrap hero-inner">
-        <p class="eyebrow lift">Friends &amp; Family Forest</p>
-        <div class="hero-copy lift lift--1">
-          <h1 id="hero-title">Where life gives life.</h1>
-        </div>
-        <p class="lead lift lift--2">A conservation forest where the dead are returned gently to living soil, and the living are welcome to walk, learn, and gather.</p>
+    <header class="nav">
+      <div class="nav-inner">
+        <a class="nav-logo" href="index.html">Wild Sanctuary</a>
+        <!-- Hidden above 767px; below it this is the only way into the menu. -->
+        <button
+          class="nav-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="nav-menu"
+        >
+          <span class="nav-bars" aria-hidden="true"></span>
+          <span class="nav-toggle-text" data-label="open">Menu</span>
+          <span class="nav-toggle-text" data-label="close">Close</span>
+        </button>
+        <nav id="nav-menu" aria-label="Main">
+          <ul class="nav-links">
+            <li><a href="index.html" aria-current="page">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="experience.html">Experience</a></li>
+            <li><a href="support.html">Support Us</a></li>
+          </ul>
+        </nav>
       </div>
+    </header>
 
-      <!-- Ground. Its own element, not a share of the hero's height: the darkness
+    <main id="main">
+      <!-- Hero: air above, ground below, a named surface line where they meet -->
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-forest" aria-hidden="true"></div>
+        <div class="wrap hero-inner">
+          <p class="eyebrow lift">Friends &amp; Family Forest</p>
+          <div class="hero-copy lift lift--1">
+            <h1 id="hero-title">Where life gives life.</h1>
+          </div>
+          <p class="lead lift lift--2">
+            A conservation forest where the dead are returned gently to living
+            soil, and the living are welcome to walk, learn, and gather.
+          </p>
+        </div>
+
+        <!-- Ground. Its own element, not a share of the hero's height: the darkness
            the sand text needs has to be anchored to this content, because the
            ground begins anywhere from 44% to 64% of the hero depending on how
            the headline wraps. -->
-      <div class="hero-ground">
-        <!-- Ground level, named. Belongs to the ground rather than to the air
+        <div class="hero-ground">
+          <!-- Ground level, named. Belongs to the ground rather than to the air
              above it: it labels the boundary, and it introduces the two doors
              that sit under it. -->
-        <p class="wrap surface lift lift--3">The forest floor</p>
-
-        <!-- Two doors, split by urgency rather than by product. Both headings are
-             built on "home", from the Bones Deck: the Forest "will be home for
-             those who have passed." Neither says "died" and neither is a
-             euphemism — see the spec before changing them. -->
-        <div class="wrap doors">
-          <a class="door lift lift--4" href="services.html#immediate">
-            <h2>Bringing someone home</h2>
-            <p>Call whenever you're ready. A person will answer, and we'll be honest about what we can help with today.</p>
-            <span class="door-go">What we can do today</span>
-          </a>
-          <a class="door lift lift--5" href="services.html#contact">
-            <h2>Choosing my way home</h2>
-            <p>Most people who find us are years from needing anything. Let's just talk — no cost, nothing to sign.</p>
-            <span class="door-go">Start a conversation</span>
-          </a>
+          <div class="wrap doors">
+            <a class="door lift lift--4" href="services.html#immediate">
+              <h2>Immediate Need</h2>
+              <p>
+                For families and friends who have recently lost a loved one or
+                are expecting to lose a loved one in the near future. Let’s chat
+                about how we can honor them, naturally.
+              </p>
+              <span class="door-go">Start the Conversation</span>
+            </a>
+            <a class="door lift lift--5" href="services.html#planning">
+              <h2>Planning Ahead</h2>
+              <p>
+                Most people who find us are years from needing anything. We
+                invite you back into your power, relation, and choice. Let’s
+                just talk — no cost, nothing to sign.
+              </p>
+              <span class="door-go">Learn More</span>
+            </a>
+          </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <!-- SIGNATURE: the depth scale. This is the argument of the whole site. -->
-    <section class="band band--humus band--seam" aria-labelledby="depth-title">
-      <div class="wrap profile">
-        <figure class="scale">
-          <div class="scale-col" role="img" aria-label="A cross-section of ground from the surface to eight feet down. The top four feet hold leaf litter, topsoil, and the root and fungal zone. Below four feet is subsoil, where little biological activity happens. Natural burial sits at three and a half feet, inside the living layer. Conventional burial sits at six feet, below it.">
-            <div class="layer layer--litter" style="--h: 6.25%"><span class="layer-name">Leaf litter</span></div>
-            <div class="layer layer--topsoil" style="--h: 18.75%"><span class="layer-name">Topsoil</span></div>
-            <div class="layer layer--living" style="--h: 25%"><span class="layer-name">Roots &amp; fungi</span></div>
-            <div class="layer layer--sub" style="--h: 50%"><span class="layer-name">Subsoil</span></div>
-
-            <p class="mark mark--here" style="--at: 43.75%"><span class="mark-label"><span>3½ ft — natural burial</span></span></p>
-            <p class="mark mark--there" style="--at: 75%"><span class="mark-label"><span>6 ft — vault &amp; embalming</span></span></p>
-          </div>
-          <figcaption class="scale-caption">A section through ground, surface to eight feet. Depths are typical; every soil is different.</figcaption>
-        </figure>
-
-        <div>
-          <p class="eyebrow">What It Is</p>
-          <h2 id="depth-title">Three and a half feet</h2>
-          <div class="prose">
-            <p>Almost everything alive in soil lives in the top four feet. That is where roots reach, where fungi run, where there is oxygen and rain and the whole machinery of decomposition.</p>
-            <p>Conventional burial goes to six — sealed in a vault, in subsoil, below the biology. Natural burial stops higher on purpose, in the living layer, where a body can actually become forest.</p>
-          </div>
-
-          <ul class="depths">
-            <li>
-              <span class="numeral">3½</span>
-              <div>
-                <h3>Natural burial</h3>
-                <p>Shroud or untreated wood, laid directly into living soil. No embalming, no vault, no liner.</p>
+      <!-- SIGNATURE: the depth scale. This is the argument of the whole site. -->
+      <section
+        class="band band--humus band--seam"
+        aria-labelledby="depth-title"
+      >
+        <div class="wrap profile">
+          <figure class="scale">
+            <p class="surface surface--profile">The forest floor</p>
+            <div
+              class="scale-col"
+              role="img"
+              aria-label="A cross-section of ground from the surface to eight feet down. The top four feet hold leaf litter, topsoil, and the root and fungal zone. Below four feet is subsoil, where little biological activity happens. Natural burial sits at three and a half feet, inside the living layer. Conventional burial sits at six feet, below it."
+            >
+              <div class="layer layer--litter" style="--h: 6.25%">
+                <span class="layer-name">Leaf litter</span>
               </div>
-            </li>
-            <li>
-              <span class="numeral">6</span>
-              <div>
-                <h3>Conventional burial</h3>
-                <p>A sealed casket inside a concrete vault, set in subsoil. Built to resist the ground rather than join it.</p>
+              <div class="layer layer--topsoil" style="--h: 18.75%">
+                <span class="layer-name">Topsoil</span>
               </div>
-            </li>
-          </ul>
-        </div>
-      </div>
-    </section>
+              <div class="layer layer--living" style="--h: 25%">
+                <span class="layer-name">Roots &amp; fungi</span>
+              </div>
+              <div class="layer layer--sub" style="--h: 50%">
+                <span class="layer-name">Subsoil</span>
+              </div>
 
-    <!-- Teaching, not selling. No prices on this page. -->
-    <section class="band band--paper" aria-labelledby="paths-title">
-      <div class="wrap">
-        <div class="head rise">
-          <p class="eyebrow">Three Ways to Return</p>
-          <h2 id="paths-title">What a natural return looks like</h2>
-          <p class="lead">No embalming. No concrete. No barrier between a body and the ground it came from — just a return, the way every other living thing returns.</p>
-        </div>
+              <p class="mark mark--here" style="--at: 43.75%">
+                <span class="mark-label"
+                  ><span>3½ ft — natural burial</span></span
+                >
+              </p>
+              <p class="mark mark--there" style="--at: 75%">
+                <span class="mark-label"
+                  ><span>6 ft — vault &amp; embalming</span></span
+                >
+              </p>
+            </div>
+          </figure>
 
-        <div class="grid grid--3">
-          <div class="card rise">
-            <span class="card-kind">Land plot</span>
-            <h3>Natural burial</h3>
-            <p>A body is laid directly into the earth in a shroud or an untreated biodegradable casket. No chemicals, no metal, no concrete liner. The soil does what soil has always done.</p>
-          </div>
-          <div class="card rise rise--1">
-            <span class="card-kind">Human composting</span>
-            <h3>Soil transformation</h3>
-            <p>Over a matter of weeks, a body becomes nutrient-rich soil. That soil can come home to your family, or stay here to feed the forest. Available today through our licensed partners.</p>
-          </div>
-          <div class="card rise rise--2">
-            <span class="card-kind">Add on to either</span>
-            <h3>A memorial tree</h3>
-            <p>A living marker instead of a stone — a tree planted in a place you choose, growing in the ground your person became.</p>
-          </div>
-        </div>
+          <div>
+            <p class="eyebrow">The Difference</p>
+            <h2 id="depth-title">Three and a half feet</h2>
+            <div class="prose">
+              <p>
+                Almost everything alive in soil lives in the top four feet. That
+                is where roots reach, where fungi run, where there is oxygen and
+                rain and the whole machinery of decomposition.
+              </p>
+              <p>
+                Conventional burial goes to six — sealed in a vault, in subsoil,
+                below the biology. Natural burial stops higher on purpose, in
+                the living layer, where a body can actually become forest.
+              </p>
+            </div>
 
-        <p class="stack-top rise rise--3">
-          Prices and what each one covers are on the <a class="textlink" href="services.html">services page</a>.
-        </p>
-      </div>
-    </section>
-
-    <!-- Every figure carries its source. -->
-    <section class="band band--litter" aria-labelledby="why-title">
-      <div class="wrap">
-        <div class="head rise">
-          <p class="eyebrow">Why It Matters</p>
-          <h2 id="why-title">Everybody dies. The question is what it costs the land.</h2>
-          <p class="lead">Natural burial is not a loophole or a fringe practice. It is the older way, it is legal everywhere, and there is nowhere near enough of it.</p>
-        </div>
-
-        <div class="grid grid--2">
-          <div class="stat rise">
-            <p class="stat-num">50</p>
-            <p>States where natural burial is legal. Every one of them. No state bans it, none requires a casket, and none requires embalming except in narrow circumstances.</p>
-            <cite>Funeral Consumers Alliance; National Home Funeral Alliance, 2026</cite>
-          </div>
-          <div class="stat rise rise--1">
-            <p class="stat-num">68%</p>
-            <p>Of Americans say they are interested in green burial — up from 55% in 2021.</p>
-            <cite>NFDA consumer awareness and preferences survey, 2024</cite>
-          </div>
-          <div class="stat rise rise--2">
-            <p class="stat-num">$8,300</p>
-            <p>Median cost of a conventional funeral with viewing and burial, before the cemetery plot, marker, or vault.</p>
-            <cite>National Funeral Directors Association, 2023</cite>
-          </div>
-          <div class="stat rise rise--3">
-            <p class="stat-num">26</p>
-            <p>Of roughly 520 certified green burial grounds in North America tie each burial to land protected in perpetuity. That scarcity is the reason we exist.</p>
-            <cite>Green Burial Council, July 2026</cite>
+            <ul class="depths">
+              <li>
+                <span class="numeral">3½</span>
+                <div>
+                  <h3>Natural burial</h3>
+                  <p>
+                    Shroud or untreated wood, laid directly into living soil. No
+                    embalming, no vault, no liner.
+                  </p>
+                </div>
+              </li>
+              <li>
+                <span class="numeral">6</span>
+                <div>
+                  <h3>Conventional burial</h3>
+                  <p>
+                    A sealed casket inside a concrete vault, set in subsoil.
+                    Built to resist the ground rather than join it. Money and
+                    resources go into materials that may not biodegrade — an
+                    approach that asks us to consider what we leave behind.
+                  </p>
+                </div>
+              </li>
+            </ul>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
 
-    <section class="band band--duff band--seam-top" aria-labelledby="vision-title">
-      <div class="wrap">
-        <div class="grid grid--split">
-          <div class="rise">
-            <p class="eyebrow">Our Vision</p>
-            <h2 id="vision-title">A forest that holds both the living and the returned</h2>
+      <!-- Teaching, not selling. No prices on this page. -->
+      <section class="band band--paper" aria-labelledby="paths-title">
+        <div class="wrap">
+          <div class="head rise">
+            <p class="eyebrow">Four Ways to Return</p>
+            <h2 id="paths-title">What a natural return looks like</h2>
+            <p class="lead">
+              A simple, beautiful, honoring, and natural way to return to the
+              Earth from which we came and which has provided for us.
+            </p>
+          </div>
 
-            <div class="notice stack-top">
-              <h3>We do not own the land yet</h3>
-              <p>We would rather say that plainly than imply more than is true. Soil transformation is available now through licensed partners. Natural burial and memorial trees begin the day the land is secured.</p>
-              <p><a class="textlink" href="about.html#status">Read exactly where we are</a></p>
+          <div class="grid grid--2">
+            <a class="card rise card-link" href="services.html#burial">
+              <span class="card-kind">Land plot</span>
+              <h3>Natural burial</h3>
+              <p>
+                A body is peacefully laid into the earth, with the option to be
+                wrapped in natural fibers; adorned with flowers, oils, or herbs;
+                with or without a biodegradable casket. No chemicals, no metal,
+                no plastic, no concrete liner. The soil does what soil has
+                always done: we return to Mother Earth and give to more life.
+              </p>
+            </a>
+            <a
+              class="card rise rise--1 card-link"
+              href="services.html#transformation"
+            >
+              <span class="card-kind">Human composting</span>
+              <h3>Soil transformation</h3>
+              <p>
+                Over a matter of weeks, in a contained environment, a body
+                becomes nutrient-rich soil. That soil can come home to your
+                family, or stay here to feed the forest. Available today through
+                our licensed partners.
+              </p>
+            </a>
+            <a class="card rise rise--2 card-link" href="services.html#tree">
+              <span class="card-kind">Add on to any</span>
+              <h3>A memorial tree</h3>
+              <p>
+                A living, breathing landmark for your loved one — a legacy tree
+                planted on the land with them. A devotion of growth, connection,
+                giving back, and remembrance.
+              </p>
+            </a>
+            <a class="card card-link rise" href="services.html#cremation"
+              ><span class="card-kind">Community Conservation</span>
+              <h3>Cremains placement</h3>
+              <p>
+                Let your loved one who has been cremated have a forever home
+                amongst our community. Spread their ashes in our cremation
+                conservation areas, or explore tree pod burial with our memorial
+                tree offering. We do not currently offer cremation services, but
+                can support you in finding a provider.
+              </p></a
+            >
+          </div>
+
+          <p class="stack-top rise rise--3">
+            Prices and what each one covers are on the
+            <a class="textlink" href="services.html">services page</a>.
+          </p>
+        </div>
+      </section>
+
+      <!-- Every figure carries its source. -->
+      <section class="band band--litter" aria-labelledby="why-title">
+        <div class="wrap">
+          <div class="head rise">
+            <p class="eyebrow">Why It Matters</p>
+            <h2 id="why-title">
+              How will we care for the Earth that has cared for us?
+            </h2>
+            <p class="lead">
+              Everybody dies. How we support this process can deepen our
+              relationship with the land and with community. A natural return
+              offers a way to give back to the Earth we rely on.
+            </p>
+          </div>
+
+          <div class="grid grid--2">
+            <div class="stat rise">
+              <p class="stat-num">50</p>
+              <p>
+                States where natural burial is legal. Every one of them. No
+                state bans it, none requires a casket, and none requires
+                embalming except in narrow circumstances.
+              </p>
+              <cite
+                >Funeral Consumers Alliance; National Home Funeral Alliance,
+                2026</cite
+              >
+            </div>
+            <div class="stat rise rise--1">
+              <p class="stat-num">68%</p>
+              <p>
+                Of Americans say they are interested in green burial — up from
+                55% in 2021.
+              </p>
+              <cite>NFDA consumer awareness and preferences survey, 2024</cite>
+            </div>
+            <div class="stat rise rise--2">
+              <p class="stat-num">$8,300</p>
+              <p>
+                Median cost of a conventional funeral with viewing and burial,
+                before the cemetery plot, marker, or vault.
+              </p>
+              <cite>National Funeral Directors Association, 2023</cite>
+            </div>
+            <div class="stat rise rise--3">
+              <p class="stat-num">26</p>
+              <p>
+                Of roughly 520 certified green burial grounds in North America
+                tie each burial to land protected in perpetuity. That scarcity
+                is the reason we exist.
+              </p>
+              <cite>Green Burial Council, July 2026</cite>
             </div>
           </div>
-          <div class="prose rise rise--1">
-            <p>The Friends and Family Forest will be home to those who have passed, through natural burial and soil transformation. The land will serve many purposes in reverence to preservation, regeneration, and education — trails to walk, gardens to eat from, and room to grieve and gather.</p>
-            <p>We are working toward conservation spaces in rural <em>and</em> urban places, so that returning to the land does not require leaving your community to do it.</p>
+        </div>
+      </section>
+
+      <section
+        class="band band--duff band--seam-top"
+        aria-labelledby="vision-title"
+      >
+        <div class="wrap">
+          <div class="grid grid--split">
+            <div class="rise">
+              <p class="eyebrow">Our Vision</p>
+              <h2 id="vision-title">
+                Forests that hold both the living and the returned
+              </h2>
+
+              <div class="notice stack-top">
+                <h3>We do not own the land yet</h3>
+                <p>
+                  We would rather say that plainly than imply more than is true.
+                  Soil transformation is available now through licensed
+                  partners. Natural burial, memorial trees, and cremation
+                  gardens are planned once the land is secured and ready.
+                </p>
+                <p>
+                  <a class="textlink" href="about.html#status"
+                    >Read exactly where we are</a
+                  >
+                </p>
+              </div>
+            </div>
+            <div class="prose rise rise--1">
+              <p>
+                Wild Sanctuary is a place to come in the living, and return to
+                the Earth once one has transitioned.
+              </p>
+              <p>
+                Our Friends and Family Forest will be home to the native species
+                of the land, as well as those who have passed through natural,
+                life-giving practices.
+              </p>
+              <p>
+                The land will serve many purposes in reverence to preservation,
+                regeneration, and education — trails to walk, gardens to eat
+                from, wisdom to share, and room to grieve and gather.
+              </p>
+              <p>
+                We are working toward conservation spaces in both rural and
+                urban places, so that we may remember, resource, and relate to
+                the nature we are.
+              </p>
+            </div>
           </div>
         </div>
-      </div>
-    </section>
-    <section class="plate" style="background-image: url('https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?w=2000&amp;auto=format&amp;fit=crop&amp;q=80')" aria-label="Quotation over a photograph of hands cupping soil with a fern seedling">
-      <div class="wrap">
-        <blockquote class="rise">
-          As the Lakota phrase <em>Mitakuye Oyasin</em> — “All my relations” — implies, we're all connected, all in this together. Recovery is reciprocal: heal yourself, heal the world.
-          <cite>Alberto Villoldo</cite>
-        </blockquote>
-      </div>
-    </section>
+      </section>
+      <section
+        class="plate"
+        style="
+          background-image: url('https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?w=2000&amp;auto=format&amp;fit=crop&amp;q=80');
+        "
+        aria-label="Quotation over a photograph of hands cupping soil with a fern seedling"
+      >
+        <div class="wrap">
+          <blockquote class="rise">
+            As the Lakota phrase <em>Mitakuye Oyasin</em> — “All my relations” —
+            implies, we're all connected, all in this together. Recovery is
+            reciprocal: heal yourself, heal the world.
+            <cite>Alberto Villoldo</cite>
+          </blockquote>
+        </div>
+      </section>
 
-    <section class="band band--topsoil" aria-labelledby="roots-title">
-      <div class="wrap">
-        <div class="statement rise">
-          <p class="eyebrow">Our Roots</p>
-          <h2 id="roots-title">We are not visitors to nature. We are part of it.</h2>
-          <div class="prose">
-            <p>Wild Sanctuary is devoted to living more harmoniously with the natural cycles of life, love, and land. Through preservation, regeneration, and education, we support reciprocity in our relationships — for the benefit of community, Earth, and all living beings.</p>
+      <section class="band band--tight band--humus" aria-labelledby="cta-title">
+        <div class="wrap">
+          <div class="head head--center head--tight rise">
+            <h2 id="cta-title">Come and see</h2>
+            <p class="lead">
+              Whether you are planning years ahead or facing a loss today, there
+              is no wrong time to start the conversation — and no cost to having
+              it.
+            </p>
+          </div>
+          <div class="btn-row btn-row--center rise rise--1">
+            <a class="btn btn--sand btn--go" href="services.html#contact"
+              >Book a consultation</a
+            >
+            <a class="btn btn--ghost" href="tel:+17047719093"
+              >Call +1 704-771-9093</a
+            >
+            <a class="btn btn--ghost" href="support.html">Get involved</a>
+            <a class="btn btn--ghost" href="experience.html"
+              >Experience the vision</a
+            >
           </div>
         </div>
-      </div>
-    </section>
+      </section>
+    </main>
 
-
-    <section class="band band--tight band--humus" aria-labelledby="cta-title">
+    <footer class="footer">
       <div class="wrap">
-        <div class="head head--center head--tight rise">
-          <h2 id="cta-title">Come and see</h2>
-          <p class="lead">Whether you are planning years ahead or facing a loss today, there is no wrong time to start the conversation — and no cost to having it.</p>
+        <div class="footer-grid">
+          <div>
+            <h2>Wild Sanctuary</h2>
+            <p class="footer-tag">Where life gives life.</p>
+            <p class="footer-about">
+              Wild Sanctuary is a faith-based nonprofit for the living and the
+              dead. We inspire more harmonious relationships with nature — and
+              the nature we are. We are working toward burial grounds that
+              conserve and regenerate the land, nurturing a loving connection to
+              the place we all call home: Earth and body.
+            </p>
+          </div>
+          <div>
+            <h3>Explore</h3>
+            <ul>
+              <li><a href="index.html">Home</a></li>
+              <li><a href="about.html">About</a></li>
+              <li><a href="services.html">Services</a></li>
+              <li><a href="experience.html">Experience</a></li>
+              <li><a href="support.html">Support us</a></li>
+            </ul>
+          </div>
+          <div>
+            <h3>Contact</h3>
+            <ul>
+              <li>
+                <a
+                  href="mailto:guide@wildsanctuary.love?subject=Mailing%20list%20interest"
+                  >Request mailing list updates</a
+                >
+              </li>
+              <li>
+                <a href="mailto:guide@wildsanctuary.love"
+                  >guide@wildsanctuary.love</a
+                >
+              </li>
+              <li><a href="tel:+17047719093">+1 704-771-9093</a></li>
+            </ul>
+          </div>
         </div>
-        <div class="btn-row btn-row--center rise rise--1">
-          <a class="btn btn--sand btn--go" href="services.html#contact">Book a consultation</a>
-          <a class="btn btn--ghost" href="tel:+17047719093">Call +1 704-771-9093</a>
+        <div class="footer-base">
+          <span>&copy; 2026 Wild Sanctuary</span>
+          <span>All my relations</span>
         </div>
       </div>
-    </section>
+    </footer>
 
-  </main>
-
-  <footer class="footer">
-    <div class="wrap">
-      <div class="footer-grid">
-        <div>
-          <h2>Wild Sanctuary</h2>
-          <p class="footer-tag">Where life gives life.</p>
-        </div>
-        <div>
-          <h3>Explore</h3>
-          <ul>
-            <li><a href="index.html">Home</a></li>
-            <li><a href="about.html">About</a></li>
-            <li><a href="services.html">Services</a></li>
-            <li><a href="about.html#support">Support us</a></li>
-          </ul>
-        </div>
-        <div>
-          <h3>Contact</h3>
-          <ul>
-            <li><a href="mailto:guide@wildsanctuary.love">guide@wildsanctuary.love</a></li>
-            <li><a href="tel:+17047719093">+1 704-771-9093</a></li>
-          </ul>
-        </div>
-      </div>
-      <div class="footer-base">
-        <span>&copy; 2026 Wild Sanctuary</span>
-        <span>All my relations</span>
-      </div>
-    </div>
-  </footer>
-
-  <script src="js/site.js" defer></script>
-</body>
+    <script src="js/site.js" defer></script>
+  </body>
 </html>

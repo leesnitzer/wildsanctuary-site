@@ -4,7 +4,9 @@
 (function () {
   'use strict';
 
-  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var reduceMotion = window.matchMedia(
+    '(prefers-reduced-motion: reduce)',
+  ).matches;
 
   /* --- Reveal ----------------------------------------------------------- */
   function reveal() {
@@ -12,19 +14,26 @@
     if (!targets.length) return;
 
     if (reduceMotion || !('IntersectionObserver' in window)) {
-      targets.forEach(function (el) { el.classList.add('seen'); });
+      targets.forEach(function (el) {
+        el.classList.add('seen');
+      });
       return;
     }
 
-    var io = new IntersectionObserver(function (entries) {
-      entries.forEach(function (entry) {
-        if (!entry.isIntersecting) return;
-        entry.target.classList.add('seen');
-        io.unobserve(entry.target);
-      });
-    }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+    var io = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add('seen');
+          io.unobserve(entry.target);
+        });
+      },
+      { threshold: 0.15, rootMargin: '0px 0px -40px 0px' },
+    );
 
-    targets.forEach(function (el) { io.observe(el); });
+    targets.forEach(function (el) {
+      io.observe(el);
+    });
   }
 
   /* --- Giving -----------------------------------------------------------
@@ -32,7 +41,9 @@
      amount to the visitor's mail client. There is no payment processor yet,
      and the form says so rather than pretending. */
   function giving() {
-    var buttons = Array.prototype.slice.call(document.querySelectorAll('.gift'));
+    var buttons = Array.prototype.slice.call(
+      document.querySelectorAll('.gift'),
+    );
     if (!buttons.length) return;
 
     var custom = document.getElementById('gift-custom');
@@ -52,7 +63,9 @@
     if (custom) {
       custom.addEventListener('input', function () {
         if (custom.value.trim() === '') return;
-        buttons.forEach(function (b) { b.setAttribute('aria-pressed', 'false'); });
+        buttons.forEach(function (b) {
+          b.setAttribute('aria-pressed', 'false');
+        });
       });
     }
 
@@ -73,21 +86,35 @@
 
       var amount = chosenAmount();
       if (!amount) {
-        if (status) status.textContent = 'Choose an amount, or enter your own, and we will take it from there.';
+        if (status)
+          status.textContent =
+            'Choose an amount, or enter your own, and we will take it from there.';
         if (buttons[0]) buttons[0].focus();
         return;
       }
 
-      var subject = 'Wild Sanctuary — a gift of $' + amount;
-      var body = 'I would like to give $' + amount + ' toward reaching the land.\n\n' +
-        'Please tell me how to send it.\n';
+      var frequencyField = form.querySelector('[name="frequency"]');
+      var frequency = frequencyField ? frequencyField.value : 'One-time gift';
+      var subject = 'Wild Sanctuary — ' + frequency + ' of $' + amount;
+      var body =
+        'I would like to give $' +
+        amount +
+        ' toward reaching the land.\n\n' +
+        'Frequency: ' +
+        frequency +
+        '\nPlease tell me how to send it.\n';
 
-      window.location.href = form.getAttribute('data-give') +
-        '?subject=' + encodeURIComponent(subject) +
-        '&body=' + encodeURIComponent(body);
+      window.location.href =
+        form.getAttribute('data-give') +
+        '?subject=' +
+        encodeURIComponent(subject) +
+        '&body=' +
+        encodeURIComponent(body);
 
       if (status) {
-        status.textContent = 'Your email app should open with a $' + amount +
+        status.textContent =
+          'Your email app should open with a $' +
+          amount +
           ' gift ready to send. If it does not, call +1 704-771-9093.';
       }
     });
@@ -97,44 +124,51 @@
      There is no backend yet. Rather than post into a void, hand the message
      to the visitor's mail client already filled in, and say so plainly. */
   function contactForm() {
-    var form = document.querySelector('[data-mailto]');
-    if (!form) return;
+    document.querySelectorAll('[data-mailto]').forEach(function (form) {
+      var status = form.querySelector('.form-status');
 
-    var status = form.querySelector('.form-status');
+      form.addEventListener('submit', function (event) {
+        event.preventDefault();
 
-    form.addEventListener('submit', function (event) {
-      event.preventDefault();
+        if (!form.reportValidity()) {
+          var firstInvalid = form.querySelector(':invalid');
+          if (firstInvalid) firstInvalid.focus();
+          return;
+        }
 
-      if (!form.reportValidity()) {
-        var firstInvalid = form.querySelector(':invalid');
-        if (firstInvalid) firstInvalid.focus();
-        return;
-      }
+        var data = new FormData(form);
+        var name = (data.get('name') || '').toString().trim();
+        var email = (data.get('email') || '').toString().trim();
+        var topic = (data.get('topic') || '').toString().trim();
+        var message = (data.get('message') || '').toString().trim();
 
-      var data = new FormData(form);
-      var name = (data.get('name') || '').toString().trim();
-      var email = (data.get('email') || '').toString().trim();
-      var topic = (data.get('topic') || '').toString().trim();
-      var message = (data.get('message') || '').toString().trim();
+        var subject = topic
+          ? 'Wild Sanctuary — ' + topic
+          : 'Wild Sanctuary enquiry';
+        var body = [
+          name ? 'From: ' + name : '',
+          email ? 'Email: ' + email : '',
+          topic ? 'About: ' + topic : '',
+          data.get('plots') ? 'Plots requested: ' + data.get('plots') : '',
+          '',
+          message,
+        ]
+          .filter(Boolean)
+          .join('\n');
 
-      var subject = topic ? 'Wild Sanctuary — ' + topic : 'Wild Sanctuary enquiry';
-      var body = [
-        name ? 'From: ' + name : '',
-        email ? 'Email: ' + email : '',
-        topic ? 'About: ' + topic : '',
-        '',
-        message
-      ].filter(Boolean).join('\n');
+        window.location.href =
+          form.getAttribute('data-mailto') +
+          '?subject=' +
+          encodeURIComponent(subject) +
+          '&body=' +
+          encodeURIComponent(body);
 
-      window.location.href = form.getAttribute('data-mailto') +
-        '?subject=' + encodeURIComponent(subject) +
-        '&body=' + encodeURIComponent(body);
-
-      if (status) {
-        status.textContent =
-          'Your email app should open with this message ready to send. ' +
-          'If it does not, call +1 704-771-9093 or write to guide@wildsanctuary.love.';
-      }
+        if (status) {
+          status.textContent =
+            'Your email app should open with this message ready to send. ' +
+            'If it does not, call +1 704-771-9093 or write to guide@wildsanctuary.love.';
+        }
+      });
     });
   }
 
@@ -144,7 +178,9 @@
      no single text colour is legible on all four — so it goes solid. */
   function stickyNav() {
     var root = document.documentElement;
-    function onScroll() { root.classList.toggle('is-scrolled', window.scrollY > 40); }
+    function onScroll() {
+      root.classList.toggle('is-scrolled', window.scrollY > 40);
+    }
     window.addEventListener('scroll', onScroll, { passive: true });
     onScroll();
   }
@@ -161,8 +197,10 @@
     var root = document.documentElement;
     /* Everything the overlay covers. Without this a keyboard user tabs straight
        off the last menu link and into page content they cannot see. */
-    var behind = [document.getElementById('main'), document.querySelector('.footer')]
-      .filter(Boolean);
+    var behind = [
+      document.getElementById('main'),
+      document.querySelector('.footer'),
+    ].filter(Boolean);
 
     function setOpen(open) {
       root.classList.toggle('is-menu-open', open);
@@ -170,12 +208,18 @@
       /* The overlay covers the viewport; letting the page scroll behind it
          means closing the menu drops you somewhere you did not choose. */
       document.body.style.overflow = open ? 'hidden' : '';
-      behind.forEach(function (el) { el.inert = open; });
+      behind.forEach(function (el) {
+        el.inert = open;
+      });
     }
 
-    function isOpen() { return toggle.getAttribute('aria-expanded') === 'true'; }
+    function isOpen() {
+      return toggle.getAttribute('aria-expanded') === 'true';
+    }
 
-    toggle.addEventListener('click', function () { setOpen(!isOpen()); });
+    toggle.addEventListener('click', function () {
+      setOpen(!isOpen());
+    });
 
     /* Same-page anchors would otherwise leave the overlay covering the target */
     menu.addEventListener('click', function (event) {
@@ -191,16 +235,24 @@
 
     /* Crossing back above the breakpoint leaves the links in the bar but the
        scroll lock still applied, so release it on resize. */
-    window.matchMedia('(min-width: 768px)').addEventListener('change', function (event) {
-      if (event.matches && isOpen()) setOpen(false);
-    });
+    window
+      .matchMedia('(min-width: 768px)')
+      .addEventListener('change', function (event) {
+        if (event.matches && isOpen()) setOpen(false);
+      });
   }
 
-  function init() { reveal(); giving(); contactForm(); stickyNav(); mobileMenu(); }
+  function init() {
+    reveal();
+    giving();
+    contactForm();
+    stickyNav();
+    mobileMenu();
+  }
 
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', init);
   } else {
     init();
   }
-}());
+})();

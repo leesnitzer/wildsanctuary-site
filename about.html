@@ -1,268 +1,455 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>About — Wild Sanctuary</title>
-  <meta name="description" content="Wild Sanctuary is a faith-based nonprofit working toward conservation burial grounds in rural and urban places. Who we are, exactly where we stand, and how to help.">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>About — Wild Sanctuary</title>
+    <meta
+      name="description"
+      content="Wild Sanctuary is a faith-based nonprofit working toward conservation burial grounds in rural and urban places. Who we are, exactly where we stand, and how to help."
+    />
 
-  <meta property="og:title" content="About — Wild Sanctuary">
-  <meta property="og:description" content="Who we are, exactly where we stand, and how to help.">
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Wild Sanctuary">
-  <meta name="theme-color" content="#241F19">
+    <meta property="og:title" content="About — Wild Sanctuary" />
+    <meta
+      property="og:description"
+      content="Who we are, exactly where we stand, and how to help."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Wild Sanctuary" />
+    <meta name="theme-color" content="#241F19" />
 
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23241F19'/%3E%3Ccircle cx='16' cy='11' r='4.6' fill='%239BAF88'/%3E%3Cg stroke='%23B5762A' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M6 20h20'/%3E%3Cpath d='M6 25h20'/%3E%3C/g%3E%3C/svg%3E">
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23241F19'/%3E%3Ccircle cx='16' cy='11' r='4.6' fill='%239BAF88'/%3E%3Cg stroke='%23B5762A' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M6 20h20'/%3E%3Cpath d='M6 25h20'/%3E%3C/g%3E%3C/svg%3E"
+    />
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@1,400&family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..600,0..100,0..1;1,9..144,300..600,0..100,0..1&family=Geist+Mono:wght@400..500&family=Italiana&family=Source+Sans+3:ital,wght@0,300..700;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@1,400&family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..600,0..100,0..1;1,9..144,300..600,0..100,0..1&family=Geist+Mono:wght@400..500&family=Italiana&family=Source+Sans+3:ital,wght@0,300..700;1,400&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/styles.css" />
 
-  <!-- Sets the flag that gates .rise's opacity: 0 start state. Inline and
+    <!-- Sets the flag that gates .rise's opacity: 0 start state. Inline and
        render-blocking on purpose: if the scroll reveals were hidden by default
        with no script running, every .rise block on the page would stay
        invisible. Nothing else may depend on this class. -->
-  <script>document.documentElement.classList.add('js')</script>
-</head>
-<body>
-  <a class="skip" href="#main">Skip to main content</a>
+    <script>
+      document.documentElement.classList.add('js');
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to main content</a>
 
-  <header class="nav">
-    <div class="nav-inner">
-      <a class="nav-logo" href="index.html">Wild Sanctuary</a>
-      <!-- Hidden above 767px; below it this is the only way into the menu. -->
-      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu">
-        <span class="nav-bars" aria-hidden="true"></span>
-        <span class="nav-toggle-text" data-label="open">Menu</span>
-        <span class="nav-toggle-text" data-label="close">Close</span>
-      </button>
-      <nav id="nav-menu" aria-label="Main">
-        <ul class="nav-links">
-          <li><a href="index.html">Home</a></li>
-          <li><a href="about.html" aria-current="page">About</a></li>
-          <li><a href="services.html">Services</a></li>
-        </ul>
-      </nav>
-    </div>
-  </header>
-
-  <main id="main">
-
-    <section class="pagehead" aria-labelledby="page-title">
-      <div class="pagehead-media" aria-hidden="true"
-           style="background-image: url('assets/photos/forest-floor/moss-mushroom-backlit.jpg')"></div>
-      <div class="wrap">
-        <p class="eyebrow">About Us</p>
-        <h1 id="page-title">Dreaming of living in harmony with nature</h1>
-        <p class="lead">To give back from the loving generosity that has been gifted to us, in a way that fosters the thriving of all life on Earth — including Earth herself.</p>
-      </div>
-    </section>
-
-    <section class="band band--litter" aria-labelledby="dream-title">
-      <div class="wrap">
-        <div class="grid grid--split">
-          <div class="rise">
-            <p class="eyebrow">The Dream</p>
-            <h2 id="dream-title">Conservation spaces, rural and urban</h2>
-          </div>
-          <div class="prose rise rise--1">
-            <p>Wild Sanctuary began as a seed of humble intentions — a love for the Earth, and a desire to envision a more beautiful world. It has grown into a wider community of people who want to live more liberated, and more harmoniously with the cycles of the natural world.</p>
-            <p>We are working toward conservation land where the dead are returned gently and the living are welcome: trails to walk, gardens to eat from, ceremony and education, and quiet room to grieve.</p>
-            <p>We want this in <strong>rural and urban places both</strong>. A city is not a reason to be buried far from the people who loved you. Urban conservation spaces are part of what we are dreaming toward, not an afterthought to it.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="band band--paper" id="status" aria-labelledby="status-title">
-      <div class="wrap">
-        <div class="head rise">
-          <p class="eyebrow">Where We Are Now</p>
-          <h2 id="status-title">Honest about the stage we're in</h2>
-          <p class="lead">We would rather tell you plainly where things stand than imply more than is true. We do not own land yet, and we will not pretend otherwise.</p>
-        </div>
-
-        <ol class="ladder">
-          <li class="rise">
-            <span class="ladder-when">Now</span>
-            <div>
-              <h3>Establishing and gathering</h3>
-              <p>Wild Sanctuary is established as a faith-based nonprofit and is building the community and relationships the land will need. Soil transformation is available today through our licensed partners. We are looking for acreage in the Southeast and for a land trust to hold the conservation easement.</p>
-            </div>
-          </li>
-          <li class="rise rise--1">
-            <span class="ladder-when">Next</span>
-            <div>
-              <h3>Securing the land</h3>
-              <p>Once land is secured, natural burial and memorial trees can begin immediately. We will build natural housing for grief tending stays and gatherings, and plant the first permaculture grove.</p>
-            </div>
-          </li>
-          <li class="rise rise--2">
-            <span class="ladder-when">Then</span>
-            <div>
-              <h3>The Transformation Temple, and community</h3>
-              <p>We construct the soil transformation temple so the process happens on our own ground — and invite the community to build the programming that tends the land and shapes what Wild Sanctuary becomes.</p>
-            </div>
-          </li>
-        </ol>
-      </div>
-    </section>
-
-    <!-- LEGAL REVIEW REQUIRED before launch.
-         §508(c)(1)(a) is the filing exception for churches, which are then
-         treated as §501(c)(3) organisations without submitting Form 1023.
-         The wording below reflects that, and it is more accurate than the
-         previous "recognised under 508(c)(1)(a) and tax-exempt under
-         501(c)(3)" phrasing — but counsel must still approve the status
-         claim and the deductibility line. Note also that the Bones Deck
-         targets buyers seeking options "outside of the church," so the
-         no-faith-required sentence immediately after is deliberate. -->
-    <section class="band band--humus" aria-labelledby="standing-title">
-      <div class="wrap">
-        <div class="statement rise">
-          <p class="eyebrow">Our Standing</p>
-          <h2 id="standing-title">A faith-based nonprofit</h2>
-          <div class="prose">
-            <p>Wild Sanctuary is organised as a faith-based nonprofit under section <strong>508(c)(1)(a)</strong> of the Internal Revenue Code — the provision under which a church is treated as tax-exempt under 501(c)(3) without filing a separate application. Gifts are intended to be deductible to the extent the law allows; please confirm your own situation with your tax advisor.</p>
-            <p>Our reverence is for the Earth and for the cycles of life, death, and rebirth. You do not need to share any particular faith to be buried here, to walk here, or to belong here.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="band band--litter" aria-labelledby="founder-title">
-      <div class="wrap">
-        <div class="head rise">
-          <p class="eyebrow">Who We Are</p>
-          <h2 id="founder-title">Meet our founder</h2>
-        </div>
-        <div class="founder rise rise--1">
-          <img class="founder-portrait"
-               src="assets/photos/people/nikki-seward.jpg"
-               alt="Nikki Seward outdoors among high-desert sagebrush at golden hour, one hand resting at her collarbone, looking into the distance."
-               width="800" height="1000" loading="lazy" decoding="async">
-          <div>
-            <h3>Nikki Seward</h3>
-            <p class="founder-role">Co-creator of Wild Sanctuary</p>
-            <div class="prose">
-              <p>Nikki's love for the Earth and her desire to envision a more beautiful world guided her to create Wild Sanctuary — a seed of humble intentions that has expanded into a wider community of people who also want to live more liberated, and more harmoniously with the cycles of the natural world.</p>
-              <p>She hikes, practises yoga, dances, spends time with the people she loves, and is an avid explorer of the great mystery.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="band band--paper" id="support" aria-labelledby="support-title">
-      <div class="wrap">
-        <div class="head rise">
-          <p class="eyebrow">Support Us</p>
-          <h2 id="support-title">Help us reach the land</h2>
-          <p class="lead">Every contribution goes toward land acquisition, stewardship, and building a sanctuary where life gives life.</p>
-        </div>
-
-        <form class="give rise" data-give="mailto:guide@wildsanctuary.love">
-          <fieldset class="give-set">
-            <legend class="give-legend">Choose an amount</legend>
-            <div class="gifts">
-              <button class="gift" type="button" aria-pressed="false" data-amount="25"><strong>$25</strong><span>Seed</span></button>
-              <button class="gift" type="button" aria-pressed="false" data-amount="50"><strong>$50</strong><span>Sapling</span></button>
-              <button class="gift" type="button" aria-pressed="true" data-amount="100"><strong>$100</strong><span>Tree</span></button>
-              <button class="gift" type="button" aria-pressed="false" data-amount="500"><strong>$500</strong><span>Grove</span></button>
-            </div>
-          </fieldset>
-
-          <div class="field stack-top--sm">
-            <label for="gift-custom">Or another amount</label>
-            <input type="text" id="gift-custom" name="custom" inputmode="decimal" placeholder="$">
-          </div>
-
-          <div class="stack-top--sm">
-            <button class="btn btn--ground" type="submit">Arrange this gift</button>
-            <p class="field-hint">Online giving is not set up yet. This opens an email to our team with the amount filled in, and we will follow up the same way a person would. You can also call <a class="textlink" href="tel:+17047719093">+1 704-771-9093</a>.</p>
-            <p class="form-status" role="status" aria-live="polite"></p>
-          </div>
-        </form>
-
-        <div class="stack-top">
-          <h3 class="give-sub rise">Other ways to help</h3>
-          <div class="grid grid--3">
-            <div class="tile rise">
-              <h3>A land trust partner</h3>
-              <p>Every conservation burial ground in the country pairs with a land trust that holds the easement. If you work with one, this is the introduction we most need.</p>
-            </div>
-            <div class="tile rise rise--1">
-              <h3>Land donation</h3>
-              <p>Have acreage in the Southeast? Donating property is the single most direct way to grow the sanctuary.</p>
-            </div>
-            <div class="tile rise rise--2">
-              <h3>Land stewardship</h3>
-              <p>We are looking for herbal and permaculture stewards to guide ecological restoration and build programs on the land.</p>
-            </div>
-            <div class="tile rise">
-              <h3>Referral partners</h3>
-              <p>We work with senior communities, hospices, and death-planning providers. If you serve families at end of life, we would like to meet you.</p>
-            </div>
-            <div class="tile rise rise--1">
-              <h3>Legal guidance</h3>
-              <p>We are seeking a lawyer to help navigate green burial legality, land trusts, and nonprofit governance.</p>
-            </div>
-            <div class="tile rise rise--2">
-              <h3>Join the board</h3>
-              <p>Bring your expertise in finance, fundraising, ceremony, or earth stewardship to a board that shares this vision.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="band band--tight band--topsoil" aria-labelledby="cta-title">
-      <div class="wrap">
-        <div class="head head--center head--tight rise">
-          <h2 id="cta-title">Want to talk it through?</h2>
-          <p class="lead">We would rather have a conversation than sell you anything.</p>
-        </div>
-        <div class="btn-row btn-row--center rise rise--1">
-          <a class="btn btn--sand btn--go" href="services.html#contact">Book a consultation</a>
-          <a class="btn btn--ghost" href="services.html">See services</a>
-        </div>
-      </div>
-    </section>
-
-  </main>
-
-  <footer class="footer">
-    <div class="wrap">
-      <div class="footer-grid">
-        <div>
-          <h2>Wild Sanctuary</h2>
-          <p class="footer-tag">Where life gives life.</p>
-        </div>
-        <div>
-          <h3>Explore</h3>
-          <ul>
+    <header class="nav">
+      <div class="nav-inner">
+        <a class="nav-logo" href="index.html">Wild Sanctuary</a>
+        <!-- Hidden above 767px; below it this is the only way into the menu. -->
+        <button
+          class="nav-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="nav-menu"
+        >
+          <span class="nav-bars" aria-hidden="true"></span>
+          <span class="nav-toggle-text" data-label="open">Menu</span>
+          <span class="nav-toggle-text" data-label="close">Close</span>
+        </button>
+        <nav id="nav-menu" aria-label="Main">
+          <ul class="nav-links">
             <li><a href="index.html">Home</a></li>
-            <li><a href="about.html">About</a></li>
+            <li><a href="about.html" aria-current="page">About</a></li>
             <li><a href="services.html">Services</a></li>
-            <li><a href="about.html#support">Support us</a></li>
+            <li><a href="experience.html">Experience</a></li>
+            <li><a href="support.html">Support Us</a></li>
           </ul>
-        </div>
-        <div>
-          <h3>Contact</h3>
-          <ul>
-            <li><a href="mailto:guide@wildsanctuary.love">guide@wildsanctuary.love</a></li>
-            <li><a href="tel:+17047719093">+1 704-771-9093</a></li>
-          </ul>
-        </div>
+        </nav>
       </div>
-      <div class="footer-base">
-        <span>&copy; 2026 Wild Sanctuary</span>
-        <span>All my relations</span>
-      </div>
-    </div>
-  </footer>
+    </header>
 
-  <script src="js/site.js" defer></script>
-</body>
+    <main id="main">
+      <section class="pagehead" aria-labelledby="page-title">
+        <div
+          class="pagehead-media"
+          aria-hidden="true"
+          style="
+            background-image: url('assets/photos/forest-floor/moss-mushroom-backlit.jpg');
+          "
+        ></div>
+        <div class="wrap">
+          <p class="eyebrow">About Us</p>
+          <h1 id="page-title">
+            A blossoming dream of living in harmony with nature
+          </h1>
+          <p class="lead">
+            To give back from the loving generosity that has been gifted to us,
+            in a way that fosters the thriving of all life on Earth — including
+            Earth herself.
+          </p>
+        </div>
+      </section>
+
+      <section class="band band--litter" aria-labelledby="dream-title">
+        <div class="wrap">
+          <div class="grid grid--split">
+            <div class="rise">
+              <p class="eyebrow">The Dream</p>
+              <h2 id="dream-title">Conservation spaces, rural and urban</h2>
+            </div>
+            <div class="prose rise rise--1">
+              <p>
+                Wild Sanctuary is a unifying of lands to gather in the living,
+                and return to the Earth after we have transitioned in natural
+                and beautiful ways within our Friends and Family Forest. The
+                Forest will tend green burial, human composting, tree pod
+                burial, and gardens for those alchemized to ash.
+              </p>
+              <p>
+                Each individual land stewardship project will have its own
+                intention to feed the Earth, community, and this dance into
+                harmony: trails to walk, edible gardens, ceremonies of all
+                kinds, permaculture and herbalist programs, retreats, parks,
+                soil regeneration, and sanctuary to grieve. Each Wild Sanctuary
+                land’s intention — urban or rural — centers preservation,
+                regeneration, and education.
+              </p>
+              <p>
+                Wild Sanctuary is organised as a faith-based nonprofit under
+                section <strong>508(c)(1)(a)</strong> of the Internal Revenue
+                Code — the provision under which a church is treated as
+                tax-exempt under 501(c)(3) without filing a separate
+                application. Gifts are intended to be deductible to the extent
+                the law allows; please confirm your own situation with your tax
+                advisor.
+              </p>
+              <p>
+                Our reverence is for the Earth and for the cycles of life,
+                death, and rebirth. You do not need to share any particular
+                faith to be buried here, to walk here, or to belong here. All
+                are welcome and encouraged to connect.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="band band--litter" aria-labelledby="founder-title">
+        <div class="wrap">
+          <div class="head rise">
+            <p class="eyebrow">Who We Are</p>
+            <h2 id="founder-title">Meet our founder</h2>
+          </div>
+          <div class="founder rise rise--1">
+            <img
+              class="founder-portrait"
+              src="assets/photos/people/nikki-seward.jpg"
+              alt="Nikki Seward outdoors among high-desert sagebrush at golden hour, one hand resting at her collarbone, looking into the distance."
+              width="800"
+              height="1000"
+              loading="lazy"
+              decoding="async"
+            />
+            <div>
+              <h3>Nikki Seward</h3>
+              <p class="founder-role">Co-creator of Wild Sanctuary</p>
+              <div class="prose">
+                <p>
+                  I am a sovereign vessel for unconditional love, and I am the
+                  embodiment of life itself. I am a lover, steward, and willing
+                  student of Earth. I am a mother, partner, (grand)daughter,
+                  friend, and ancestor. I am Nikki.
+                </p>
+                <p>
+                  I value ease, compassion, kindness, truth, and commitment. I
+                  prefer to move with the intuitive inspiration that is alive
+                  within and around me. I enjoy practicing and living my yoga,
+                  as well as anything outdoors — hiking, floating, forest
+                  bathing, playing, picnicking, paddle boarding, gardening, and
+                  more.
+                </p>
+                <p>
+                  Friends and Family Forest fell into my awareness in my early
+                  twenties and has been a dream ever since. As I have evolved
+                  and matured, its meaning and the layers it touches continue to
+                  reveal themselves. Beyond the sustainability and beauty of
+                  this practice, it touches our relationship to ourselves as
+                  nature; the power we hold when we remember our
+                  interconnection; the choice that is created; the community
+                  that is solidified and widened beyond the human; and the
+                  access we have to live more fully, authentically, gratefully,
+                  and lovingly with a natural relationship to death.
+                </p>
+                <p>
+                  I have been gifted this life and dream on this beautiful
+                  planet. I desire to honor it and gift it back in the
+                  generosity in which it was given, for the benefit of all
+                  beings, everywhere.
+                </p>
+                <p><em>Lokah Samastah Sukhino Bhavantu.</em></p>
+                <p>
+                  I invite you to join me in this revolution of remembrance,
+                  relationship, and reciprocity.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section
+        class="band band--paper"
+        id="status"
+        aria-labelledby="status-title"
+      >
+        <div class="wrap">
+          <div class="head rise">
+            <p class="eyebrow">Where We Are Now</p>
+            <h2 id="status-title">Honest about the stage we're in</h2>
+          </div>
+
+          <ol class="ladder">
+            <li class="rise">
+              <span class="ladder-when">Now</span>
+              <div>
+                <h3>Establishing and gathering</h3>
+                <p>
+                  Wild Sanctuary is established as a faith-based nonprofit and
+                  is building the community, resources, and relationships the
+                  land will need. Soil transformation is available today through
+                  our licensed partners. We are looking for acreage in the USA
+                  and for a land trust to hold the conservation easement.
+                </p>
+              </div>
+            </li>
+            <li class="rise rise--1">
+              <span class="ladder-when">Next</span>
+              <div>
+                <h3>Securing the land</h3>
+                <p>
+                  Once land is secured, our next step is to prepare natural
+                  burial, memorial trees, and cremation gardens. We will build
+                  housing for grief tending stays, ceremonies, programming, and
+                  gatherings, and create a permaculture landscape to sustain our
+                  coming projects.
+                </p>
+              </div>
+            </li>
+            <li class="rise rise--2">
+              <span class="ladder-when">Then</span>
+              <div>
+                <h3>The Transformation Temple</h3>
+                <p>
+                  In states where human composting is legal, we plan to
+                  construct the Transformation Temple and harvest the plants
+                  needed for the process from the land.
+                </p>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <section
+        class="band band--paper"
+        id="support"
+        aria-labelledby="support-title"
+      >
+        <div class="wrap">
+          <div class="head rise">
+            <p class="eyebrow">Support Us</p>
+            <h2 id="support-title">Help us reach the land</h2>
+            <p class="lead">
+              Every contribution goes toward land acquisition, stewardship, and
+              building a sanctuary where life gives life.
+            </p>
+          </div>
+
+          <form class="give rise" data-give="mailto:guide@wildsanctuary.love">
+            <fieldset class="give-set">
+              <legend class="give-legend">Choose an amount</legend>
+              <div class="gifts">
+                <button
+                  class="gift"
+                  type="button"
+                  aria-pressed="false"
+                  data-amount="25"
+                >
+                  <strong>$25</strong><span>Seed</span>
+                </button>
+                <button
+                  class="gift"
+                  type="button"
+                  aria-pressed="false"
+                  data-amount="50"
+                >
+                  <strong>$50</strong><span>Sapling</span>
+                </button>
+                <button
+                  class="gift"
+                  type="button"
+                  aria-pressed="true"
+                  data-amount="100"
+                >
+                  <strong>$100</strong><span>Tree</span>
+                </button>
+                <button
+                  class="gift"
+                  type="button"
+                  aria-pressed="false"
+                  data-amount="500"
+                >
+                  <strong>$500</strong><span>Grove</span>
+                </button>
+              </div>
+            </fieldset>
+
+            <div class="field stack-top--sm">
+              <label for="gift-custom">Or another amount</label>
+              <input
+                type="text"
+                id="gift-custom"
+                name="custom"
+                inputmode="decimal"
+                placeholder="$"
+              />
+            </div>
+
+            <div class="stack-top--sm">
+              <button class="btn btn--ground" type="submit">
+                Arrange this gift
+              </button>
+              <p class="field-hint">
+                Online giving is not set up yet. This opens an email to our team
+                with the amount filled in, and we will follow up the same way a
+                person would. You can also call
+                <a class="textlink" href="tel:+17047719093">+1 704-771-9093</a>.
+              </p>
+              <p class="form-status" role="status" aria-live="polite"></p>
+            </div>
+          </form>
+
+          <div class="stack-top">
+            <h3 class="give-sub rise">Other ways to help</h3>
+            <div class="grid grid--3">
+              <div class="tile rise">
+                <h3>A land trust partner</h3>
+                <p>
+                  Every conservation burial ground in the country pairs with a
+                  land trust that holds the easement. If you work with one, this
+                  is the introduction we most need.
+                </p>
+              </div>
+              <div class="tile rise rise--1">
+                <h3>Land donation</h3>
+                <p>
+                  Have acreage in an urban or rural area? Donating property is
+                  the single most direct way to grow the sanctuary.
+                </p>
+              </div>
+              <div class="tile rise rise--2">
+                <h3>Land stewardship</h3>
+                <p>
+                  We are looking for herbal and permaculture stewards to guide
+                  ecological restoration and build programs on the land.
+                </p>
+              </div>
+              <div class="tile rise">
+                <h3>Referral partners</h3>
+                <p>
+                  We work with senior communities, hospices, and death-planning
+                  providers. If you serve families at end of life, we would like
+                  to meet you.
+                </p>
+              </div>
+              <div class="tile rise rise--1">
+                <h3>Legal guidance</h3>
+                <p>
+                  We are seeking a lawyer to help navigate green burial
+                  legality, land trusts, and nonprofit governance.
+                </p>
+              </div>
+              <div class="tile rise rise--2">
+                <h3>Join the board</h3>
+                <p>
+                  Bring your expertise in finance, fundraising, ceremony, or
+                  earth stewardship to a board that shares this vision.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section
+        class="band band--tight band--topsoil"
+        aria-labelledby="cta-title"
+      >
+        <div class="wrap">
+          <div class="head head--center head--tight rise">
+            <h2 id="cta-title">Want to talk it through?</h2>
+            <p class="lead">
+              We would rather have a conversation than sell you anything.
+            </p>
+          </div>
+          <div class="btn-row btn-row--center rise rise--1">
+            <a class="btn btn--sand btn--go" href="services.html#contact"
+              >Book a consultation</a
+            >
+            <a class="btn btn--ghost" href="services.html">See services</a>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="wrap">
+        <div class="footer-grid">
+          <div>
+            <h2>Wild Sanctuary</h2>
+            <p class="footer-tag">Where life gives life.</p>
+            <p class="footer-about">
+              Wild Sanctuary is a faith-based nonprofit for the living and the
+              dead. We inspire more harmonious relationships with nature — and
+              the nature we are. We are working toward burial grounds that
+              conserve and regenerate the land, nurturing a loving connection to
+              the place we all call home: Earth and body.
+            </p>
+          </div>
+          <div>
+            <h3>Explore</h3>
+            <ul>
+              <li><a href="index.html">Home</a></li>
+              <li><a href="about.html">About</a></li>
+              <li><a href="services.html">Services</a></li>
+              <li><a href="experience.html">Experience</a></li>
+              <li><a href="support.html">Support us</a></li>
+            </ul>
+          </div>
+          <div>
+            <h3>Contact</h3>
+            <ul>
+              <li>
+                <a
+                  href="mailto:guide@wildsanctuary.love?subject=Mailing%20list%20interest"
+                  >Request mailing list updates</a
+                >
+              </li>
+              <li>
+                <a href="mailto:guide@wildsanctuary.love"
+                  >guide@wildsanctuary.love</a
+                >
+              </li>
+              <li><a href="tel:+17047719093">+1 704-771-9093</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-base">
+          <span>&copy; 2026 Wild Sanctuary</span>
+          <span>All my relations</span>
+        </div>
+      </div>
+    </footer>
+
+    <script src="js/site.js" defer></script>
+  </body>
 </html>

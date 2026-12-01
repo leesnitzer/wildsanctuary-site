@@ -1,0 +1,309 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Support Us — Wild Sanctuary</title>
+    <meta name="description" content="Help this dream take root" />
+
+    <meta property="og:title" content="Support Us — Wild Sanctuary" />
+    <meta property="og:description" content="Help this dream take root" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Wild Sanctuary" />
+    <meta name="theme-color" content="#241F19" />
+
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23241F19'/%3E%3Ccircle cx='16' cy='11' r='4.6' fill='%239BAF88'/%3E%3Cg stroke='%23B5762A' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M6 20h20'/%3E%3Cpath d='M6 25h20'/%3E%3C/g%3E%3C/svg%3E"
+    />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@1,400&family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..600,0..100,0..1;1,9..144,300..600,0..100,0..1&family=Geist+Mono:wght@400..500&family=Italiana&family=Source+Sans+3:ital,wght@0,300..700;1,400&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/styles.css" />
+
+    <!-- Sets the flag that gates .rise's opacity: 0 start state. Inline and
+       render-blocking on purpose: if the scroll reveals were hidden by default
+       with no script running, every .rise block on the page would stay
+       invisible. Nothing else may depend on this class. -->
+    <script>
+      document.documentElement.classList.add('js');
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to main content</a>
+
+    <header class="nav">
+      <div class="nav-inner">
+        <a class="nav-logo" href="index.html">Wild Sanctuary</a>
+        <!-- Hidden above 767px; below it this is the only way into the menu. -->
+        <button
+          class="nav-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="nav-menu"
+        >
+          <span class="nav-bars" aria-hidden="true"></span>
+          <span class="nav-toggle-text" data-label="open">Menu</span>
+          <span class="nav-toggle-text" data-label="close">Close</span>
+        </button>
+        <nav id="nav-menu" aria-label="Main">
+          <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="experience.html">Experience</a></li>
+            <li><a href="support.html" aria-current="page">Support Us</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="pagehead" aria-labelledby="page-title">
+        <div
+          class="pagehead-media"
+          aria-hidden="true"
+          style="
+            background-image: url('assets/photos/life/seedling-dew-dark-soil.jpg');
+          "
+        ></div>
+        <div class="wrap">
+          <p class="eyebrow">Support Us</p>
+          <h1 id="page-title">Help this dream take root</h1>
+        </div>
+      </section>
+      <section
+        class="band band--paper"
+        id="giving"
+        aria-labelledby="giving-title"
+      >
+        <div class="wrap">
+          <div class="head rise">
+            <p class="eyebrow">Support Us</p>
+            <h2 id="giving-title">Help us reach the land</h2>
+            <p class="lead">
+              This is a big dream that we are actively creating. We cannot do
+              this alone. Whether you can support financially, with your time,
+              through word of mouth, or through connections, we are grateful.
+            </p>
+          </div>
+
+          <form class="give rise" data-give="mailto:guide@wildsanctuary.love">
+            <fieldset class="give-set">
+              <legend class="give-legend">Choose an amount</legend>
+              <div class="gifts">
+                <button
+                  class="gift"
+                  type="button"
+                  aria-pressed="false"
+                  data-amount="25"
+                >
+                  <strong>$25</strong><span>Seed</span>
+                </button>
+                <button
+                  class="gift"
+                  type="button"
+                  aria-pressed="false"
+                  data-amount="50"
+                >
+                  <strong>$50</strong><span>Sapling</span>
+                </button>
+                <button
+                  class="gift"
+                  type="button"
+                  aria-pressed="true"
+                  data-amount="100"
+                >
+                  <strong>$100</strong><span>Tree</span>
+                </button>
+                <button
+                  class="gift"
+                  type="button"
+                  aria-pressed="false"
+                  data-amount="500"
+                >
+                  <strong>$500</strong><span>Grove</span>
+                </button>
+              </div>
+            </fieldset>
+
+            <div class="field stack-top--sm">
+              <label for="gift-frequency">How would you like to give?</label
+              ><select id="gift-frequency" name="frequency">
+                <option>One-time gift</option>
+                <option>Monthly gift</option>
+              </select>
+            </div>
+            <div class="field stack-top--sm">
+              <label for="gift-custom">Or another amount</label>
+              <input
+                type="text"
+                id="gift-custom"
+                name="custom"
+                inputmode="decimal"
+                placeholder="$"
+              />
+            </div>
+
+            <div class="stack-top--sm">
+              <button class="btn btn--ground" type="submit">
+                Arrange this gift
+              </button>
+              <p class="field-hint">
+                Online giving is not set up yet. This opens an email to our team
+                with the amount filled in, and we will follow up the same way a
+                person would. You can also call
+                <a class="textlink" href="tel:+17047719093">+1 704-771-9093</a>.
+              </p>
+              <p class="form-status" role="status" aria-live="polite"></p>
+            </div>
+          </form>
+
+          <div class="stack-top">
+            <h3 class="give-sub rise">Other ways to help</h3>
+            <div class="grid grid--3">
+              <div class="tile rise">
+                <h3>A land trust partner</h3>
+                <p>
+                  Every conservation burial ground in the country pairs with a
+                  land trust that holds the easement. If you work with one, this
+                  is the introduction we most need.
+                </p>
+              </div>
+              <div class="tile rise rise--1">
+                <h3>Land donation</h3>
+                <p>
+                  Have acreage in an urban or rural area? Let’s talk about how
+                  your land could support the sanctuary.
+                  <a
+                    class="textlink"
+                    href="mailto:guide@wildsanctuary.love?subject=Land%20donation%20inquiry"
+                    >Discuss a land donation</a
+                  >.
+                </p>
+              </div>
+              <div class="tile rise rise--2">
+                <h3>Land stewardship</h3>
+                <p>
+                  We are looking for herbal and permaculture stewards to guide
+                  ecological restoration and build programs on the land.
+                </p>
+              </div>
+              <div class="tile rise">
+                <h3>Referral partners</h3>
+                <p>
+                  We work with senior communities, hospices, and death-planning
+                  providers. If you serve families at end of life, we would like
+                  to meet you.
+                </p>
+              </div>
+              <div class="tile rise rise--1">
+                <h3>Legal guidance</h3>
+                <p>
+                  We are seeking a lawyer to help navigate green burial
+                  legality, land trusts, and nonprofit governance.
+                </p>
+              </div>
+              <div class="tile rise rise--2">
+                <h3>Join the board</h3>
+                <p>
+                  Bring your expertise in finance, fundraising, ceremony, or
+                  earth stewardship to a board that shares this vision.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+      <section
+        class="band band--litter"
+        id="participate"
+        aria-labelledby="participate-title"
+      >
+        <div class="wrap">
+          <div class="head">
+            <p class="eyebrow">Other Ways to Give</p>
+            <h2 id="participate-title">Grow this dream with us</h2>
+          </div>
+          <div class="grid grid--2">
+            <div class="tile">
+              <h3>Become a member</h3>
+              <p>
+                Explore our planned memberships and express your interest in
+                joining the community.
+              </p>
+              <a class="btn btn--ground" href="experience.html#visit"
+                >Explore memberships</a
+              >
+            </div>
+            <div class="tile">
+              <h3>Give your time</h3>
+              <p>
+                Bring your care, skills, and connections to the work of growing
+                Wild Sanctuary.
+              </p>
+              <a class="btn btn--ground" href="experience.html#volunteer"
+                >Explore volunteering</a
+              >
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="wrap">
+        <div class="footer-grid">
+          <div>
+            <h2>Wild Sanctuary</h2>
+            <p class="footer-tag">Where life gives life.</p>
+            <p class="footer-about">
+              Wild Sanctuary is a faith-based nonprofit for the living and the
+              dead. We inspire more harmonious relationships with nature — and
+              the nature we are. We are working toward burial grounds that
+              conserve and regenerate the land, nurturing a loving connection to
+              the place we all call home: Earth and body.
+            </p>
+          </div>
+          <div>
+            <h3>Explore</h3>
+            <ul>
+              <li><a href="index.html">Home</a></li>
+              <li><a href="about.html">About</a></li>
+              <li><a href="services.html">Services</a></li>
+              <li><a href="experience.html">Experience</a></li>
+              <li><a href="support.html">Support us</a></li>
+            </ul>
+          </div>
+          <div>
+            <h3>Contact</h3>
+            <ul>
+              <li>
+                <a
+                  href="mailto:guide@wildsanctuary.love?subject=Mailing%20list%20interest"
+                  >Request mailing list updates</a
+                >
+              </li>
+              <li>
+                <a href="mailto:guide@wildsanctuary.love"
+                  >guide@wildsanctuary.love</a
+                >
+              </li>
+              <li><a href="tel:+17047719093">+1 704-771-9093</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-base">
+          <span>&copy; 2026 Wild Sanctuary</span>
+          <span>All my relations</span>
+        </div>
+      </div>
+    </footer>
+
+    <script src="js/site.js" defer></script>
+  </body>
+</html>

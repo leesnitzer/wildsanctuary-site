@@ -1,335 +1,605 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Services — Wild Sanctuary</title>
-  <meta name="description" content="Natural burial, soil transformation, and memorial trees in the Friends &amp; Family Forest — what each one costs, what it covers, and where each is legal.">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Services — Wild Sanctuary</title>
+    <meta
+      name="description"
+      content="Natural burial, soil transformation, and memorial trees in the Friends &amp; Family Forest — what each one costs, what it covers, and how to explore your options."
+    />
 
-  <meta property="og:title" content="Services — Wild Sanctuary">
-  <meta property="og:description" content="Natural burial, soil transformation, and memorial trees — what each costs and what it covers.">
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Wild Sanctuary">
-  <meta name="theme-color" content="#241F19">
+    <meta property="og:title" content="Services — Wild Sanctuary" />
+    <meta
+      property="og:description"
+      content="Natural burial, soil transformation, and memorial trees — what each costs and what it covers."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Wild Sanctuary" />
+    <meta name="theme-color" content="#241F19" />
 
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23241F19'/%3E%3Ccircle cx='16' cy='11' r='4.6' fill='%239BAF88'/%3E%3Cg stroke='%23B5762A' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M6 20h20'/%3E%3Cpath d='M6 25h20'/%3E%3C/g%3E%3C/svg%3E">
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23241F19'/%3E%3Ccircle cx='16' cy='11' r='4.6' fill='%239BAF88'/%3E%3Cg stroke='%23B5762A' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M6 20h20'/%3E%3Cpath d='M6 25h20'/%3E%3C/g%3E%3C/svg%3E"
+    />
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@1,400&family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..600,0..100,0..1;1,9..144,300..600,0..100,0..1&family=Geist+Mono:wght@400..500&family=Italiana&family=Source+Sans+3:ital,wght@0,300..700;1,400&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="css/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@1,400&family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..600,0..100,0..1;1,9..144,300..600,0..100,0..1&family=Geist+Mono:wght@400..500&family=Italiana&family=Source+Sans+3:ital,wght@0,300..700;1,400&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/styles.css" />
 
-  <!-- Sets the flag that gates .rise's opacity: 0 start state. Inline and
+    <!-- Sets the flag that gates .rise's opacity: 0 start state. Inline and
        render-blocking on purpose: if the scroll reveals were hidden by default
        with no script running, every .rise block on the page would stay
        invisible. Nothing else may depend on this class. -->
-  <script>document.documentElement.classList.add('js')</script>
-</head>
-<body>
-  <a class="skip" href="#main">Skip to main content</a>
+    <script>
+      document.documentElement.classList.add('js');
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to main content</a>
 
-  <header class="nav">
-    <div class="nav-inner">
-      <a class="nav-logo" href="index.html">Wild Sanctuary</a>
-      <!-- Hidden above 767px; below it this is the only way into the menu. -->
-      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-menu">
-        <span class="nav-bars" aria-hidden="true"></span>
-        <span class="nav-toggle-text" data-label="open">Menu</span>
-        <span class="nav-toggle-text" data-label="close">Close</span>
-      </button>
-      <nav id="nav-menu" aria-label="Main">
-        <ul class="nav-links">
-          <li><a href="index.html">Home</a></li>
-          <li><a href="about.html">About</a></li>
-          <li><a href="services.html" aria-current="page">Services</a></li>
-        </ul>
-      </nav>
-    </div>
-  </header>
-
-  <main id="main">
-
-    <section class="pagehead" aria-labelledby="page-title">
-      <div class="pagehead-media" aria-hidden="true"
-           style="background-image: url('assets/photos/forest-floor/ferns-lush-fronds.jpg')"></div>
-      <div class="wrap">
-        <p class="eyebrow">Services · Pets &amp; People</p>
-        <h1 id="page-title">Friends &amp; Family Forest</h1>
-        <p class="lead">We care for and protect the earth. We go back to the earth. We give back to the earth. We give back to all.</p>
-      </div>
-    </section>
-
-    <!-- The immediate-need door lands here. It has to be first, and honest. -->
-    <section class="band band--litter" id="immediate" aria-labelledby="immediate-title">
-      <div class="wrap">
-        <div class="head rise">
-          <p class="eyebrow">If Someone Has Died</p>
-          <h2 id="immediate-title">What we can arrange today</h2>
-          <p class="lead">Call <a class="textlink" href="tel:+17047719093">+1 704-771-9093</a> and a person will answer. Nothing below needs to be decided on the phone.</p>
-        </div>
-
-        <div class="grid grid--2">
-          <div class="notice rise">
-            <h3>Available now — soil transformation</h3>
-            <p>We arrange soil transformation through licensed partners in states where it is legal, including transport and paperwork. The finished soil comes back to your family, or to the Forest, or both.</p>
-          </div>
-          <div class="notice rise rise--1">
-            <h3>Not available yet — burial in the Forest</h3>
-            <p>We have not purchased the land. Natural burial and memorial trees begin the day we do. If you need a burial now, tell us where you are and we will point you to the nearest conservation burial ground, whether or not it is ours.</p>
-          </div>
-        </div>
-
-        <div class="btn-row stack-top rise rise--2">
-          <a class="btn btn--ground" href="tel:+17047719093">Call +1 704-771-9093</a>
-          <a class="btn btn--line btn--go" href="#contact">Send a message</a>
-        </div>
-      </div>
-    </section>
-
-    <!-- Pricing, itemised. The field's convention is no prices on the home
-         page and full detail one click in; this is the click. -->
-    <section class="band band--humus" aria-labelledby="offer-title">
-      <div class="wrap">
-        <div class="head rise">
-          <p class="eyebrow">What It Costs</p>
-          <h2 id="offer-title">Two ways to return, and one memorial you can add to either</h2>
-          <p class="lead">Every price below is the whole price. We publish it because a grieving family should not have to ask a salesperson what something costs.</p>
-        </div>
-
-        <div class="grid grid--2">
-          <div class="offer rise">
-            <h3>Natural burial</h3>
-            <p class="offer-kind">Land plot</p>
-            <p class="offer-price">$4,500</p>
-            <p>Laid directly into the earth at three to four feet, in the living soil layer — no embalming, no vault, nothing between a body and the ground it becomes.</p>
-            <p class="offer-covers-head">What it covers</p>
-            <ul class="offer-covers">
-              <li>A plot in the Friends &amp; Family Forest, recorded in your name</li>
-              <li>Opening and closing the grave in the living soil layer</li>
-              <li>A shroud or an untreated biodegradable casket</li>
-              <li>A located record of the site, with no upright headstone</li>
-              <li>Available for pets as well as people</li>
-            </ul>
-          </div>
-
-          <div class="offer rise rise--1">
-            <h3>Soil transformation</h3>
-            <p class="offer-kind">Human composting</p>
-            <p class="offer-price">$6,300</p>
-            <p>A gentle process that returns a body to nutrient-rich soil over a matter of weeks. Carried out by a licensed partner until our own Transformation Temple is built.</p>
-            <p class="offer-covers-head">What it covers</p>
-            <ul class="offer-covers">
-              <li>The full transformation process, start to finish</li>
-              <li>Transport and all required paperwork</li>
-              <li>Roughly a cubic yard of finished soil</li>
-              <li>Soil returned to your family, gifted to the Forest, or both</li>
-              <li>Can be combined with a memorial tree</li>
-            </ul>
-          </div>
-        </div>
-
-        <div class="addon rise rise--2">
-          <div>
-            <p class="eyebrow">Add on to either — or to a cremation arranged elsewhere</p>
-            <h3>Memorial tree</h3>
-            <p>A living marker instead of a stone: a tree planted in the Forest, in a place you choose. This is an add-on rather than a third package — it attaches to natural burial, soil transformation, or ashes from a cremation you have already arranged.</p>
-          </div>
-          <p class="addon-price">$1,440<small>Add on</small></p>
-        </div>
-
-        <div class="notice stack-top rise">
-          <h3>Two things to know about these prices</h3>
-          <p>They are current as of August 2026, and they are what we will honour. Nothing is charged for natural burial or a memorial tree until the land is secured and we can actually perform the service.</p>
-        </div>
-
-        <p class="stack-top rise">
-          Not sure which fits? <a class="textlink" href="#contact">Book a consultation</a> — we will walk through it with you, at no cost.
-        </p>
-      </div>
-    </section>
-
-    <section class="band band--tight band--paper" aria-labelledby="partners-title">
-      <div class="wrap">
-        <div class="head head--center rise">
-          <p class="eyebrow">In Partnership</p>
-          <h2 id="partners-title">We don't do this alone</h2>
-          <p class="lead">Until our own Transformation Temple is built, soil transformation is carried out by established, licensed providers in states where the practice is legal. We say who they are because you deserve to know whose hands your person is in.</p>
-        </div>
-        <ul class="chips chips--center rise rise--1">
-          <li class="chip">Recompose</li>
-          <li class="chip">Earth Funeral</li>
-          <li class="chip">Return Home</li>
-        </ul>
-      </div>
-    </section>
-
-    <!-- Genuinely useful, and nobody else in the field publishes it. -->
-    <section class="band band--litter" aria-labelledby="legal-title">
-      <div class="wrap">
-        <div class="head rise">
-          <p class="eyebrow">Where This Is Legal</p>
-          <h2 id="legal-title">The short answer is that natural burial is legal everywhere</h2>
-          <p class="lead">No state bans it. None requires a casket, and none requires embalming except in narrow circumstances. The variation is in who has to be involved, and in the newer practices.</p>
-        </div>
-
-        <div class="table-scroll rise">
-          <table class="legal-table">
-            <caption>Reviewed August 2026. A summary, not legal advice — county zoning, groundwater rules, and a cemetery's own bylaws all sit on top of state law.</caption>
-            <thead>
-              <tr>
-                <th scope="col">Practice</th>
-                <th scope="col">Where it stands</th>
-                <th scope="col">The detail that matters</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <th scope="row">Natural burial</th>
-                <td><span class="legal-status legal-status--yes">All 50 states</span></td>
-                <td>Forty-two jurisdictions let a family carry it out themselves. Nine states require a licensed funeral director for at least one step.</td>
-              </tr>
-              <tr>
-                <th scope="row">Soil transformation</th>
-                <td><span class="legal-status legal-status--pending">14 states</span></td>
-                <td>Arizona, California, Colorado, Delaware, Georgia, Maine, Maryland, Minnesota, Nevada, New Jersey, New York, Oregon, Vermont, and Washington. Ten more states have a bill introduced. California's law is not operative until January 2027.</td>
-              </tr>
-              <tr>
-                <th scope="row">Burial on private land</th>
-                <td><span class="legal-status legal-status--no">County decides</span></td>
-                <td>Forty states defer to county and municipal zoning. Five attach extra conditions, and six jurisdictions require an established cemetery.</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-
-        <p class="stack-top rise rise--1">Legality is not the same as availability. Of roughly 520 certified green burial grounds in North America, only 26 tie each burial to permanently protected land. Tell us where you live and we will tell you honestly what is within reach.</p>
-      </div>
-    </section>
-
-    <section class="band band--paper" aria-labelledby="land-title">
-      <div class="wrap">
-        <div class="head rise">
-          <p class="eyebrow">Our Community</p>
-          <h2 id="land-title">A sanctuary is for the living too</h2>
-          <p class="lead">Come walk it, learn on it, grieve on it, and eat from it — long before you return to it.</p>
-        </div>
-        <div class="grid grid--3">
-          <div class="tile rise">
-            <h3>Trails</h3>
-            <p>Walking paths through the Forest, open to families visiting their people.</p>
-          </div>
-          <div class="tile rise rise--1">
-            <h3>Edible gardens</h3>
-            <p>Permaculture beds and food forest plantings, tended alongside the memorial groves.</p>
-          </div>
-          <div class="tile rise rise--2">
-            <h3>Grief tending stay</h3>
-            <p>Natural housing on the land, so a family can stay close in the days that matter most.</p>
-          </div>
-          <div class="tile rise">
-            <h3>Education programs</h3>
-            <p>Death literacy, natural burial, permaculture, and land stewardship — taught where it happens.</p>
-          </div>
-          <div class="tile rise rise--1">
-            <h3>Events &amp; ceremony</h3>
-            <p>Seasonal gatherings, ceremony, and celebrations of life held on the grounds.</p>
-          </div>
-          <div class="tile rise rise--2">
-            <h3>Pets welcome</h3>
-            <p>Our animal companions can find their resting place in the Forest too.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="band band--topsoil" id="contact" aria-labelledby="contact-title">
-      <div class="wrap">
-        <div class="head rise">
-          <p class="eyebrow">Connect</p>
-          <h2 id="contact-title">Book a consultation</h2>
-          <p class="lead">Planning years ahead, facing a loss today, or just beginning to wonder what the options are — there is no wrong time to start, and no cost to asking.</p>
-        </div>
-
-        <ul class="reach rise">
-          <li>
-            <p class="reach-key">Call</p>
-            <a href="tel:+17047719093">+1 704-771-9093</a>
-          </li>
-          <li>
-            <p class="reach-key">Email</p>
-            <a href="mailto:guide@wildsanctuary.love">guide@wildsanctuary.love</a>
-          </li>
-        </ul>
-
-        <form class="form rise rise--1" data-mailto="mailto:guide@wildsanctuary.love" novalidate>
-          <div class="field-pair">
-            <div class="field">
-              <label for="name">Your name</label>
-              <input type="text" id="name" name="name" autocomplete="name" required>
-            </div>
-            <div class="field">
-              <label for="email">Email</label>
-              <input type="email" id="email" name="email" autocomplete="email" required>
-            </div>
-          </div>
-          <div class="field">
-            <label for="topic">What can we help with?</label>
-            <select id="topic" name="topic">
-              <option value="">Choose one</option>
-              <option>Someone has died</option>
-              <option>Natural burial</option>
-              <option>Soil transformation</option>
-              <option>Memorial tree</option>
-              <option>A pet</option>
-              <option>Visiting the land</option>
-              <option>Partnership or referral</option>
-              <option>Something else</option>
-            </select>
-          </div>
-          <div class="field">
-            <label for="message">Message</label>
-            <textarea id="message" name="message" required></textarea>
-            <span class="field-hint">Share whatever feels useful. You do not need the right words.</span>
-          </div>
-          <button class="btn btn--sand" type="submit">Send message</button>
-          <p class="form-status" role="status" aria-live="polite"></p>
-        </form>
-      </div>
-    </section>
-
-  </main>
-
-  <footer class="footer">
-    <div class="wrap">
-      <div class="footer-grid">
-        <div>
-          <h2>Wild Sanctuary</h2>
-          <p class="footer-tag">Where life gives life.</p>
-        </div>
-        <div>
-          <h3>Explore</h3>
-          <ul>
+    <header class="nav">
+      <div class="nav-inner">
+        <a class="nav-logo" href="index.html">Wild Sanctuary</a>
+        <!-- Hidden above 767px; below it this is the only way into the menu. -->
+        <button
+          class="nav-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="nav-menu"
+        >
+          <span class="nav-bars" aria-hidden="true"></span>
+          <span class="nav-toggle-text" data-label="open">Menu</span>
+          <span class="nav-toggle-text" data-label="close">Close</span>
+        </button>
+        <nav id="nav-menu" aria-label="Main">
+          <ul class="nav-links">
             <li><a href="index.html">Home</a></li>
             <li><a href="about.html">About</a></li>
-            <li><a href="services.html">Services</a></li>
-            <li><a href="about.html#support">Support us</a></li>
+            <li><a href="services.html" aria-current="page">Services</a></li>
+            <li><a href="experience.html">Experience</a></li>
+            <li><a href="support.html">Support Us</a></li>
           </ul>
-        </div>
-        <div>
-          <h3>Contact</h3>
-          <ul>
-            <li><a href="mailto:guide@wildsanctuary.love">guide@wildsanctuary.love</a></li>
-            <li><a href="tel:+17047719093">+1 704-771-9093</a></li>
-          </ul>
-        </div>
+        </nav>
       </div>
-      <div class="footer-base">
-        <span>&copy; 2026 Wild Sanctuary</span>
-        <span>All my relations</span>
-      </div>
-    </div>
-  </footer>
+    </header>
 
-  <script src="js/site.js" defer></script>
-</body>
+    <main id="main">
+      <section class="pagehead" aria-labelledby="page-title">
+        <div
+          class="pagehead-media"
+          aria-hidden="true"
+          style="
+            background-image: url('assets/photos/forest-floor/ferns-lush-fronds.jpg');
+          "
+        ></div>
+        <div class="wrap">
+          <p class="eyebrow">Services · Pets &amp; People</p>
+          <h1 id="page-title">Ways to return to the Earth</h1>
+        </div>
+      </section>
+
+      <!-- The immediate-need door lands here. It has to be first, and honest. -->
+      <section
+        class="band band--litter"
+        id="immediate"
+        aria-labelledby="immediate-title"
+      >
+        <div class="wrap">
+          <div class="head rise">
+            <p class="eyebrow">Immediate Need</p>
+            <h2 id="immediate-title">What we can arrange today</h2>
+            <p class="lead">
+              Call
+              <a class="textlink" href="tel:+17047719093">+1 704-771-9093</a>
+              and a person will answer. Nothing below needs to be decided on the
+              phone.
+            </p>
+          </div>
+
+          <div class="grid grid--2">
+            <div class="notice rise">
+              <h3>Available now — soil transformation</h3>
+              <p>
+                We can help you explore soil transformation through licensed
+                partners in states where it is legal. Please confirm
+                transportation, paperwork, and the care process with the
+                provider. The finished soil comes back to your family, or to the
+                Forest, or both.
+              </p>
+            </div>
+            <div class="notice rise rise--1">
+              <h3>Not available yet — burial in the Forest</h3>
+              <p>
+                We have not purchased the land. Natural burial, memorial trees,
+                and cremation gardens are planned once land is secured and
+                ready. If you need a burial now, tell us where you are and we
+                will point you to the nearest conservation burial ground,
+                whether or not it is ours.
+              </p>
+            </div>
+          </div>
+
+          <div class="btn-row stack-top rise rise--2">
+            <a class="btn btn--ground" href="tel:+17047719093"
+              >Call +1 704-771-9093</a
+            >
+            <a class="btn btn--line btn--go" href="#contact">Send a message</a>
+          </div>
+        </div>
+      </section>
+      <section
+        class="band band--paper"
+        id="planning"
+        aria-labelledby="planning-title"
+      >
+        <div class="wrap">
+          <div class="head">
+            <p class="eyebrow">Planning Ahead</p>
+            <h2 id="planning-title">A conversation, at your pace</h2>
+          </div>
+          <p>
+            You may be years from needing anything. We invite you back into your
+            power, relation, and choice. Explore the ways to return, share what
+            matters to you, and ask about options for your family.
+          </p>
+          <p>Let’s just talk — no cost, nothing to sign.</p>
+          <p>
+            <a class="textlink" href="#plot-purchase"
+              >Explore purchasing a future burial plot</a
+            >
+          </p>
+          <a class="btn btn--ground" href="#contact">Book a consultation</a>
+        </div>
+      </section>
+
+      <!-- Pricing, itemised. The field's convention is no prices on the home
+         page and full detail one click in; this is the click. -->
+      <section class="band band--humus" aria-labelledby="offer-title">
+        <div class="wrap">
+          <div class="head rise">
+            <p class="eyebrow">What It Costs</p>
+            <h2 id="offer-title">Explore your options</h2>
+            <p class="lead">
+              Explore the offerings planned for our Friends &amp; Family Forest.
+              Please contact us to confirm availability, inclusions, and the
+              next steps for your family.
+            </p>
+          </div>
+
+          <div class="grid grid--2">
+            <div class="offer rise" id="burial">
+              <h3>Natural burial</h3>
+              <p class="offer-kind">Land plot</p>
+              <p class="offer-price">$4,500</p>
+              <p>
+                Laid peacefully and naturally into the earth, in the living soil
+                layer. With the option to be wrapped in natural fibers; adorned
+                with flowers, oils, or herbs; with or without a biodegradable
+                casket.
+              </p>
+              <p class="availability">
+                Burial services are coming soon. Ask about purchasing a future
+                plot while land is being secured.
+              </p>
+              <p>
+                Transportation and death certificate paperwork are not handled
+                by Wild Sanctuary at this time. Please contact a funeral home
+                for assistance before coming into our care.
+              </p>
+              <p class="offer-covers-head">What it covers</p>
+              <ul class="offer-covers">
+                <li>
+                  A plot in the Friends &amp; Family Forest, recorded in your
+                  name
+                </li>
+                <li>Opening and closing the grave in the living soil layer</li>
+                <li>A shroud or an untreated biodegradable casket</li>
+                <li>A located record of the site, with no upright headstone</li>
+                <li>Available for pets as well as people</li>
+                <li>Can be combined with a memorial tree</li>
+                <li>Private wake</li>
+                <li>Funeral ceremony in your hands</li>
+                <li>Wild Sanctuary membership access</li>
+              </ul>
+              <a class="btn btn--sand" href="#plot-purchase"
+                >Request a plot purchase</a
+              >
+            </div>
+
+            <div class="offer rise rise--1" id="transformation">
+              <h3>Soil transformation</h3>
+              <p class="offer-kind">Human composting</p>
+              <p class="offer-price">$6,300</p>
+              <p>
+                A gentle process that returns a body to nutrient-rich soil over
+                a matter of weeks. Carried out by a licensed partner until our
+                own Transformation Temple is built.
+              </p>
+              <p class="offer-covers-head">What it covers</p>
+              <ul class="offer-covers">
+                <li>The full transformation process, start to finish</li>
+                <li>
+                  Transportation and paperwork arrangements to confirm with the
+                  licensed provider
+                </li>
+                <li>Roughly a cubic yard of finished soil</li>
+                <li>
+                  Soil returned to your family, gifted to the Forest, or both
+                </li>
+                <li>Can be combined with a memorial tree</li>
+                <li>Private wake</li>
+                <li>Funeral ceremony in your hands</li>
+                <li>Ask us about options for pets; provider services vary</li>
+                <li>Wild Sanctuary membership access</li>
+              </ul>
+              <a class="btn btn--sand" href="#contact"
+                >Ask about soil transformation</a
+              >
+            </div>
+          </div>
+
+          <div class="offer rise" id="cremation">
+            <h3>Cremation gardens</h3>
+            <p class="offer-kind">Spreading grounds</p>
+            <p class="offer-price">$450</p>
+            <p class="availability">
+              Planned offering — land is being secured.
+            </p>
+            <p>
+              Designated spreading grounds to allow your loved one’s ashes to be
+              free with the wind and amongst the flowers. Options will include
+              burial in eco-urns in designated areas.
+            </p>
+            <p class="offer-covers-head">What it covers</p>
+            <ul class="offer-covers">
+              <li>A wild and free resting place to pollinate love and life</li>
+              <li>Available for pets as well as people</li>
+              <li>Wild Sanctuary membership access</li>
+            </ul>
+            <a class="btn btn--sand" href="#contact"
+              >Ask about cremation gardens</a
+            >
+          </div>
+          <div class="addon rise rise--2" id="tree">
+            <div>
+              <p class="eyebrow">Add ons</p>
+              <h3>Memorial tree</h3>
+              <p>
+                A living marker instead of a stone: a tree planted in the
+                Forest, in a place you choose. It attaches to natural burial,
+                soil transformation, or ashes from a cremation you have already
+                arranged.
+              </p>
+            </div>
+            <p class="addon-price">$1,440<small>Add on</small></p>
+          </div>
+
+          <div class="addon rise" id="officiant">
+            <div>
+              <p class="eyebrow">Add ons</p>
+              <h3>Funeral officiant</h3>
+              <p>
+                Rest easy knowing your loved one will be honored with a personal
+                and unique ceremony at their time of return, by a trusted
+                officiant who will guide, support, and share their voice during
+                the service.
+              </p>
+              <a class="btn btn--sand" href="#contact"
+                >Ask about an officiant</a
+              >
+            </div>
+            <p class="addon-price">$1,800<small>Add on</small></p>
+          </div>
+          <p class="stack-top">
+            Please
+            <a class="textlink" href="#plot-purchase"
+              >reach out for multiple land plot options</a
+            >.
+          </p>
+
+          <p class="stack-top rise">
+            Not sure which fits?
+            <a class="textlink" href="#contact">Book a consultation</a> — we
+            will walk through it with you, at no cost.
+          </p>
+        </div>
+      </section>
+
+      <section
+        class="band band--duff"
+        id="benefits"
+        aria-labelledby="benefits-title"
+      >
+        <div class="wrap">
+          <div class="head">
+            <p class="eyebrow">Friends &amp; Family Forest</p>
+            <h2 id="benefits-title">Belonging to something living</h2>
+          </div>
+          <p class="lead">
+            The vision behind joining our Forest is about the life around us, as
+            well as how we return.
+          </p>
+          <ul class="benefits">
+            <li>
+              A resting place without taking on the expense of owning and
+              maintaining land
+            </li>
+            <li>
+              Conservation and regeneration of habitats for future generations
+            </li>
+            <li>Natural practices with a lighter impact</li>
+            <li>
+              Recorded burial locations for family history and peace of mind
+            </li>
+            <li>Community engagement, connection, and support</li>
+            <li>A relationship with land and life</li>
+            <li>Support for education and land stewardship projects</li>
+          </ul>
+        </div>
+      </section>
+      <section
+        class="band band--tight band--paper"
+        aria-labelledby="partners-title"
+      >
+        <div class="wrap">
+          <div class="head head--center rise">
+            <p class="eyebrow">In Partnership</p>
+            <h2 id="partners-title">We don't do this alone</h2>
+            <p class="lead">
+              Until our own Transformation Temple is built, soil transformation
+              is carried out by established, licensed providers in states where
+              the practice is legal. We say who they are because you deserve to
+              know whose hands your person is in.
+            </p>
+          </div>
+          <ul class="chips chips--center rise rise--1">
+            <li class="chip">Recompose</li>
+            <li class="chip">Earth Funeral</li>
+            <li class="chip">Return Home</li>
+          </ul>
+        </div>
+      </section>
+
+      <!-- Genuinely useful, and nobody else in the field publishes it. -->
+
+      <section
+        class="band band--paper"
+        id="plot-purchase"
+        aria-labelledby="purchase-title"
+      >
+        <div class="wrap">
+          <div class="head">
+            <p class="eyebrow">Planning Ahead</p>
+            <h2 id="purchase-title">Put down roots for the future</h2>
+            <p class="lead">
+              Interested in purchasing one or more future burial plots? Tell us
+              what you have in mind, and we will talk through the options with
+              you.
+            </p>
+          </div>
+          <div class="prose">
+            <p>
+              Land is still being secured. This is a purchase inquiry, not a
+              completed reservation. Our team will discuss the site,
+              availability, agreement, payment arrangements, and what happens if
+              plans change before you make a commitment.
+            </p>
+            <p>
+              Natural burial is listed at $4,500 per plot. Ask us about options
+              for multiple plots.
+            </p>
+          </div>
+          <form
+            class="form stack-top"
+            data-mailto="mailto:guide@wildsanctuary.love"
+            novalidate
+          >
+            <input
+              type="hidden"
+              name="topic"
+              value="Future burial plot purchase"
+            />
+            <div class="field-pair">
+              <div class="field">
+                <label for="purchase-name">Your name</label
+                ><input
+                  id="purchase-name"
+                  name="name"
+                  autocomplete="name"
+                  required
+                />
+              </div>
+              <div class="field">
+                <label for="purchase-email">Email</label
+                ><input
+                  type="email"
+                  id="purchase-email"
+                  name="email"
+                  autocomplete="email"
+                  required
+                />
+              </div>
+            </div>
+            <div class="field">
+              <label for="purchase-plots"
+                >How many plots are you considering?</label
+              ><input
+                type="number"
+                id="purchase-plots"
+                name="plots"
+                min="1"
+                step="1"
+                value="1"
+                required
+              />
+            </div>
+            <div class="field">
+              <label for="purchase-message"
+                >What would you like us to know?</label
+              ><textarea
+                id="purchase-message"
+                name="message"
+                required
+              ></textarea>
+            </div>
+            <button class="btn btn--ground" type="submit">
+              Prepare purchase inquiry
+            </button>
+            <p class="field-hint">
+              Opens your email app for you to review and send. No payment is
+              taken and no plot is reserved by this form.
+            </p>
+            <p class="form-status" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </section>
+      <section
+        class="band band--topsoil"
+        id="contact"
+        aria-labelledby="contact-title"
+      >
+        <div class="wrap">
+          <div class="head rise">
+            <p class="eyebrow">Connect</p>
+            <h2 id="contact-title">Book a consultation</h2>
+            <p class="lead">
+              Planning years ahead, facing a loss today, or just beginning to
+              wonder what the options are — there is no wrong time to start, and
+              no cost to asking.
+            </p>
+          </div>
+
+          <ul class="reach rise">
+            <li>
+              <p class="reach-key">Call</p>
+              <a href="tel:+17047719093">+1 704-771-9093</a>
+            </li>
+            <li>
+              <p class="reach-key">Email</p>
+              <a href="mailto:guide@wildsanctuary.love"
+                >guide@wildsanctuary.love</a
+              >
+            </li>
+          </ul>
+
+          <form
+            class="form rise rise--1"
+            data-mailto="mailto:guide@wildsanctuary.love"
+            novalidate
+          >
+            <div class="field-pair">
+              <div class="field">
+                <label for="name">Your name</label>
+                <input
+                  type="text"
+                  id="name"
+                  name="name"
+                  autocomplete="name"
+                  required
+                />
+              </div>
+              <div class="field">
+                <label for="email">Email</label>
+                <input
+                  type="email"
+                  id="email"
+                  name="email"
+                  autocomplete="email"
+                  required
+                />
+              </div>
+            </div>
+            <div class="field">
+              <label for="topic">What can we help with?</label>
+              <select id="topic" name="topic">
+                <option value="">Choose one</option>
+                <option>Immediate Need</option>
+                <option>Planning Ahead</option>
+                <option>Natural burial</option>
+                <option>Soil transformation</option>
+                <option>Memorial tree</option>
+                <option>Cremation gardens</option>
+                <option>Funeral officiant</option>
+                <option>Multiple land plots</option>
+                <option>A pet</option>
+                <option>Visiting the land</option>
+                <option>Partnership or referral</option>
+                <option>Something else</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="message">Message</label>
+              <textarea id="message" name="message" required></textarea>
+              <span class="field-hint"
+                >Share whatever feels useful. You do not need the right
+                words.</span
+              >
+            </div>
+            <button class="btn btn--sand" type="submit">Prepare email</button>
+            <p class="field-hint">
+              This prepares a message in your email app for you to review and
+              send.
+            </p>
+            <p class="form-status" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="wrap">
+        <div class="footer-grid">
+          <div>
+            <h2>Wild Sanctuary</h2>
+            <p class="footer-tag">Where life gives life.</p>
+            <p class="footer-about">
+              Wild Sanctuary is a faith-based nonprofit for the living and the
+              dead. We inspire more harmonious relationships with nature — and
+              the nature we are. We are working toward burial grounds that
+              conserve and regenerate the land, nurturing a loving connection to
+              the place we all call home: Earth and body.
+            </p>
+          </div>
+          <div>
+            <h3>Explore</h3>
+            <ul>
+              <li><a href="index.html">Home</a></li>
+              <li><a href="about.html">About</a></li>
+              <li><a href="services.html">Services</a></li>
+              <li><a href="experience.html">Experience</a></li>
+              <li><a href="support.html">Support us</a></li>
+            </ul>
+          </div>
+          <div>
+            <h3>Contact</h3>
+            <ul>
+              <li>
+                <a
+                  href="mailto:guide@wildsanctuary.love?subject=Mailing%20list%20interest"
+                  >Request mailing list updates</a
+                >
+              </li>
+              <li>
+                <a href="mailto:guide@wildsanctuary.love"
+                  >guide@wildsanctuary.love</a
+                >
+              </li>
+              <li><a href="tel:+17047719093">+1 704-771-9093</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-base">
+          <span>&copy; 2026 Wild Sanctuary</span>
+          <span>All my relations</span>
+        </div>
+      </div>
+    </footer>
+
+    <script src="js/site.js" defer></script>
+  </body>
 </html>
