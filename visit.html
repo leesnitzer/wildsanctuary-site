@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Visit &amp; memberships — Wild Sanctuary</title>
+    <meta
+      name="description"
+      content="Hours, planned memberships, and one-time access to Wild Sanctuary."
+    />
+
+    <meta
+      property="og:title"
+      content="Visit &amp; memberships — Wild Sanctuary"
+    />
+    <meta
+      property="og:description"
+      content="Hours, planned memberships, and one-time access to Wild Sanctuary."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Wild Sanctuary" />
+    <meta name="theme-color" content="#FFF9E9" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400&amp;family=Crimson+Pro:ital,wght@0,400;1,300&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/styles.css" />
+
+    <!-- Sets the flag that gates .rise's opacity: 0 start state. Inline and
+       render-blocking on purpose: if the scroll reveals were hidden by default
+       with no script running, every .rise block on the page would stay
+       invisible. Nothing else may depend on this class. -->
+    <script>
+      document.documentElement.classList.add('js');
+    </script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to main content</a>
+
+    <header class="nav">
+      <div class="nav-inner">
+        <a
+          class="nav-logo brand-logo"
+          href="index.html"
+          aria-label="Wild Sanctuary home"
+          ><span class="brand-wordmark">Wild Sanctuary</span
+          ><span class="brand-tagline">Where life gives life.</span></a
+        >
+        <button
+          class="nav-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="nav-menu"
+        >
+          <span class="nav-bars" aria-hidden="true"></span
+          ><span class="nav-toggle-text" data-label="open">Menu</span
+          ><span class="nav-toggle-text" data-label="close">Close</span>
+        </button>
+        <nav id="nav-menu" aria-label="Main">
+          <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li class="nav-group">
+              <a href="experience.html">Experience</a
+              ><button
+                class="subnav-toggle"
+                type="button"
+                aria-expanded="false"
+                aria-controls="experience-menu"
+                aria-label="Experience pages"
+              >
+                <svg
+                  viewBox="0 0 16 16"
+                  width="16"
+                  height="16"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="m4 6 4 4 4-4"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                  />
+                </svg>
+              </button>
+              <ul class="subnav" id="experience-menu" hidden>
+                <li>
+                  <a href="visit.html" aria-current="page"
+                    >Visit &amp; Memberships</a
+                  >
+                </li>
+                <li><a href="volunteer.html">Volunteer</a></li>
+                <li><a href="stay.html">Book Your Stay</a></li>
+                <li><a href="events.html">Host Your Event</a></li>
+              </ul>
+            </li>
+            <li><a href="support.html">Support Us</a></li>
+            <li><a href="members.html">Member Portal</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main">
+      <section class="pagehead" aria-labelledby="page-title">
+        <div
+          class="pagehead-media"
+          aria-hidden="true"
+          style="
+            background-image: url('assets/photos/trails/green-woodland-path.jpg');
+          "
+        ></div>
+        <div class="wrap">
+          <p class="eyebrow">Experience</p>
+          <h1 id="page-title">visit &amp; memberships</h1>
+          <p class="availability">Visits and memberships are coming soon.</p>
+        </div>
+      </section>
+      <nav class="section-nav wrap" aria-label="Experience pages">
+        <a href="experience.html">Experience</a
+        ><a href="visit.html" aria-current="page">Visit &amp; memberships</a
+        ><a href="volunteer.html">Volunteer opportunities</a
+        ><a href="stay.html">Book your stay</a
+        ><a href="events.html">Host your event</a>
+      </nav>
+      <section
+        class="band band--paper"
+        id="hours"
+        aria-labelledby="hours-title"
+      >
+        <div class="wrap">
+          <div class="head">
+            <p class="eyebrow">Planned visiting hours</p>
+            <h2 id="hours-title">Hours:</h2>
+          </div>
+          <p class="lead">Sunrise to Sunset</p>
+          <p>
+            365 days a year, unless specifically closed for an event. Please
+            check community calendar before coming.
+          </p>
+          <p class="availability">Community calendar coming soon.</p>
+        </div>
+      </section>
+      <section
+        class="band band--litter"
+        id="visit"
+        aria-labelledby="membership-title"
+      >
+        <div class="wrap">
+          <div class="head">
+            <h2 id="membership-title">Membership (Access to the Grounds)</h2>
+          </div>
+          <p class="availability">
+            Planned annual memberships — registration is not open yet.
+          </p>
+          <div class="grid grid--3 membership-options">
+            <div class="tile">
+              <h3>Individual</h3>
+              <p class="membership-price">$45 per year for 1 individual</p>
+            </div>
+            <div class="tile">
+              <h3>Two people</h3>
+              <p class="membership-price">$63 per year for 2 individuals</p>
+            </div>
+            <div class="tile">
+              <h3>Family</h3>
+              <p class="membership-price">$81 per year for families</p>
+            </div>
+          </div>
+          <div class="prose stack-top">
+            <p>
+              *please note that if you choose to return to the earth in our
+              Friends and Family Forest, individual membership is included for
+              you to visit the grounds during open hours.
+            </p>
+            <p>
+              Or $9 per person for one-time access. Pets free. Pay online only.
+            </p>
+          </div>
+          <form
+            class="form stack-top admission-preview"
+            data-admission
+            aria-labelledby="admission-title"
+          >
+            <h3 id="admission-title">Plan your visit</h3>
+            <p id="admission-note" class="field-hint">
+              Preview planned admission costs. Online checkout is coming soon.
+            </p>
+            <div class="field-pair">
+              <div class="field">
+                <label for="admission-type">Admission</label>
+                <select
+                  id="admission-type"
+                  name="admission"
+                  aria-describedby="admission-note"
+                >
+                  <option value="day" data-price="9">
+                    One-time access — $9 per person
+                  </option>
+                  <option value="individual" data-price="45">
+                    Individual membership — $45 per year
+                  </option>
+                  <option value="pair" data-price="63">
+                    Two-person membership — $63 per year
+                  </option>
+                  <option value="family" data-price="81">
+                    Family membership — $81 per year
+                  </option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="admission-quantity">Quantity</label>
+                <input
+                  id="admission-quantity"
+                  name="quantity"
+                  type="number"
+                  min="1"
+                  max="99"
+                  step="1"
+                  value="1"
+                  inputmode="numeric"
+                  required
+                  aria-describedby="admission-unit"
+                />
+                <output
+                  id="admission-unit"
+                  class="field-hint"
+                  data-admission-unit
+                  for="admission-type"
+                  >People</output
+                >
+              </div>
+            </div>
+            <div class="admission-summary">
+              <span>Planned total</span>
+              <output
+                class="admission-total"
+                data-admission-total
+                for="admission-type admission-quantity"
+                aria-live="polite"
+                >$9</output
+              >
+            </div>
+            <p class="form-status" role="status" aria-live="polite"></p>
+            <button class="btn btn--ground" type="button" disabled>
+              Online checkout coming soon
+            </button>
+            <noscript
+              ><p>
+                The prices above apply per person or membership. A total preview
+                is available when JavaScript is enabled.
+              </p></noscript
+            >
+          </form>
+          <div class="prose stack-top">
+            <h3>Membership Inclusions</h3>
+            <ul class="benefits">
+              <li>Access to Community Events and Grounds</li>
+            </ul>
+          </div>
+          <div class="btn-row stack-top">
+            <a
+              class="btn btn--ground"
+              href="mailto:guide@wildsanctuary.love?subject=Membership%20interest"
+              >Ask about membership</a
+            ><a class="textlink" href="support.html"
+              >other ways to donate- one time or re-occurring</a
+            >
+          </div>
+        </div>
+      </section>
+      <section
+        class="band band--paper"
+        id="things-to-do"
+        aria-labelledby="things-title"
+      >
+        <div class="wrap">
+          <div class="head"><h2 id="things-title">Things To Do:</h2></div>
+          <ul class="benefits">
+            <li>Walk or Run the Trails with Loved Ones, Present or Past</li>
+            <li>Visit the Gardens</li>
+            <li>Picnic</li>
+            <li>Enjoy Nature</li>
+          </ul>
+        </div>
+      </section>
+      <section class="band band--litter" aria-labelledby="visit-details-title">
+        <div class="wrap">
+          <div class="head">
+            <h2 id="visit-details-title">Plan your visit</h2>
+          </div>
+          <div class="grid grid--3">
+            <div class="tile">
+              <h3>Map:</h3>
+              <p class="availability">Map coming soon.</p>
+            </div>
+            <div class="tile" id="calendar">
+              <h3>Community Calendar</h3>
+              <p class="availability">Community calendar coming soon.</p>
+            </div>
+            <div class="tile">
+              <h3>FAQ:</h3>
+              <p>Parking</p>
+              <p class="availability">Visitor information coming soon.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <div class="wrap">
+        <div class="footer-grid">
+          <div>
+            <a class="brand-logo footer-logo" href="index.html"
+              ><span class="brand-wordmark">Wild Sanctuary</span></a
+            >
+            <p class="footer-tag">Where life gives life.</p>
+            <p class="footer-about">
+              A 508c1a, Wild Sanctuary is for the living and the dead; where we
+              inspire more harmonious relationships with nature- and the nature
+              we are. We offer legally protected burial sites that conserve and
+              regenerate the land with the hope that it will inspire a loving
+              connection to the place we all call home, Earth and body.
+            </p>
+          </div>
+          <div>
+            <h3>Explore</h3>
+            <ul>
+              <li><a href="index.html">Home</a></li>
+              <li><a href="about.html">About</a></li>
+              <li><a href="services.html">Services</a></li>
+              <li><a href="experience.html">Experience</a></li>
+              <li><a href="support.html">Support Us</a></li>
+              <li><a href="members.html">Member Portal</a></li>
+            </ul>
+          </div>
+          <div>
+            <h3>Contact</h3>
+            <ul>
+              <li>
+                <a
+                  href="mailto:guide@wildsanctuary.love?subject=Mailing%20list%20interest"
+                  >Request mailing list updates</a
+                >
+              </li>
+              <li>
+                <a href="mailto:guide@wildsanctuary.love"
+                  >guide@wildsanctuary.love</a
+                >
+              </li>
+              <li><a href="tel:+17047719093">+1 704-771-9093</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-base">
+          <span>&copy; 2026 Wild Sanctuary</span>
+          <span>All my relations</span>
+        </div>
+      </div>
+    </footer>
+
+    <script src="js/site.js" defer></script>
+  </body>
+</html>

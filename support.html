@@ -10,17 +10,12 @@
     <meta property="og:description" content="Help this dream take root" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Wild Sanctuary" />
-    <meta name="theme-color" content="#241F19" />
-
-    <link
-      rel="icon"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23241F19'/%3E%3Ccircle cx='16' cy='11' r='4.6' fill='%239BAF88'/%3E%3Cg stroke='%23B5762A' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M6 20h20'/%3E%3Cpath d='M6 25h20'/%3E%3C/g%3E%3C/svg%3E"
-    />
+    <meta name="theme-color" content="#FFF9E9" />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@1,400&family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..600,0..100,0..1;1,9..144,300..600,0..100,0..1&family=Geist+Mono:wght@400..500&family=Italiana&family=Source+Sans+3:ital,wght@0,300..700;1,400&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400&amp;family=Crimson+Pro:ital,wght@0,400;1,300&amp;display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="css/styles.css" />
@@ -38,25 +33,60 @@
 
     <header class="nav">
       <div class="nav-inner">
-        <a class="nav-logo" href="index.html">Wild Sanctuary</a>
-        <!-- Hidden above 767px; below it this is the only way into the menu. -->
+        <a
+          class="nav-logo brand-logo"
+          href="index.html"
+          aria-label="Wild Sanctuary home"
+          ><span class="brand-wordmark">Wild Sanctuary</span
+          ><span class="brand-tagline">Where life gives life.</span></a
+        >
         <button
           class="nav-toggle"
           type="button"
           aria-expanded="false"
           aria-controls="nav-menu"
         >
-          <span class="nav-bars" aria-hidden="true"></span>
-          <span class="nav-toggle-text" data-label="open">Menu</span>
-          <span class="nav-toggle-text" data-label="close">Close</span>
+          <span class="nav-bars" aria-hidden="true"></span
+          ><span class="nav-toggle-text" data-label="open">Menu</span
+          ><span class="nav-toggle-text" data-label="close">Close</span>
         </button>
         <nav id="nav-menu" aria-label="Main">
           <ul class="nav-links">
             <li><a href="index.html">Home</a></li>
             <li><a href="about.html">About</a></li>
             <li><a href="services.html">Services</a></li>
-            <li><a href="experience.html">Experience</a></li>
+            <li class="nav-group">
+              <a href="experience.html">Experience</a
+              ><button
+                class="subnav-toggle"
+                type="button"
+                aria-expanded="false"
+                aria-controls="experience-menu"
+                aria-label="Experience pages"
+              >
+                <svg
+                  viewBox="0 0 16 16"
+                  width="16"
+                  height="16"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="m4 6 4 4 4-4"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                  />
+                </svg>
+              </button>
+              <ul class="subnav" id="experience-menu" hidden>
+                <li><a href="visit.html">Visit &amp; Memberships</a></li>
+                <li><a href="volunteer.html">Volunteer</a></li>
+                <li><a href="stay.html">Book Your Stay</a></li>
+                <li><a href="events.html">Host Your Event</a></li>
+              </ul>
+            </li>
             <li><a href="support.html" aria-current="page">Support Us</a></li>
+            <li><a href="members.html">Member Portal</a></li>
           </ul>
         </nav>
       </div>
@@ -179,11 +209,7 @@
               <div class="tile rise rise--1">
                 <h3>Land donation</h3>
                 <p>have acreage in both urban or rural areas?</p>
-                <a
-                  class="textlink"
-                  href="mailto:guide@wildsanctuary.love?subject=Land%20donation%20inquiry"
-                  >please reach out</a
-                >
+                <a class="textlink" href="#support-inquiry">please reach out</a>
               </div>
               <div class="tile rise rise--2">
                 <h3>Land stewardship</h3>
@@ -215,6 +241,70 @@
                 </p>
               </div>
             </div>
+            <form
+              class="form stack-top"
+              id="support-inquiry"
+              data-mailto="mailto:guide@wildsanctuary.love"
+              aria-labelledby="support-inquiry-title"
+              novalidate
+            >
+              <h3 id="support-inquiry-title">Get in Touch</h3>
+              <div class="field-pair">
+                <div class="field">
+                  <label for="support-name">Your Name</label>
+                  <input
+                    id="support-name"
+                    name="name"
+                    autocomplete="name"
+                    required
+                  />
+                </div>
+                <div class="field">
+                  <label for="support-email">Email</label>
+                  <input
+                    type="email"
+                    id="support-email"
+                    name="email"
+                    autocomplete="email"
+                    required
+                  />
+                </div>
+              </div>
+              <div class="field">
+                <label for="support-topic">How Would You Like to Help?</label>
+                <select id="support-topic" name="topic" required>
+                  <option value="">Choose an Option</option>
+                  <option>A Land Trust Partner</option>
+                  <option>Land Donation</option>
+                  <option>Land Stewardship</option>
+                  <option>Referral Partners</option>
+                  <option>Legal Guidance</option>
+                  <option>Join the Board</option>
+                  <option>Another Inquiry</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="support-message">Your Message</label>
+                <textarea
+                  id="support-message"
+                  name="message"
+                  rows="6"
+                  required
+                ></textarea>
+              </div>
+              <button class="btn btn--ground" type="submit">
+                Prepare Email
+              </button>
+              <p class="field-hint">
+                Opens your email app for you to review and send.
+              </p>
+              <p class="form-status" role="status" aria-live="polite"></p>
+              <p>
+                <a class="textlink" href="tel:+17047719093"
+                  >Immediate Assistance: 704-771-9093</a
+                >
+              </p>
+            </form>
           </div>
         </div>
       </section>
@@ -235,7 +325,7 @@
                 Explore our planned memberships and express your interest in
                 joining the community.
               </p>
-              <a class="btn btn--ground" href="experience.html#visit"
+              <a class="btn btn--ground" href="visit.html"
                 >Explore memberships</a
               >
             </div>
@@ -245,7 +335,7 @@
                 Bring your care, skills, and connections to the work of growing
                 Wild Sanctuary.
               </p>
-              <a class="btn btn--ground" href="experience.html#volunteer"
+              <a class="btn btn--ground" href="volunteer.html"
                 >Explore volunteering</a
               >
             </div>
@@ -258,7 +348,9 @@
       <div class="wrap">
         <div class="footer-grid">
           <div>
-            <h2>Wild Sanctuary</h2>
+            <a class="brand-logo footer-logo" href="index.html"
+              ><span class="brand-wordmark">Wild Sanctuary</span></a
+            >
             <p class="footer-tag">Where life gives life.</p>
             <p class="footer-about">
               A 508c1a, Wild Sanctuary is for the living and the dead; where we
@@ -275,7 +367,8 @@
               <li><a href="about.html">About</a></li>
               <li><a href="services.html">Services</a></li>
               <li><a href="experience.html">Experience</a></li>
-              <li><a href="support.html">Support us</a></li>
+              <li><a href="support.html">Support Us</a></li>
+              <li><a href="members.html">Member Portal</a></li>
             </ul>
           </div>
           <div>

@@ -1,6 +1,6 @@
 /* Wild Sanctuary — shared behaviour.
-   Three jobs: reveal on scroll, donation preset selection, and making the
-   consultation form actually send something. No build step, no dependencies. */
+   Accessible navigation, planned admission totals, scroll reveals, and
+   email preparation. Payments and automatic email delivery are not connected. */
 (function () {
   'use strict';
 
@@ -120,9 +120,8 @@
     });
   }
 
-  /* --- Consultation form ------------------------------------------------
-     There is no backend yet. Rather than post into a void, hand the message
-     to the visitor's mail client already filled in, and say so plainly. */
+  /* --- Inquiry forms ----------------------------------------------------
+     Forms prepare an email for the visitor to review and send. */
   function contactForm() {
     document.querySelectorAll('[data-mailto]').forEach(function (form) {
       var status = form.querySelector('.form-status');
@@ -185,8 +184,81 @@
     onScroll();
   }
 
+  /* --- Experience navigation ------------------------------------------- */
+  function experienceMenu() {
+    var toggle = document.querySelector('.subnav-toggle');
+    if (!toggle) return;
+    var menu = document.getElementById(toggle.getAttribute('aria-controls'));
+    var group = toggle.closest('.nav-group');
+    if (!menu || !group) return;
+
+    function setOpen(open) {
+      toggle.setAttribute('aria-expanded', String(open));
+      menu.hidden = !open;
+      group.classList.toggle('nav-submenu-open', open);
+    }
+
+    toggle.addEventListener('click', function () {
+      setOpen(toggle.getAttribute('aria-expanded') !== 'true');
+    });
+    document.addEventListener('click', function (event) {
+      if (!group.contains(event.target)) setOpen(false);
+    });
+    group.addEventListener('focusout', function (event) {
+      if (!group.contains(event.relatedTarget)) setOpen(false);
+    });
+    group.addEventListener('keydown', function (event) {
+      if (
+        event.key === 'Escape' &&
+        toggle.getAttribute('aria-expanded') === 'true'
+      ) {
+        event.stopPropagation();
+        setOpen(false);
+        toggle.focus();
+      }
+    });
+  }
+
+  /* --- Planned admission ------------------------------------------------
+     A price preview only. No payment details are collected. */
+  function admissionPreview() {
+    document.querySelectorAll('[data-admission]').forEach(function (form) {
+      var admission = form.querySelector('[name="admission"]');
+      var quantity = form.querySelector('[name="quantity"]');
+      var total = form.querySelector('[data-admission-total]');
+      var unit = form.querySelector('[data-admission-unit]');
+      if (!admission || !quantity || !total || !unit) return;
+
+      function update() {
+        var option = admission.options[admission.selectedIndex];
+        var count = Number(quantity.value);
+        var price = Number(option.getAttribute('data-price'));
+        if (!quantity.validity.valid || !Number.isInteger(count) || count < 1) {
+          total.textContent = '—';
+          unit.textContent = 'Choose a whole-number quantity from 1 to 99.';
+          return;
+        }
+        total.textContent = '$' + (price * count).toLocaleString('en-US');
+        unit.textContent =
+          admission.value === 'day'
+            ? 'One-time access for ' +
+              count +
+              (count === 1 ? ' person' : ' people')
+            : count +
+              (count === 1 ? ' membership per year' : ' memberships per year');
+      }
+
+      form.addEventListener('submit', function (event) {
+        event.preventDefault();
+      });
+      admission.addEventListener('change', update);
+      quantity.addEventListener('input', update);
+      update();
+    });
+  }
+
   /* --- Mobile menu -------------------------------------------------------
-     Below 768px the nav links leave the bar and become a full-screen overlay.
+     Below 1100px the nav links leave the bar and become a full-screen overlay.
      All the motion is in CSS; this only owns the open/closed state, the scroll
      lock, and the ways out of it. */
   function mobileMenu() {
@@ -236,7 +308,7 @@
     /* Crossing back above the breakpoint leaves the links in the bar but the
        scroll lock still applied, so release it on resize. */
     window
-      .matchMedia('(min-width: 768px)')
+      .matchMedia('(min-width: 1100px)')
       .addEventListener('change', function (event) {
         if (event.matches && isOpen()) setOpen(false);
       });
@@ -248,6 +320,8 @@
     contactForm();
     stickyNav();
     mobileMenu();
+    experienceMenu();
+    admissionPreview();
   }
 
   if (document.readyState === 'loading') {

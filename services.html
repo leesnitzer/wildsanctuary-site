@@ -16,17 +16,12 @@
     />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Wild Sanctuary" />
-    <meta name="theme-color" content="#241F19" />
-
-    <link
-      rel="icon"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23241F19'/%3E%3Ccircle cx='16' cy='11' r='4.6' fill='%239BAF88'/%3E%3Cg stroke='%23B5762A' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M6 20h20'/%3E%3Cpath d='M6 25h20'/%3E%3C/g%3E%3C/svg%3E"
-    />
+    <meta name="theme-color" content="#FFF9E9" />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@1,400&family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..600,0..100,0..1;1,9..144,300..600,0..100,0..1&family=Geist+Mono:wght@400..500&family=Italiana&family=Source+Sans+3:ital,wght@0,300..700;1,400&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400&amp;family=Crimson+Pro:ital,wght@0,400;1,300&amp;display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="css/styles.css" />
@@ -44,25 +39,60 @@
 
     <header class="nav">
       <div class="nav-inner">
-        <a class="nav-logo" href="index.html">Wild Sanctuary</a>
-        <!-- Hidden above 767px; below it this is the only way into the menu. -->
+        <a
+          class="nav-logo brand-logo"
+          href="index.html"
+          aria-label="Wild Sanctuary home"
+          ><span class="brand-wordmark">Wild Sanctuary</span
+          ><span class="brand-tagline">Where life gives life.</span></a
+        >
         <button
           class="nav-toggle"
           type="button"
           aria-expanded="false"
           aria-controls="nav-menu"
         >
-          <span class="nav-bars" aria-hidden="true"></span>
-          <span class="nav-toggle-text" data-label="open">Menu</span>
-          <span class="nav-toggle-text" data-label="close">Close</span>
+          <span class="nav-bars" aria-hidden="true"></span
+          ><span class="nav-toggle-text" data-label="open">Menu</span
+          ><span class="nav-toggle-text" data-label="close">Close</span>
         </button>
         <nav id="nav-menu" aria-label="Main">
           <ul class="nav-links">
             <li><a href="index.html">Home</a></li>
             <li><a href="about.html">About</a></li>
             <li><a href="services.html" aria-current="page">Services</a></li>
-            <li><a href="experience.html">Experience</a></li>
+            <li class="nav-group">
+              <a href="experience.html">Experience</a
+              ><button
+                class="subnav-toggle"
+                type="button"
+                aria-expanded="false"
+                aria-controls="experience-menu"
+                aria-label="Experience pages"
+              >
+                <svg
+                  viewBox="0 0 16 16"
+                  width="16"
+                  height="16"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="m4 6 4 4 4-4"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                  />
+                </svg>
+              </button>
+              <ul class="subnav" id="experience-menu" hidden>
+                <li><a href="visit.html">Visit &amp; Memberships</a></li>
+                <li><a href="volunteer.html">Volunteer</a></li>
+                <li><a href="stay.html">Book Your Stay</a></li>
+                <li><a href="events.html">Host Your Event</a></li>
+              </ul>
+            </li>
             <li><a href="support.html">Support Us</a></li>
+            <li><a href="members.html">Member Portal</a></li>
           </ul>
         </nav>
       </div>
@@ -193,18 +223,18 @@
               <p class="offer-covers-head">What it covers</p>
               <ul class="offer-covers">
                 <li>
-                  A plot in the Friends &amp; Family Forest, recorded in your
-                  name
+                  A Plot in the Friends &amp; Family Forest, Recorded in Your
+                  Name
                 </li>
-                <li>Opening and closing the grave in the living soil layer</li>
-                <li>A shroud or an untreated biodegradable casket</li>
-                <li>A located record of the site, with no upright headstone</li>
+                <li>Opening and Closing the Grave in the Living Soil Layer</li>
+                <li>A Shroud or an Untreated Biodegradable Casket</li>
+                <li>A Located Record of the Site, with No Upright Headstone</li>
 
-                <li>Can be combined with a memorial tree</li>
+                <li>Can Be Combined with a Memorial Tree</li>
                 <li>Private Wake</li>
                 <li>Funeral Ceremony in Your Hands</li>
-                <li>Available for pets as well as people</li>
-                <li>Wild Sanctuary membership access</li>
+                <li>Available for Pets, as Well as People</li>
+                <li>Wild Sanctuary Membership Access</li>
               </ul>
               <a class="btn btn--sand" href="#plot-purchase"
                 >Request a plot purchase</a
@@ -222,21 +252,21 @@
               </p>
               <p class="offer-covers-head">What it covers</p>
               <ul class="offer-covers">
-                <li>The full transformation process, start to finish</li>
+                <li>The Full Transformation Process, Start to Finish</li>
                 <li>
-                  Transportation and paperwork arrangements to confirm with the
-                  licensed provider
+                  Transportation and Paperwork Arrangements to Confirm with the
+                  Licensed Provider
                 </li>
-                <li>Roughly a cubic yard of finished soil</li>
+                <li>Roughly a Cubic Yard of Finished Soil</li>
                 <li>
-                  Soil returned to your family, gifted to the Forest, or both
+                  Soil Returned to Your Family, Gifted to the Forest, or Both
                 </li>
 
-                <li>Can be combined with a memorial tree</li>
+                <li>Can Be Combined with a Memorial Tree</li>
                 <li>Private Wake</li>
                 <li>Funeral Ceremony in Your Hands</li>
-                <li>Available for pets as well as people</li>
-                <li>Wild Sanctuary membership access</li>
+                <li>Available for Pets, as Well as People</li>
+                <li>Wild Sanctuary Membership Access</li>
               </ul>
               <a class="btn btn--sand" href="#contact"
                 >Ask about soil transformation</a
@@ -259,10 +289,10 @@
             <p class="offer-covers-head">What it covers</p>
             <ul class="offer-covers">
               <li>
-                A wild and free resting place to pollinate love &amp; life
+                A Wild and Free Resting Place to Pollinate Love &amp; Life
               </li>
-              <li>Available for pets as well as people</li>
-              <li>Wild Sanctuary membership access</li>
+              <li>Available for Pets, as Well as People</li>
+              <li>Wild Sanctuary Membership Access</li>
             </ul>
             <a class="btn btn--sand" href="#contact"
               >Ask about cremation gardens</a
@@ -328,30 +358,30 @@
 
           <ul class="benefits">
             <li>
-              do not need to take on the expense or down payment to own or
-              maintain land
+              Do Not Need to Take on the Expense or Down Payment to Own or
+              Maintain Land
             </li>
-            <li>legally protected burial sites forever</li>
+            <li>Legally Protected Burial Sites Forever</li>
             <li>
-              conserved land, habitats, and ecosystems for future generations,
-              biodiversity support, and sustainability for all of life
+              Conserved Land, Habitats, and Ecosystems for Future Generations,
+              Biodiversity Support, and Sustainability for All of Life
             </li>
-            <li>minimal impact</li>
-            <li>GPS recorded sites for family history and peace of mind</li>
-            <li>community engagement and support</li>
-            <li>build relationship to land and life</li>
+            <li>Minimal Impact</li>
+            <li>GPS Recorded Sites for Family History and Peace of Mind</li>
+            <li>Community Engagement and Support</li>
+            <li>Build Relationship to Land and Life</li>
             <li>
-              peaceful conscious knowing you are cared for, connected, and
-              leaving Earth in a more beautiful (and meaningful) way than you
-              arrived
-            </li>
-            <li>
-              supporting the revolution of more natural life and land
-              stewardship projects
+              Peaceful Conscious Knowing You Are Cared for, Connected, and
+              Leaving Earth in a More Beautiful (and Meaningful) Way Than You
+              Arrived
             </li>
             <li>
-              supporting educational programs and awareness of what is available
-              &amp; possible
+              Supporting the Revolution of More Natural Life and Land
+              Stewardship Projects
+            </li>
+            <li>
+              Supporting Educational Programs and Awareness of What Is Available
+              &amp; Possible
             </li>
           </ul>
         </div>
@@ -569,7 +599,9 @@
       <div class="wrap">
         <div class="footer-grid">
           <div>
-            <h2>Wild Sanctuary</h2>
+            <a class="brand-logo footer-logo" href="index.html"
+              ><span class="brand-wordmark">Wild Sanctuary</span></a
+            >
             <p class="footer-tag">Where life gives life.</p>
             <p class="footer-about">
               A 508c1a, Wild Sanctuary is for the living and the dead; where we
@@ -586,7 +618,8 @@
               <li><a href="about.html">About</a></li>
               <li><a href="services.html">Services</a></li>
               <li><a href="experience.html">Experience</a></li>
-              <li><a href="support.html">Support us</a></li>
+              <li><a href="support.html">Support Us</a></li>
+              <li><a href="members.html">Member Portal</a></li>
             </ul>
           </div>
           <div>

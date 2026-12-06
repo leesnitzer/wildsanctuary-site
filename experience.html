@@ -4,23 +4,21 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Experience — Wild Sanctuary</title>
-    <meta name="description" content="A sanctuary for the living, too" />
+    <meta name="description" content="A sanctuary for the living, too." />
 
     <meta property="og:title" content="Experience — Wild Sanctuary" />
-    <meta property="og:description" content="A sanctuary for the living, too" />
+    <meta
+      property="og:description"
+      content="A sanctuary for the living, too."
+    />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Wild Sanctuary" />
-    <meta name="theme-color" content="#241F19" />
-
-    <link
-      rel="icon"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23241F19'/%3E%3Ccircle cx='16' cy='11' r='4.6' fill='%239BAF88'/%3E%3Cg stroke='%23B5762A' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M6 20h20'/%3E%3Cpath d='M6 25h20'/%3E%3C/g%3E%3C/svg%3E"
-    />
+    <meta name="theme-color" content="#FFF9E9" />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Crimson+Pro:ital,wght@1,400&family=Fraunces:ital,opsz,wght,SOFT,WONK@0,9..144,300..600,0..100,0..1;1,9..144,300..600,0..100,0..1&family=Geist+Mono:wght@400..500&family=Italiana&family=Source+Sans+3:ital,wght@0,300..700;1,400&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400&amp;family=Crimson+Pro:ital,wght@0,400;1,300&amp;display=swap"
       rel="stylesheet"
     />
     <link rel="stylesheet" href="css/styles.css" />
@@ -38,27 +36,60 @@
 
     <header class="nav">
       <div class="nav-inner">
-        <a class="nav-logo" href="index.html">Wild Sanctuary</a>
-        <!-- Hidden above 767px; below it this is the only way into the menu. -->
+        <a
+          class="nav-logo brand-logo"
+          href="index.html"
+          aria-label="Wild Sanctuary home"
+          ><span class="brand-wordmark">Wild Sanctuary</span
+          ><span class="brand-tagline">Where life gives life.</span></a
+        >
         <button
           class="nav-toggle"
           type="button"
           aria-expanded="false"
           aria-controls="nav-menu"
         >
-          <span class="nav-bars" aria-hidden="true"></span>
-          <span class="nav-toggle-text" data-label="open">Menu</span>
-          <span class="nav-toggle-text" data-label="close">Close</span>
+          <span class="nav-bars" aria-hidden="true"></span
+          ><span class="nav-toggle-text" data-label="open">Menu</span
+          ><span class="nav-toggle-text" data-label="close">Close</span>
         </button>
         <nav id="nav-menu" aria-label="Main">
           <ul class="nav-links">
             <li><a href="index.html">Home</a></li>
             <li><a href="about.html">About</a></li>
             <li><a href="services.html">Services</a></li>
-            <li>
-              <a href="experience.html" aria-current="page">Experience</a>
+            <li class="nav-group">
+              <a href="experience.html" aria-current="page">Experience</a
+              ><button
+                class="subnav-toggle"
+                type="button"
+                aria-expanded="false"
+                aria-controls="experience-menu"
+                aria-label="Experience pages"
+              >
+                <svg
+                  viewBox="0 0 16 16"
+                  width="16"
+                  height="16"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="m4 6 4 4 4-4"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="1.5"
+                  />
+                </svg>
+              </button>
+              <ul class="subnav" id="experience-menu" hidden>
+                <li><a href="visit.html">Visit &amp; Memberships</a></li>
+                <li><a href="volunteer.html">Volunteer</a></li>
+                <li><a href="stay.html">Book Your Stay</a></li>
+                <li><a href="events.html">Host Your Event</a></li>
+              </ul>
             </li>
             <li><a href="support.html">Support Us</a></li>
+            <li><a href="members.html">Member Portal</a></li>
           </ul>
         </nav>
       </div>
@@ -75,9 +106,16 @@
         ></div>
         <div class="wrap">
           <p class="eyebrow">Experience</p>
-          <h1 id="page-title">A sanctuary for the living, too:</h1>
+          <h1 id="page-title">A sanctuary for the living, too.</h1>
         </div>
       </section>
+      <nav class="section-nav wrap" aria-label="Experience pages">
+        <a href="experience.html" aria-current="page">Experience</a
+        ><a href="visit.html">Visit &amp; memberships</a
+        ><a href="volunteer.html">Volunteer opportunities</a
+        ><a href="stay.html">Book your stay</a
+        ><a href="events.html">Host your event</a>
+      </nav>
       <section
         class="band band--litter"
         id="availability"
@@ -96,240 +134,73 @@
       <section class="band band--paper" aria-labelledby="land-title">
         <div class="wrap">
           <div class="head rise">
-            <p class="eyebrow">Our Community</p>
-            <h2 id="land-title">A sanctuary for the living, too:</h2>
+            <h2 id="land-title">Our Community</h2>
             <p class="lead">
               Come walk it, learn on it, grieve on it, and eat from it — long
               before you return to it.
             </p>
           </div>
           <div class="grid grid--3">
-            <a class="tile rise card-link" href="#visit"
+            <a class="tile rise card-link" href="visit.html#things-to-do"
               ><h3>Trails</h3>
               <p>
                 Walking paths through the Forest, open to families visiting
                 their people.
               </p>
             </a>
-            <a class="tile rise rise--1 card-link" href="#visit"
+            <a
+              class="tile rise rise--1 card-link"
+              href="visit.html#things-to-do"
               ><h3>Edible gardens</h3>
               <p>
                 Permaculture beds and food forest plantings, tended alongside
                 the memorial groves.
               </p>
             </a>
-            <a class="tile rise rise--2 card-link" href="#stay"
+            <a class="tile rise rise--2 card-link" href="stay.html"
               ><h3>Grief tending stay</h3>
               <p>
                 Natural housing on the land, so a family can stay close in the
                 days that matter most.
               </p>
             </a>
-            <a class="tile rise card-link" href="#visit"
+            <a class="tile rise card-link" href="visit.html#things-to-do"
               ><h3>Education programs</h3>
               <p>
                 Death literacy, natural burial, permaculture, and land
                 stewardship — taught where it happens.
               </p>
             </a>
-            <a class="tile rise rise--1 card-link" href="#events"
+            <a class="tile rise rise--1 card-link" href="events.html"
               ><h3>Events &amp; ceremony</h3>
               <p>
                 Seasonal gatherings, ceremony, and celebrations of life held on
                 the grounds.
               </p>
             </a>
-            <a class="tile rise rise--2 card-link" href="#events"
+            <a class="tile rise rise--2 card-link" href="events.html"
               ><h3>Retreats</h3>
             </a>
           </div>
         </div>
       </section>
-      <nav class="section-nav wrap" aria-label="Experience sections">
-        <a href="#visit">Visit & memberships</a
-        ><a href="#volunteer">Volunteer</a><a href="#stay">Book your stay</a
-        ><a href="#events">Host your event</a>
-      </nav>
-      <section
-        class="band band--paper"
-        id="visit"
-        aria-labelledby="visit-title"
-      >
+
+      <section class="band band--litter" aria-labelledby="participate-title">
         <div class="wrap">
           <div class="head">
-            <h2 id="visit-title">visit &amp; memberships</h2>
+            <h2 id="participate-title">volunteer opportunities</h2>
           </div>
-
-          <p class="availability">
-            Planned annual memberships — registration is not open yet.
+          <p>
+            We are always in need of support. Whether you come once, or on a
+            consistent basis, you are welcome.
           </p>
-          <div class="grid grid--3">
-            <div class="tile">
-              <h3>Individual</h3>
-              <p class="membership-price">$45 per year for 1 individual</p>
-            </div>
-            <div class="tile">
-              <h3>Two people</h3>
-              <p class="membership-price">$63 per year for 2 individuals</p>
-            </div>
-            <div class="tile">
-              <h3>Family</h3>
-              <p class="membership-price">$81 per year for families</p>
-            </div>
-          </div>
-          <div class="prose stack-top">
-            <p>
-              *please note that if you choose to return to the earth in our
-              Friends and Family Forest, individual membership is included for
-              you to visit the grounds during open hours.
-            </p>
-            <h3>Hours:</h3>
-            <p>Sunrise to Sunset</p>
-            <p>
-              365 days a year, unless specifically closed for an event. Please
-              check community calendar before coming.
-            </p>
-            <p class="availability">Community calendar coming soon.</p>
-            <p>
-              <a class="textlink" href="support.html"
-                >other ways to donate- one time or re-occurring</a
-              >
-            </p>
-          </div>
           <div class="btn-row stack-top">
-            <a
-              class="btn btn--ground"
-              href="mailto:guide@wildsanctuary.love?subject=Membership%20interest"
-              >Ask about membership</a
+            <a class="btn btn--ground" href="volunteer.html"
+              >Explore volunteering</a
             ><a class="btn btn--line" href="support.html"
               >Support the sanctuary</a
             >
           </div>
-        </div>
-      </section>
-      <section
-        class="band band--humus"
-        id="volunteer"
-        aria-labelledby="volunteer-title"
-      >
-        <div class="wrap">
-          <div class="head">
-            <h2 id="volunteer-title">volunteer opportunities</h2>
-          </div>
-          <p>
-            We are always in need to support. Whether you come once or on a
-            consistent basis, you are welcome.
-          </p>
-          <p>Book a time to come and an activity with the calendar below.</p>
-          <div class="notice"><p>Volunteer calendar coming soon.</p></div>
-          <p>
-            We also host volunteer days for specific projects. If you would like
-            to be included, please share your name and email in the form below.
-          </p>
-          <p>
-            Work trades available when we have the space and for the aligned
-            person(s). Please reach out.
-          </p>
-          <form
-            class="form stack-top"
-            data-mailto="mailto:guide@wildsanctuary.love"
-            novalidate
-          >
-            <div class="field-pair">
-              <div class="field">
-                <label for="volunteer-name">Your name</label
-                ><input
-                  id="volunteer-name"
-                  name="name"
-                  autocomplete="name"
-                  required
-                />
-              </div>
-              <div class="field">
-                <label for="volunteer-email">Email</label
-                ><input
-                  type="email"
-                  id="volunteer-email"
-                  name="email"
-                  autocomplete="email"
-                  required
-                />
-              </div>
-            </div>
-            <div class="field">
-              <label for="volunteer-topic"
-                >What would you like to hear about?</label
-              ><select id="volunteer-topic" name="topic">
-                <option>Volunteer email list</option>
-                <option>General email list</option>
-                <option>General and volunteer email lists</option>
-                <option>Work trade assistance</option>
-              </select>
-            </div>
-            <button class="btn btn--sand" type="submit">Prepare email</button>
-            <p class="field-hint">
-              Opens your email app for you to review and send.
-            </p>
-            <p class="form-status" role="status" aria-live="polite"></p>
-          </form>
-          <div class="btn-row stack-top">
-            <a
-              class="btn btn--sand"
-              href="mailto:guide@wildsanctuary.love?subject=Volunteer%20interest"
-              >Join the volunteer interest list</a
-            ><a
-              class="btn btn--ghost"
-              href="mailto:guide@wildsanctuary.love?subject=Work%20trade%20interest"
-              >Ask about work trade</a
-            >
-          </div>
-        </div>
-      </section>
-      <section class="band band--litter" id="stay" aria-labelledby="stay-title">
-        <div class="wrap">
-          <div class="head">
-            <h2 id="stay-title">book your stay</h2>
-          </div>
-          <p>
-            Whether you desire to stay amongst the sanctuary to (dis)connect or
-            for a grief stay, you are welcome.
-          </p>
-          <p>Stays and booking are coming soon.</p>
-          <a
-            class="btn btn--ground"
-            href="mailto:guide@wildsanctuary.love?subject=Future%20stay%20inquiry"
-            >Ask about future stays</a
-          >
-        </div>
-      </section>
-      <section
-        class="band band--paper"
-        id="events"
-        aria-labelledby="events-title"
-      >
-        <div class="wrap">
-          <p class="availability">Event hosting is coming soon.</p>
-          <div class="head">
-            <h2 id="events-title">host your event</h2>
-          </div>
-          <p>
-            Life is full of transitions and celebrations; we would love to serve
-            as that special place.
-          </p>
-          <p>
-            The energy is magical and enchanting here. Whether you are
-            considering a friend/family reunion, wedding, celebration of life,
-            retreat, workshop, or anything in between - we have got you covered.
-          </p>
-          <p>
-            Please reach out to our events coordinator to get more information
-            on pricing, availability and customizable inclusions.
-          </p>
-          <a
-            class="btn btn--ground"
-            href="mailto:guide@wildsanctuary.love?subject=Event%20inquiry"
-            >Discuss your event</a
-          >
         </div>
       </section>
     </main>
@@ -338,7 +209,9 @@
       <div class="wrap">
         <div class="footer-grid">
           <div>
-            <h2>Wild Sanctuary</h2>
+            <a class="brand-logo footer-logo" href="index.html"
+              ><span class="brand-wordmark">Wild Sanctuary</span></a
+            >
             <p class="footer-tag">Where life gives life.</p>
             <p class="footer-about">
               A 508c1a, Wild Sanctuary is for the living and the dead; where we
@@ -355,7 +228,8 @@
               <li><a href="about.html">About</a></li>
               <li><a href="services.html">Services</a></li>
               <li><a href="experience.html">Experience</a></li>
-              <li><a href="support.html">Support us</a></li>
+              <li><a href="support.html">Support Us</a></li>
+              <li><a href="members.html">Member Portal</a></li>
             </ul>
           </div>
           <div>
