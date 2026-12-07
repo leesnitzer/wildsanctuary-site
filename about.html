@@ -122,7 +122,7 @@
 
       <section class="band band--litter" aria-labelledby="dream-title">
         <div class="wrap">
-          <div class="grid grid--split">
+          <div class="story-intro">
             <div class="rise">
               <h2 id="dream-title">The Dream</h2>
             </div>
@@ -284,78 +284,81 @@
         aria-labelledby="support-title"
       >
         <div class="wrap">
-          <div class="head rise">
-            <p class="eyebrow">Support Us</p>
-            <h2 id="support-title">Help us reach the land</h2>
-            <p class="lead">
-              Every contribution goes toward land acquisition, stewardship, and
-              building a sanctuary where life gives life.
-            </p>
-          </div>
-
-          <form class="give rise" data-give="mailto:guide@wildsanctuary.love">
-            <fieldset class="give-set">
-              <legend class="give-legend">Choose an amount</legend>
-              <div class="gifts">
-                <button
-                  class="gift"
-                  type="button"
-                  aria-pressed="false"
-                  data-amount="25"
-                >
-                  <strong>$25</strong><span>Seed</span>
-                </button>
-                <button
-                  class="gift"
-                  type="button"
-                  aria-pressed="false"
-                  data-amount="50"
-                >
-                  <strong>$50</strong><span>Sapling</span>
-                </button>
-                <button
-                  class="gift"
-                  type="button"
-                  aria-pressed="true"
-                  data-amount="100"
-                >
-                  <strong>$100</strong><span>Tree</span>
-                </button>
-                <button
-                  class="gift"
-                  type="button"
-                  aria-pressed="false"
-                  data-amount="500"
-                >
-                  <strong>$500</strong><span>Grove</span>
-                </button>
-              </div>
-            </fieldset>
-
-            <div class="field stack-top--sm">
-              <label for="gift-custom">Or another amount</label>
-              <input
-                type="text"
-                id="gift-custom"
-                name="custom"
-                inputmode="decimal"
-                placeholder="$"
-              />
-            </div>
-
-            <div class="stack-top--sm">
-              <button class="btn btn--ground" type="submit">
-                Arrange this gift
-              </button>
-              <p class="field-hint">
-                Online giving is not set up yet. This opens an email to our team
-                with the amount filled in, and we will follow up the same way a
-                person would. You can also call
-                <a class="textlink" href="tel:+17047719093">+1 704-771-9093</a>.
+          <div class="giving-layout">
+            <div class="head rise">
+              <p class="eyebrow">Support Us</p>
+              <h2 id="support-title">Help us reach the land</h2>
+              <p class="lead">
+                Every contribution goes toward land acquisition, stewardship,
+                and building a sanctuary where life gives life.
               </p>
-              <p class="form-status" role="status" aria-live="polite"></p>
             </div>
-          </form>
+
+            <form class="give rise" data-give="mailto:guide@wildsanctuary.love">
+              <fieldset class="give-set">
+                <legend class="give-legend">Choose an amount</legend>
+                <div class="gifts">
+                  <button
+                    class="gift"
+                    type="button"
+                    aria-pressed="false"
+                    data-amount="25"
+                  >
+                    <strong>$25</strong><span>Seed</span>
+                  </button>
+                  <button
+                    class="gift"
+                    type="button"
+                    aria-pressed="false"
+                    data-amount="50"
+                  >
+                    <strong>$50</strong><span>Sapling</span>
+                  </button>
+                  <button
+                    class="gift"
+                    type="button"
+                    aria-pressed="true"
+                    data-amount="100"
+                  >
+                    <strong>$100</strong><span>Tree</span>
+                  </button>
+                  <button
+                    class="gift"
+                    type="button"
+                    aria-pressed="false"
+                    data-amount="500"
+                  >
+                    <strong>$500</strong><span>Grove</span>
+                  </button>
+                </div>
+              </fieldset>
+
+              <div class="field stack-top--sm">
+                <label for="gift-custom">Or another amount</label>
+                <input
+                  type="text"
+                  id="gift-custom"
+                  name="custom"
+                  inputmode="decimal"
+                  placeholder="$"
+                />
+              </div>
+
+              <div class="stack-top--sm">
+                <button class="btn btn--ground" type="submit">
+                  Arrange this gift
+                </button>
+                <p class="field-hint">
+                  Online giving is not set up yet. This opens an email to our
+                  team with the amount filled in, and we will follow up the same
+                  way a person would. You can also call
+                  <a class="textlink" href="tel:+17047719093">+1 704-771-9093</a
+                  >.
+                </p>
+                <p class="form-status" role="status" aria-live="polite"></p>
+              </div>
+            </form>
+          </div>
 
           <div class="stack-top">
             <h3 class="give-sub rise">Other ways to help</h3>

@@ -247,11 +247,8 @@
     padding: 16px 22px;
     gap: 12px;
   }
-  .study-bar .brand-wordmark {
-    font-size: 15px;
-  }
-  .study-bar .brand-tagline {
-    font-size: 16px;
+  .study-bar {
+    flex-wrap: wrap;
   }
   .study-back {
     font-size: 12px;
@@ -535,9 +532,9 @@
 .header-scene[data-style='immersive'] .scene-copy h1 {
   max-width: 17ch;
   color: #fff9e9;
-  font-size: clamp(36px, 4.4vw, 54px);
+  font-size: clamp(40px, 4.4vw, 54px);
   font-weight: 400;
-  line-height: 1.12;
+  line-height: 1.1;
 }
 
 .header-scene[data-style='immersive'] .scene-eyebrow {

@@ -111,89 +111,92 @@
         aria-labelledby="giving-title"
       >
         <div class="wrap">
-          <div class="head rise">
-            <p class="eyebrow">Support Us</p>
-            <h2 id="giving-title">Help us reach the land</h2>
-            <p class="lead">
-              This is a BIG dream that we are actively creating. The wisdom that
-              has been received along this journey is that we cannot do this
-              alone. Any way you are able to support this desire of a more
-              beautiful, harmonious world is welcome! Whether financially, with
-              your time, word of mouth referrals, and/or network connections- we
-              are grateful.
-            </p>
-          </div>
-
-          <form class="give rise" data-give="mailto:guide@wildsanctuary.love">
-            <fieldset class="give-set">
-              <legend class="give-legend">Choose an amount</legend>
-              <div class="gifts">
-                <button
-                  class="gift"
-                  type="button"
-                  aria-pressed="false"
-                  data-amount="25"
-                >
-                  <strong>$25</strong><span>Seed</span>
-                </button>
-                <button
-                  class="gift"
-                  type="button"
-                  aria-pressed="false"
-                  data-amount="50"
-                >
-                  <strong>$50</strong><span>Sapling</span>
-                </button>
-                <button
-                  class="gift"
-                  type="button"
-                  aria-pressed="true"
-                  data-amount="100"
-                >
-                  <strong>$100</strong><span>Tree</span>
-                </button>
-                <button
-                  class="gift"
-                  type="button"
-                  aria-pressed="false"
-                  data-amount="500"
-                >
-                  <strong>$500</strong><span>Grove</span>
-                </button>
-              </div>
-            </fieldset>
-
-            <div class="field stack-top--sm">
-              <label for="gift-frequency">How would you like to give?</label
-              ><select id="gift-frequency" name="frequency">
-                <option>One-time gift</option>
-                <option>Monthly gift</option>
-              </select>
-            </div>
-            <div class="field stack-top--sm">
-              <label for="gift-custom">Or another amount</label>
-              <input
-                type="text"
-                id="gift-custom"
-                name="custom"
-                inputmode="decimal"
-                placeholder="$"
-              />
-            </div>
-
-            <div class="stack-top--sm">
-              <button class="btn btn--ground" type="submit">
-                Arrange this gift
-              </button>
-              <p class="field-hint">
-                Online giving is not set up yet. This opens an email to our team
-                with the amount filled in, and we will follow up the same way a
-                person would. You can also call
-                <a class="textlink" href="tel:+17047719093">+1 704-771-9093</a>.
+          <div class="giving-layout">
+            <div class="head rise">
+              <p class="eyebrow">Support Us</p>
+              <h2 id="giving-title">Help us reach the land</h2>
+              <p class="lead">
+                This is a BIG dream that we are actively creating. The wisdom
+                that has been received along this journey is that we cannot do
+                this alone. Any way you are able to support this desire of a
+                more beautiful, harmonious world is welcome! Whether
+                financially, with your time, word of mouth referrals, and/or
+                network connections- we are grateful.
               </p>
-              <p class="form-status" role="status" aria-live="polite"></p>
             </div>
-          </form>
+
+            <form class="give rise" data-give="mailto:guide@wildsanctuary.love">
+              <fieldset class="give-set">
+                <legend class="give-legend">Choose an amount</legend>
+                <div class="gifts">
+                  <button
+                    class="gift"
+                    type="button"
+                    aria-pressed="false"
+                    data-amount="25"
+                  >
+                    <strong>$25</strong><span>Seed</span>
+                  </button>
+                  <button
+                    class="gift"
+                    type="button"
+                    aria-pressed="false"
+                    data-amount="50"
+                  >
+                    <strong>$50</strong><span>Sapling</span>
+                  </button>
+                  <button
+                    class="gift"
+                    type="button"
+                    aria-pressed="true"
+                    data-amount="100"
+                  >
+                    <strong>$100</strong><span>Tree</span>
+                  </button>
+                  <button
+                    class="gift"
+                    type="button"
+                    aria-pressed="false"
+                    data-amount="500"
+                  >
+                    <strong>$500</strong><span>Grove</span>
+                  </button>
+                </div>
+              </fieldset>
+
+              <div class="field stack-top--sm">
+                <label for="gift-frequency">How would you like to give?</label
+                ><select id="gift-frequency" name="frequency">
+                  <option>One-time gift</option>
+                  <option>Monthly gift</option>
+                </select>
+              </div>
+              <div class="field stack-top--sm">
+                <label for="gift-custom">Or another amount</label>
+                <input
+                  type="text"
+                  id="gift-custom"
+                  name="custom"
+                  inputmode="decimal"
+                  placeholder="$"
+                />
+              </div>
+
+              <div class="stack-top--sm">
+                <button class="btn btn--ground" type="submit">
+                  Arrange this gift
+                </button>
+                <p class="field-hint">
+                  Online giving is not set up yet. This opens an email to our
+                  team with the amount filled in, and we will follow up the same
+                  way a person would. You can also call
+                  <a class="textlink" href="tel:+17047719093">+1 704-771-9093</a
+                  >.
+                </p>
+                <p class="form-status" role="status" aria-live="polite"></p>
+              </div>
+            </form>
+          </div>
 
           <div class="stack-top">
             <h3 class="give-sub rise">Other ways to help</h3>
@@ -241,70 +244,74 @@
                 </p>
               </div>
             </div>
-            <form
-              class="form stack-top"
-              id="support-inquiry"
-              data-mailto="mailto:guide@wildsanctuary.love"
-              aria-labelledby="support-inquiry-title"
-              novalidate
-            >
-              <h3 id="support-inquiry-title">Get in Touch</h3>
-              <div class="field-pair">
-                <div class="field">
-                  <label for="support-name">Your Name</label>
-                  <input
-                    id="support-name"
-                    name="name"
-                    autocomplete="name"
-                    required
-                  />
+            <div class="inquiry-compact stack-top">
+              <div class="content-flow">
+                <h3 id="support-inquiry-title">Get in Touch</h3>
+              </div>
+              <form
+                class="form"
+                id="support-inquiry"
+                data-mailto="mailto:guide@wildsanctuary.love"
+                aria-labelledby="support-inquiry-title"
+                novalidate
+              >
+                <div class="field-pair">
+                  <div class="field">
+                    <label for="support-name">Your Name</label>
+                    <input
+                      id="support-name"
+                      name="name"
+                      autocomplete="name"
+                      required
+                    />
+                  </div>
+                  <div class="field">
+                    <label for="support-email">Email</label>
+                    <input
+                      type="email"
+                      id="support-email"
+                      name="email"
+                      autocomplete="email"
+                      required
+                    />
+                  </div>
                 </div>
                 <div class="field">
-                  <label for="support-email">Email</label>
-                  <input
-                    type="email"
-                    id="support-email"
-                    name="email"
-                    autocomplete="email"
-                    required
-                  />
+                  <label for="support-topic">How Would You Like to Help?</label>
+                  <select id="support-topic" name="topic" required>
+                    <option value="">Choose an Option</option>
+                    <option>A Land Trust Partner</option>
+                    <option>Land Donation</option>
+                    <option>Land Stewardship</option>
+                    <option>Referral Partners</option>
+                    <option>Legal Guidance</option>
+                    <option>Join the Board</option>
+                    <option>Another Inquiry</option>
+                  </select>
                 </div>
-              </div>
-              <div class="field">
-                <label for="support-topic">How Would You Like to Help?</label>
-                <select id="support-topic" name="topic" required>
-                  <option value="">Choose an Option</option>
-                  <option>A Land Trust Partner</option>
-                  <option>Land Donation</option>
-                  <option>Land Stewardship</option>
-                  <option>Referral Partners</option>
-                  <option>Legal Guidance</option>
-                  <option>Join the Board</option>
-                  <option>Another Inquiry</option>
-                </select>
-              </div>
-              <div class="field">
-                <label for="support-message">Your Message</label>
-                <textarea
-                  id="support-message"
-                  name="message"
-                  rows="6"
-                  required
-                ></textarea>
-              </div>
-              <button class="btn btn--ground" type="submit">
-                Prepare Email
-              </button>
-              <p class="field-hint">
-                Opens your email app for you to review and send.
-              </p>
-              <p class="form-status" role="status" aria-live="polite"></p>
-              <p>
-                <a class="textlink" href="tel:+17047719093"
-                  >Immediate Assistance: 704-771-9093</a
-                >
-              </p>
-            </form>
+                <div class="field">
+                  <label for="support-message">Your Message</label>
+                  <textarea
+                    id="support-message"
+                    name="message"
+                    rows="6"
+                    required
+                  ></textarea>
+                </div>
+                <button class="btn btn--ground" type="submit">
+                  Prepare Email
+                </button>
+                <p class="field-hint">
+                  Opens your email app for you to review and send.
+                </p>
+                <p class="form-status" role="status" aria-live="polite"></p>
+                <p>
+                  <a class="textlink" href="tel:+17047719093"
+                    >Immediate Assistance: 704-771-9093</a
+                  >
+                </p>
+              </form>
+            </div>
           </div>
         </div>
       </section>
