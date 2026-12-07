@@ -454,53 +454,83 @@ h3 + .prose {
   transform: rotate(-45deg);
 }
 
-/* A forest window and generous open ground echo the inspiration board. */
+/* Forest immersion: soft photography, still air, and crisp cream lettering. */
 .hero {
   position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
   overflow: hidden;
-  background: var(--cream-light);
+  background: var(--green-dark);
 }
 .hero-forest {
+  grid-area: 1 / 1 / 2 / 2;
+  background-image: url('../assets/photos/trees/canopy-from-below-dramatic.jpg');
+}
+.hero-forest,
+.pagehead-media {
   position: absolute;
   z-index: 0;
-  top: 48px;
-  right: max(48px, calc((100vw - 1144px) / 2));
-  width: 42%;
-  max-width: 492px;
-  height: 430px;
-  background: url('../assets/photos/hero/eucalyptus-grove-sunbeams.jpg')
-    center / cover;
-  border-radius: 48% 48% 8px 8px;
-  filter: saturate(0.7);
+  inset: -20px;
+  background-size: cover;
+  background-position: center;
+  filter: blur(5px) saturate(0.72);
+  transform: scale(1.025);
+  pointer-events: none;
 }
-.hero-forest::after {
+.hero-forest::after,
+.pagehead-media::after {
   content: '';
   position: absolute;
-  inset: 14px;
-  border: 1px solid rgba(255, 249, 233, 0.42);
-  border-radius: inherit;
+  inset: 0;
+  background: inherit;
+  opacity: 0.22;
+  filter: blur(2px);
+  transform: translate(10px, -4px);
+}
+.hero::before,
+.pagehead::before {
+  content: '';
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(54, 71, 44, 0.9) 0%,
+    rgba(54, 71, 44, 0.74) 42%,
+    rgba(54, 71, 44, 0.2) 100%
+  );
+  pointer-events: none;
+}
+.hero::before {
+  grid-area: 1 / 1 / 2 / 2;
 }
 .hero-inner {
+  grid-area: 1 / 1;
   position: relative;
-  z-index: 1;
+  z-index: 2;
   padding-top: 110px;
   padding-bottom: 110px;
-  min-height: 530px;
+  min-height: 560px;
+  color: var(--cream-light);
 }
 .hero-copy {
-  max-width: 47%;
+  max-width: 620px;
 }
 .hero h1 {
   max-width: 11ch;
   margin-bottom: var(--s4);
-  color: var(--brown-dark);
 }
 .hero .lead {
-  max-width: 43%;
+  max-width: 52ch;
+}
+.hero-inner .eyebrow,
+.pagehead .eyebrow {
+  color: var(--cream-dark);
 }
 .hero-ground {
+  grid-area: 2 / 1;
   position: relative;
-  z-index: 1;
+  z-index: 2;
   background: var(--cream-dark);
 }
 .doors {
@@ -554,40 +584,27 @@ h3 + .prose {
   text-underline-offset: 0.25em;
 }
 
-/* The photograph is framed alongside the page title; copy stays on cream. */
+/* Each page keeps its own photograph within the shared forest treatment. */
 .pagehead {
   position: relative;
   overflow: hidden;
-  padding-block: 88px;
-  min-height: 360px;
-  color: var(--green-dark);
-  background: var(--cream-light);
-  border-bottom: 1px solid var(--rule);
+  display: flex;
+  align-items: center;
+  padding-block: 96px;
+  min-height: 440px;
+  color: var(--cream-light);
+  background: var(--green-dark);
 }
 .pagehead .wrap {
   position: relative;
-  z-index: 1;
-}
-.pagehead-media {
-  position: absolute;
-  inset: 28px max(48px, calc((100vw - 1144px) / 2)) 28px auto;
-  width: 31%;
-  max-width: 354px;
-  border-radius: 48% 48% 8px 8px;
-  background-size: cover;
-  background-position: center;
-  filter: saturate(0.7);
+  z-index: 2;
 }
 .pagehead h1 {
   max-width: 19ch;
   margin-bottom: var(--s3);
-  color: var(--brown-dark);
 }
 .pagehead .lead {
   max-width: 54ch;
-}
-.pagehead:has(.pagehead-media) .wrap > * {
-  max-width: 58%;
 }
 .page-intro {
   max-width: var(--measure);
@@ -1634,29 +1651,26 @@ blockquote {
   .head {
     margin-bottom: var(--s4);
   }
-  .hero {
-    display: grid;
+  .hero-forest,
+  .pagehead-media {
+    inset: -14px;
+    filter: blur(3px) saturate(0.72);
   }
-  .hero-forest {
-    position: relative;
-    grid-row: 2;
-    grid-column: 1;
-    inset: auto;
-    width: auto;
-    max-width: none;
-    margin: 0 var(--s3) var(--s5);
-    height: 310px;
+  .hero-forest::after,
+  .pagehead-media::after {
+    transform: translate(6px, -2px);
+  }
+  .hero::before,
+  .pagehead::before {
+    background: linear-gradient(
+      90deg,
+      rgba(54, 71, 44, 0.86),
+      rgba(54, 71, 44, 0.66)
+    );
   }
   .hero-inner {
-    grid-row: 1;
-    grid-column: 1;
-    padding-top: var(--s6);
-    padding-bottom: var(--s4);
-    min-height: 0;
-  }
-  .hero-ground {
-    grid-row: 3;
-    grid-column: 1;
+    padding-block: var(--s7);
+    min-height: 440px;
   }
   .hero-copy,
   .hero .lead {
@@ -1682,26 +1696,8 @@ blockquote {
     padding-top: var(--s4);
   }
   .pagehead {
-    padding-block: var(--s5);
-    min-height: auto;
-  }
-  .pagehead:has(.pagehead-media) {
-    display: flex;
-    flex-direction: column-reverse;
-    gap: var(--s4);
-    padding-bottom: var(--s4);
-  }
-  .pagehead-media {
-    position: relative;
-    inset: auto;
-    height: 220px;
-    width: auto;
-    max-width: none;
-    margin-inline: var(--s3);
-    border-radius: 90px 90px 8px 8px;
-  }
-  .pagehead:has(.pagehead-media) .wrap > * {
-    max-width: 100%;
+    padding-block: var(--s6);
+    min-height: 360px;
   }
   .pagehead h1 {
     font-size: 2.5rem;

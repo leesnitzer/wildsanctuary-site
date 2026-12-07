@@ -6,27 +6,28 @@
   var descriptions = {
     mosaic: 'A continuous landscape through interlocking botanical shapes.',
     flow: 'A flowing landscape shaped by curves and open space.',
-    immersive: 'Full-width nature, soft light, and fine botanical linework.',
+    immersive:
+      'Full-width forest, softened light, and a gentle suggestion of movement.',
   };
   var pictures = {
     water: 'assets/photos/water/waterfall-green-forest.jpg',
     forest: 'assets/photos/trees/canopy-from-below-dramatic.jpg',
     leaves: 'assets/photos/trees/oak-leaves-close-up.jpg',
   };
-  var suggested = { mosaic: 'water', flow: 'forest', immersive: 'leaves' };
+  var suggested = { mosaic: 'water', flow: 'forest', immersive: 'forest' };
   var tabs = Array.from(document.querySelectorAll('.direction-tab'));
   var pagePicker = document.getElementById('page-picker');
   var imagePicker = document.getElementById('image-picker');
   var scene = document.querySelector('.header-scene');
   var panel = document.getElementById('header-preview');
   var sectionArt = document.querySelector('.section-art');
-  var state = { style: 'mosaic', page: 'index', image: 'auto' };
+  var state = { style: 'immersive', page: 'index', image: 'auto' };
 
   function readView() {
     var params = new URLSearchParams(window.location.hash.slice(1));
     state.style = styles.includes(params.get('style'))
       ? params.get('style')
-      : 'mosaic';
+      : 'immersive';
     state.page = Object.prototype.hasOwnProperty.call(copy, params.get('page'))
       ? params.get('page')
       : 'index';
@@ -41,6 +42,7 @@
   function render(announce) {
     var page = copy[state.page];
     scene.dataset.style = state.style;
+    document.querySelector('.section-study').dataset.style = state.style;
     pagePicker.value = state.page;
     imagePicker.value = state.image;
     tabs.forEach(function (tab) {

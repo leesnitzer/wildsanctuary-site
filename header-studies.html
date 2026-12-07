@@ -40,7 +40,8 @@
               role="tab"
               type="button"
               data-style="mosaic"
-              aria-selected="true"
+              aria-selected="false"
+              tabindex="-1"
               aria-controls="header-preview"
             >
               Living mosaic</button
@@ -61,9 +62,8 @@
               role="tab"
               type="button"
               data-style="immersive"
-              aria-selected="false"
+              aria-selected="true"
               aria-controls="header-preview"
-              tabindex="-1"
             >
               Forest immersion
             </button>
@@ -97,22 +97,23 @@
       </div>
       <div class="study-context">
         <p id="direction-note">
-          A continuous landscape through interlocking botanical shapes.
+          Full-width forest, softened light, and a gentle suggestion of
+          movement.
         </p>
         <p>Header studies · December 2026</p>
       </div>
       <div
         id="header-preview"
         role="tabpanel"
-        aria-labelledby="tab-mosaic"
+        aria-labelledby="tab-immersive"
         tabindex="0"
       >
         <section
           class="header-scene"
-          data-style="mosaic"
+          data-style="immersive"
           aria-labelledby="scene-title"
         >
-          <div class="scene-art art--mosaic" aria-hidden="true">
+          <div class="scene-art art--mosaic" aria-hidden="true" hidden>
             <svg
               class="mosaic-landscape"
               viewBox="0 0 448 600"
@@ -192,55 +193,14 @@
               <circle class="flow-cutaway" cx="-4" cy="358" r="93" />
             </svg>
           </div>
-          <div class="scene-art art--immersive" aria-hidden="true" hidden>
+          <div class="scene-art art--immersive" aria-hidden="true">
             <img
               class="scene-image immersive-image"
-              src="assets/photos/trees/oak-leaves-close-up.jpg"
+              src="assets/photos/trees/canopy-from-below-dramatic.jpg"
               alt=""
               width="1350"
               height="1800"
             />
-            <svg
-              class="immersive-cycles"
-              viewBox="0 0 600 280"
-              fill="none"
-              xmlns="http://www.w3.org/2000/svg"
-              focusable="false"
-              aria-hidden="true"
-            >
-              <g class="cycle-rings">
-                <circle cx="140" cy="140" r="106" />
-                <circle cx="300" cy="140" r="106" />
-                <circle cx="460" cy="140" r="106" />
-              </g>
-              <g class="cycle-botanical">
-                <!-- A seed held by the ground. -->
-                <path
-                  d="M140 100C168 116 163 142 140 156C117 142 112 116 140 100Z"
-                />
-                <path
-                  d="M140 107V150M100 168C126 164 154 164 180 168M109 180C129 177 151 177 171 180"
-                />
-                <!-- New leaves on a living stem. -->
-                <path
-                  d="M300 182V116M300 144C276 146 264 132 267 111C289 110 303 122 300 144Z"
-                />
-                <path
-                  d="M300 128C300 105 314 94 335 97C334 117 321 131 300 128Z"
-                />
-                <path d="M275 119L300 144M300 128L327 105M280 183H320" />
-                <!-- Roots returning through the soil. -->
-                <path
-                  d="M460 97V142M460 116C442 118 434 106 436 91C452 90 462 100 460 116Z"
-                />
-                <path
-                  d="M460 108C460 92 470 82 485 84C485 99 475 110 460 108Z"
-                />
-                <path
-                  d="M421 142H499M460 142L447 158L432 169M460 142L472 161L490 171M460 142V180M447 158L450 177M472 161L469 181M460 167L451 188M460 173L467 193"
-                />
-              </g>
-            </svg>
           </div>
           <div class="scene-copy">
             <p class="scene-eyebrow">Friends &amp; Family Forest</p>
@@ -257,6 +217,7 @@
         </section>
         <section
           class="section-study"
+          data-style="immersive"
           id="section-example"
           aria-labelledby="section-title"
         >
@@ -271,50 +232,13 @@
             </p>
           </div>
           <div class="section-art" aria-hidden="true">
-            <svg
-              class="mosaic-landscape"
-              viewBox="0 0 448 600"
-              aria-hidden="true"
-              focusable="false"
-            >
-              <defs>
-                <clipPath id="section-mosaic-cutout">
-                  <path
-                    d="M72 0A72 72 0 0 1 144 72V296H72A72 72 0 0 1 0 224V72A72 72 0 0 1 72 0Z"
-                  />
-                  <circle cx="224" cy="72" r="72" />
-                  <path
-                    d="M376 0A72 72 0 0 1 448 72A72 72 0 0 1 376 144H304V72A72 72 0 0 1 376 0Z"
-                  />
-                  <path
-                    d="M224 152H296V224A72 72 0 0 1 224 296H152V224A72 72 0 0 1 224 152Z"
-                  />
-                  <path
-                    d="M304 152H376A72 72 0 0 1 448 224V376A72 72 0 0 1 376 448H304Z"
-                  />
-                  <path
-                    d="M72 304H224A72 72 0 0 1 296 376V448H72A72 72 0 0 1 0 376A72 72 0 0 1 72 304Z"
-                  />
-                  <path
-                    d="M0 456H144V528A72 72 0 0 1 72 600A72 72 0 0 1 0 528Z"
-                  />
-                  <path
-                    d="M152 456H296V528A72 72 0 0 1 224 600A72 72 0 0 1 152 528Z"
-                  />
-                  <path
-                    d="M376 456H448V528A72 72 0 0 1 376 600H304V528A72 72 0 0 1 376 456Z"
-                  />
-                </clipPath>
-              </defs>
-              <image
-                class="scene-image"
-                href="assets/photos/water/waterfall-green-forest.jpg"
-                width="448"
-                height="600"
-                preserveAspectRatio="xMidYMid slice"
-                clip-path="url(#section-mosaic-cutout)"
-              />
-            </svg>
+            <img
+              class="scene-image immersive-image"
+              src="assets/photos/trees/canopy-from-below-dramatic.jpg"
+              alt=""
+              width="1800"
+              height="1200"
+            />
           </div>
         </section>
       </div>
