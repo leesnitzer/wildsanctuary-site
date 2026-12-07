@@ -179,3 +179,11 @@ which is already a generation down from whatever Nikki shot.
 
 - **The land itself.** Everything here is somebody else's forest. The site's honesty about
   not yet owning land is one of its strengths; borrowed scenery is in tension with that.
+
+## Homepage pathway copies
+
+`pathways/` contains smaller 450px and 900px JPEG copies for responsive delivery; the original photographs and credits above remain unchanged.
+
+- `ferns-*`: `forest-floor/ferns-lush-fronds.jpg` — Jordan Sanchez.
+- `sunlit-grove-*`: `hero/eucalyptus-grove-sunbeams.jpg` — Matt Bango.
+- `woodland-walk-*`: `trails/bluebell-woodland-path.jpg` — AndyScott.
