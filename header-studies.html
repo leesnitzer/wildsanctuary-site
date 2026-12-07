@@ -1,0 +1,426 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="robots" content="noindex,nofollow" />
+    <meta name="theme-color" content="#FFF9E9" />
+    <title>Header studies — Wild Sanctuary</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400&amp;family=Crimson+Pro:ital,wght@0,400;1,300&amp;display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/styles.css" />
+    <link rel="stylesheet" href="css/header-studies.css" />
+  </head>
+  <body>
+    <a class="skip" href="#study-controls">Skip to header controls</a>
+    <header class="study-bar">
+      <a class="brand-logo" href="index.html" aria-label="Wild Sanctuary home"
+        ><span class="brand-wordmark">Wild Sanctuary</span
+        ><span class="brand-tagline">Where life gives life.</span></a
+      ><a class="study-back" href="index.html"
+        >Back to website <span aria-hidden="true">↗</span></a
+      >
+    </header>
+    <main>
+      <div class="study-tools" id="study-controls">
+        <div class="study-directions">
+          <span class="study-label" id="direction-label">Header direction</span>
+          <div
+            class="direction-tabs"
+            role="tablist"
+            aria-labelledby="direction-label"
+          >
+            <button
+              class="direction-tab"
+              id="tab-mosaic"
+              role="tab"
+              type="button"
+              data-style="mosaic"
+              aria-selected="true"
+              aria-controls="header-preview"
+            >
+              Living mosaic</button
+            ><button
+              class="direction-tab"
+              id="tab-flow"
+              role="tab"
+              type="button"
+              data-style="flow"
+              aria-selected="false"
+              aria-controls="header-preview"
+              tabindex="-1"
+            >
+              Flowing landscape</button
+            ><button
+              class="direction-tab"
+              id="tab-immersive"
+              role="tab"
+              type="button"
+              data-style="immersive"
+              aria-selected="false"
+              aria-controls="header-preview"
+              tabindex="-1"
+            >
+              Forest immersion
+            </button>
+          </div>
+        </div>
+        <div class="study-selects">
+          <label
+            ><span class="study-label">Preview page</span
+            ><select id="page-picker">
+              <option value="index">Home</option>
+              <option value="about">About</option>
+              <option value="services">Services</option>
+              <option value="experience">Experience</option>
+              <option value="visit">Visit &amp; Memberships</option>
+              <option value="volunteer">Volunteer</option>
+              <option value="stay">Stays</option>
+              <option value="events">Events</option>
+              <option value="support">Support Us</option>
+              <option value="members">Member Portal</option>
+            </select></label
+          ><label
+            ><span class="study-label">Imagery</span
+            ><select id="image-picker">
+              <option value="auto">Suggested scene</option>
+              <option value="water">Forest stream</option>
+              <option value="forest">Forest canopy</option>
+              <option value="leaves">Leaf detail</option>
+            </select></label
+          >
+        </div>
+      </div>
+      <div class="study-context">
+        <p id="direction-note">
+          A continuous landscape through interlocking botanical shapes.
+        </p>
+        <p>Header studies · December 2026</p>
+      </div>
+      <div
+        id="header-preview"
+        role="tabpanel"
+        aria-labelledby="tab-mosaic"
+        tabindex="0"
+      >
+        <section
+          class="header-scene"
+          data-style="mosaic"
+          aria-labelledby="scene-title"
+        >
+          <div class="scene-art art--mosaic" aria-hidden="true">
+            <svg
+              class="mosaic-landscape"
+              viewBox="0 0 448 600"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <defs>
+                <clipPath id="mosaic-cutout">
+                  <path
+                    d="M72 0A72 72 0 0 1 144 72V296H72A72 72 0 0 1 0 224V72A72 72 0 0 1 72 0Z"
+                  />
+                  <circle cx="224" cy="72" r="72" />
+                  <path
+                    d="M376 0A72 72 0 0 1 448 72A72 72 0 0 1 376 144H304V72A72 72 0 0 1 376 0Z"
+                  />
+                  <path
+                    d="M224 152H296V224A72 72 0 0 1 224 296H152V224A72 72 0 0 1 224 152Z"
+                  />
+                  <path
+                    d="M304 152H376A72 72 0 0 1 448 224V376A72 72 0 0 1 376 448H304Z"
+                  />
+                  <path
+                    d="M72 304H224A72 72 0 0 1 296 376V448H72A72 72 0 0 1 0 376A72 72 0 0 1 72 304Z"
+                  />
+                  <path
+                    d="M0 456H144V528A72 72 0 0 1 72 600A72 72 0 0 1 0 528Z"
+                  />
+                  <path
+                    d="M152 456H296V528A72 72 0 0 1 224 600A72 72 0 0 1 152 528Z"
+                  />
+                  <path
+                    d="M376 456H448V528A72 72 0 0 1 376 600H304V528A72 72 0 0 1 376 456Z"
+                  />
+                </clipPath>
+              </defs>
+              <image
+                class="scene-image"
+                href="assets/photos/water/waterfall-green-forest.jpg"
+                width="448"
+                height="600"
+                preserveAspectRatio="xMidYMid slice"
+                clip-path="url(#mosaic-cutout)"
+              />
+            </svg>
+          </div>
+          <div class="scene-art art--flow" aria-hidden="true" hidden>
+            <svg
+              class="flow-landscape"
+              viewBox="0 0 600 660"
+              preserveAspectRatio="xMaxYMid slice"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <defs>
+                <clipPath
+                  id="flow-landscape-cutout"
+                  clipPathUnits="userSpaceOnUse"
+                >
+                  <path
+                    d="M0 0H355C434 0 498 64 498 143V334C498 413 434 478 355 478S212 414 212 335V278C212 198 148 134 69 134H0Z"
+                  />
+                  <path
+                    d="M0 172H58C121 172 172 223 172 286V374C172 454 237 518 317 518H374C452 518 516 582 516 660H0Z"
+                  />
+                </clipPath>
+              </defs>
+              <image
+                class="scene-image"
+                href="assets/photos/water/waterfall-green-forest.jpg"
+                x="0"
+                y="0"
+                width="600"
+                height="660"
+                preserveAspectRatio="xMidYMid slice"
+                clip-path="url(#flow-landscape-cutout)"
+              />
+              <circle class="flow-cutaway" cx="-4" cy="358" r="93" />
+            </svg>
+          </div>
+          <div class="scene-art art--immersive" aria-hidden="true" hidden>
+            <img
+              class="scene-image immersive-image"
+              src="assets/photos/trees/oak-leaves-close-up.jpg"
+              alt=""
+              width="1350"
+              height="1800"
+            />
+            <svg
+              class="immersive-cycles"
+              viewBox="0 0 600 280"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+              focusable="false"
+              aria-hidden="true"
+            >
+              <g class="cycle-rings">
+                <circle cx="140" cy="140" r="106" />
+                <circle cx="300" cy="140" r="106" />
+                <circle cx="460" cy="140" r="106" />
+              </g>
+              <g class="cycle-botanical">
+                <!-- A seed held by the ground. -->
+                <path
+                  d="M140 100C168 116 163 142 140 156C117 142 112 116 140 100Z"
+                />
+                <path
+                  d="M140 107V150M100 168C126 164 154 164 180 168M109 180C129 177 151 177 171 180"
+                />
+                <!-- New leaves on a living stem. -->
+                <path
+                  d="M300 182V116M300 144C276 146 264 132 267 111C289 110 303 122 300 144Z"
+                />
+                <path
+                  d="M300 128C300 105 314 94 335 97C334 117 321 131 300 128Z"
+                />
+                <path d="M275 119L300 144M300 128L327 105M280 183H320" />
+                <!-- Roots returning through the soil. -->
+                <path
+                  d="M460 97V142M460 116C442 118 434 106 436 91C452 90 462 100 460 116Z"
+                />
+                <path
+                  d="M460 108C460 92 470 82 485 84C485 99 475 110 460 108Z"
+                />
+                <path
+                  d="M421 142H499M460 142L447 158L432 169M460 142L472 161L490 171M460 142V180M447 158L450 177M472 161L469 181M460 167L451 188M460 173L467 193"
+                />
+              </g>
+            </svg>
+          </div>
+          <div class="scene-copy">
+            <p class="scene-eyebrow">Friends &amp; Family Forest</p>
+            <h1 id="scene-title">Where life gives life.</h1>
+            <p class="scene-lead">
+              A conservation forest where the dead are returned gently to living
+              soil, and the living are welcome to walk, learn, and gather.
+            </p>
+            <div class="scene-links">
+              <a href="services.html#immediate">Start the Conversation</a
+              ><a href="#section-example">Learn More</a>
+            </div>
+          </div>
+        </section>
+        <section
+          class="section-study"
+          id="section-example"
+          aria-labelledby="section-title"
+        >
+          <div class="section-study-copy">
+            <span class="section-study-label">A smaller section header</span>
+            <h2 id="section-title">
+              Forests that hold both the living and the returned
+            </h2>
+            <p id="section-copy">
+              Wild Sanctuary is place to come in the living, and return back to
+              the Earth once one has transitioned.
+            </p>
+          </div>
+          <div class="section-art" aria-hidden="true">
+            <svg
+              class="mosaic-landscape"
+              viewBox="0 0 448 600"
+              aria-hidden="true"
+              focusable="false"
+            >
+              <defs>
+                <clipPath id="section-mosaic-cutout">
+                  <path
+                    d="M72 0A72 72 0 0 1 144 72V296H72A72 72 0 0 1 0 224V72A72 72 0 0 1 72 0Z"
+                  />
+                  <circle cx="224" cy="72" r="72" />
+                  <path
+                    d="M376 0A72 72 0 0 1 448 72A72 72 0 0 1 376 144H304V72A72 72 0 0 1 376 0Z"
+                  />
+                  <path
+                    d="M224 152H296V224A72 72 0 0 1 224 296H152V224A72 72 0 0 1 224 152Z"
+                  />
+                  <path
+                    d="M304 152H376A72 72 0 0 1 448 224V376A72 72 0 0 1 376 448H304Z"
+                  />
+                  <path
+                    d="M72 304H224A72 72 0 0 1 296 376V448H72A72 72 0 0 1 0 376A72 72 0 0 1 72 304Z"
+                  />
+                  <path
+                    d="M0 456H144V528A72 72 0 0 1 72 600A72 72 0 0 1 0 528Z"
+                  />
+                  <path
+                    d="M152 456H296V528A72 72 0 0 1 224 600A72 72 0 0 1 152 528Z"
+                  />
+                  <path
+                    d="M376 456H448V528A72 72 0 0 1 376 600H304V528A72 72 0 0 1 376 456Z"
+                  />
+                </clipPath>
+              </defs>
+              <image
+                class="scene-image"
+                href="assets/photos/water/waterfall-green-forest.jpg"
+                width="448"
+                height="600"
+                preserveAspectRatio="xMidYMid slice"
+                clip-path="url(#section-mosaic-cutout)"
+              />
+            </svg>
+          </div>
+        </section>
+      </div>
+      <p class="site-copy-note">
+        Nikki’s wording is preserved. Change the page and imagery to compare the
+        same direction in different settings.
+        <a class="textlink" id="live-page-link" href="index.html"
+          >Open the current Home page</a
+        >.
+      </p>
+      <p class="study-status" role="status" aria-live="polite"></p>
+    </main>
+    <script id="study-copy" type="application/json">
+      {
+        "index": {
+          "label": "Home",
+          "eyebrow": "Friends & Family Forest",
+          "title": "Where life gives life.",
+          "lead": "A conservation forest where the dead are returned gently to living soil, and the living are welcome to walk, learn, and gather.",
+          "sectionTitle": "Forests that hold both the living and the returned",
+          "sectionBody": "Wild Sanctuary is place to come in the living, and return back to the Earth once one has transitioned.",
+          "url": "index.html"
+        },
+        "about": {
+          "label": "About",
+          "eyebrow": "About Us",
+          "title": "A blossoming dream of living in harmony with nature.",
+          "lead": "To give back from the loving generosity that has been gifted to us, in a way that fosters the thriving of all life on Earth — including Earth herself.",
+          "sectionTitle": "The Dream",
+          "sectionBody": "Wild Sanctuary is a unifying of lands to come gather in the living, and return back to the Earth after we have transitioned in natural and beautiful ways (within our Friends and Family Forest). The Friends and Family Forest tends green burial, human composting, tree pod burial, gardens for those alchemized to ash, etc.",
+          "url": "about.html"
+        },
+        "services": {
+          "label": "Services",
+          "eyebrow": "Services · Pets & People",
+          "title": "WAYS TO RETURN TO THE EARTH",
+          "lead": "",
+          "sectionTitle": "Explore your options",
+          "sectionBody": "Explore the offerings planned for our Friends & Family Forest. Please contact us to confirm availability, inclusions, and the next steps for your family.",
+          "url": "services.html"
+        },
+        "experience": {
+          "label": "Experience",
+          "eyebrow": "Experience",
+          "title": "A sanctuary for the living, too.",
+          "lead": "Visits, stays, events, and memberships are coming soon.",
+          "sectionTitle": "Our Community",
+          "sectionBody": "Come walk it, learn on it, grieve on it, and eat from it — long before you return to it.",
+          "url": "experience.html"
+        },
+        "visit": {
+          "label": "Visit & Memberships",
+          "eyebrow": "Experience",
+          "title": "visit & memberships",
+          "lead": "Visits and memberships are coming soon.",
+          "sectionTitle": "Things To Do:",
+          "sectionBody": "",
+          "url": "visit.html"
+        },
+        "volunteer": {
+          "label": "Volunteer",
+          "eyebrow": "Experience",
+          "title": "volunteer opportunities",
+          "lead": "",
+          "sectionTitle": "volunteer opportunities",
+          "sectionBody": "We are always in need of support. Whether you come once, or on a consistent basis, you are welcome.",
+          "url": "volunteer.html"
+        },
+        "stay": {
+          "label": "Stays",
+          "eyebrow": "Experience",
+          "title": "book your stay",
+          "lead": "Stays and booking are coming soon.",
+          "sectionTitle": "book your stay",
+          "sectionBody": "Whether you desire to stay amongst the sanctuary to (dis)connect or for a grief stay, you are welcome.",
+          "url": "stay.html"
+        },
+        "events": {
+          "label": "Events",
+          "eyebrow": "Experience",
+          "title": "host your event",
+          "lead": "Event hosting is coming soon.",
+          "sectionTitle": "host your event",
+          "sectionBody": "Life is full of transitions and celebrations; we would love to serve as that special place.",
+          "url": "events.html"
+        },
+        "support": {
+          "label": "Support Us",
+          "eyebrow": "Support Us",
+          "title": "Support Us",
+          "lead": "",
+          "sectionTitle": "Help us reach the land",
+          "sectionBody": "This is a BIG dream that we are actively creating. The wisdom that has been received along this journey is that we cannot do this alone. Any way you are able to support this desire of a more beautiful, harmonious world is welcome! Whether financially, with your time, word of mouth referrals, and/or network connections- we are grateful.",
+          "url": "support.html"
+        },
+        "members": {
+          "label": "Member Portal",
+          "eyebrow": "Experience",
+          "title": "Member portal",
+          "lead": "Member portal coming soon.",
+          "sectionTitle": "Member portal",
+          "sectionBody": "",
+          "url": "members.html"
+        }
+      }
+    </script>
+    <script src="js/header-studies.js" defer></script>
+  </body>
+</html>
