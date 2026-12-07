@@ -1,3 +1,109 @@
+/* The opening forest and pathways form one continuous introduction. */
+.hero--connected {
+  --pathway-overlap: 112px;
+  --forest-fade: 168px;
+  display: block;
+  background: var(--cream-light);
+}
+.hero--connected::before {
+  display: none;
+}
+.hero-stage {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background: var(--green-dark);
+}
+.hero--connected .hero-forest {
+  inset: -12px;
+  background-position: center 46%;
+  filter: blur(3px) saturate(0.8);
+  transform: scale(1.02);
+}
+.hero--connected .hero-forest::after {
+  opacity: 0.16;
+  transform: translate(6px, -2px);
+}
+.hero-stage::before,
+.hero-stage::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+.hero-stage::before {
+  background: linear-gradient(
+    90deg,
+    rgba(54, 71, 44, 0.92) 0%,
+    rgba(54, 71, 44, 0.84) 55%,
+    rgba(54, 71, 44, 0.16) 90%
+  );
+}
+.hero-stage::after {
+  top: auto;
+  height: var(--forest-fade);
+  z-index: 3;
+  background: linear-gradient(
+    to bottom,
+    rgba(255, 249, 233, 0),
+    rgba(255, 249, 233, 0.38) 36%,
+    var(--cream-light) 100%
+  );
+}
+.hero--connected .hero-inner {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  min-height: clamp(560px, 74svh, 720px);
+  padding-block: 88px 200px;
+}
+.hero--connected .pathway-ground {
+  margin-top: calc(-1 * var(--pathway-overlap));
+  background: transparent;
+  z-index: 4;
+}
+.hero--connected .home-pathways {
+  padding-top: 0;
+}
+@media (max-width: 1023px) {
+  .hero-stage::before {
+    background: linear-gradient(
+      90deg,
+      rgba(54, 71, 44, 0.92),
+      rgba(54, 71, 44, 0.82)
+    );
+  }
+}
+@media (max-width: 767px) {
+  .hero--connected {
+    --pathway-overlap: 56px;
+    --forest-fade: 128px;
+  }
+  .hero--connected .hero-forest {
+    background-position: 58% center;
+    filter: blur(2px) saturate(0.8);
+  }
+  .hero--connected .hero-inner {
+    min-height: clamp(480px, 68svh, 600px);
+    padding-block: 64px 160px;
+  }
+}
+@media (min-width: 768px) and (max-height: 600px) {
+  .hero--connected {
+    --pathway-overlap: 64px;
+    --forest-fade: 112px;
+  }
+  .hero--connected .hero-inner {
+    min-height: 420px;
+    padding-block: 56px 144px;
+  }
+  .hero--connected h1 {
+    max-width: none;
+  }
+}
+
 /* Three visible destinations: intimate foliage, open light, and a living path. */
 .pathway-ground {
   background: var(--cream-light);
