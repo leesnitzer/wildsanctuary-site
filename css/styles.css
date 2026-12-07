@@ -293,7 +293,7 @@ h3 + .prose {
   gap: var(--s4);
   width: 100%;
   max-width: var(--page);
-  min-height: 104px;
+  min-height: 84px;
   padding: 16px var(--s5);
   margin-inline: auto;
 }
@@ -1711,7 +1711,7 @@ blockquote {
 /* Collapsed navigation through tablet widths. */
 @media (max-width: 1099px) {
   .nav-inner {
-    min-height: 92px;
+    min-height: 72px;
     padding: 10px var(--s3);
     gap: 10px;
   }
@@ -1732,7 +1732,7 @@ blockquote {
   #nav-menu {
     position: fixed;
     z-index: 100;
-    top: 92px;
+    top: 73px;
     left: 0;
     right: 0;
     bottom: 0;
