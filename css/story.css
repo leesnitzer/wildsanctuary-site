@@ -1,0 +1,115 @@
+/* Existing sanctuary copy, connected by purpose and place. */
+.home-pathways {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--s4);
+}
+.home-pathways::before {
+  display: none;
+}
+.home-pathways .door {
+  min-width: 0;
+}
+.home-pathways .door + .door {
+  border-inline-start: 1px solid var(--rule);
+  padding-inline-start: var(--s4);
+}
+.home-pathways .door h2 {
+  font-size: var(--type-h2);
+  line-height: 1.2;
+}
+.home-pathways .door p + p {
+  margin-top: 0;
+}
+.home-vision .notice {
+  background: var(--cream-dark);
+}
+.home-conversation .btn-row {
+  gap: var(--s2) var(--s4);
+}
+.home-secondary {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 0.9375rem;
+}
+
+/* A continuous path through the existing Now / Next / Then milestones. */
+.land-timeline {
+  position: relative;
+  margin-left: 7px;
+}
+.land-timeline::before {
+  content: '';
+  position: absolute;
+  top: 14px;
+  bottom: 14px;
+  left: 0;
+  width: 1px;
+  background: var(--green-light);
+}
+.land-timeline li {
+  position: relative;
+  grid-template-columns: 92px minmax(0, 1fr);
+  gap: var(--s4);
+  padding: 0 0 var(--s5) var(--s4);
+  border: 0;
+}
+.land-timeline li:last-child {
+  padding-bottom: 0;
+  border: 0;
+}
+.land-timeline li::before {
+  content: '';
+  position: absolute;
+  top: 7px;
+  left: -6px;
+  width: 13px;
+  height: 13px;
+  border: 1px solid var(--green-dark);
+  border-radius: 50%;
+  background: var(--cream-light);
+}
+.land-timeline li:first-child::before {
+  background: var(--green-dark);
+}
+.land-timeline .ladder-when {
+  font-size: var(--type-h3);
+  line-height: 1.3;
+  color: var(--green-dark);
+}
+.land-timeline h3 {
+  margin-bottom: var(--s2);
+}
+.land-timeline p {
+  max-width: 72ch;
+}
+
+@media (max-width: 1023px) {
+  .home-pathways {
+    gap: var(--s3);
+  }
+  .home-pathways .door + .door {
+    padding-inline-start: var(--s3);
+  }
+}
+@media (max-width: 767px) {
+  .home-pathways {
+    grid-template-columns: 1fr;
+    gap: var(--s3);
+  }
+  .home-pathways .door + .door {
+    border-inline-start: 0;
+    border-top: 1px solid var(--rule);
+    padding-inline-start: 0;
+    padding-top: var(--s3);
+  }
+  .home-conversation .btn-row {
+    gap: var(--s2) var(--s3);
+  }
+  .land-timeline li {
+    grid-template-columns: 1fr;
+    gap: var(--s1);
+    padding-left: var(--s3);
+    padding-bottom: var(--s4);
+  }
+}

@@ -1,0 +1,214 @@
+/* Services: predictable reading groups and a compact index for a long page. */
+:root {
+  --service-masthead-height: 109px;
+  --service-index-height: 56px;
+}
+html {
+  scroll-padding-top: calc(
+    var(--service-masthead-height) + var(--service-index-height) + 20px
+  );
+}
+.service-index-bar {
+  position: sticky;
+  top: var(--service-masthead-height);
+  z-index: 80;
+  background: var(--cream-light);
+  border-bottom: 1px solid var(--rule);
+}
+.service-index {
+  position: relative;
+}
+.service-index > summary {
+  display: flex;
+  align-items: center;
+  min-height: var(--service-index-height);
+  gap: 24px;
+  list-style: none;
+  cursor: pointer;
+  font-size: 14px;
+}
+.service-index > summary::-webkit-details-marker {
+  display: none;
+}
+.service-index > summary::after {
+  content: '';
+  flex: 0 0 8px;
+  width: 8px;
+  height: 8px;
+  border-right: 1px solid currentColor;
+  border-bottom: 1px solid currentColor;
+  transform: rotate(45deg);
+  margin: 0 4px 4px auto;
+}
+.service-index[open] > summary::after {
+  transform: rotate(225deg);
+  margin-bottom: 0;
+}
+.service-index-label {
+  flex: 0 0 auto;
+}
+.service-index-current {
+  color: var(--brown-light);
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.service-index-links {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  list-style: none;
+  padding: 16px;
+  gap: 4px 24px;
+  max-height: min(60vh, 480px);
+  overflow-y: auto;
+  background: var(--cream-light);
+  border: 1px solid var(--rule);
+  box-shadow: 0 14px 24px rgba(54, 71, 44, 0.08);
+}
+.service-index-links a {
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 10px 12px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+.service-index-links a:hover,
+.service-index-links a[aria-current='location'] {
+  background: var(--cream-dark);
+  color: var(--green-dark);
+}
+.service-index-links a[aria-current='location'] {
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+.is-menu-open .service-index-bar {
+  visibility: hidden;
+}
+.service-offers {
+  display: grid;
+  gap: 24px;
+}
+.service-offer {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: start;
+  gap: 24px 48px;
+  padding: 32px;
+  color: var(--green-dark);
+  background: var(--cream-dark);
+  border-radius: 8px 40px 8px 8px;
+}
+.service-heading {
+  grid-column: 1 / -1;
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  gap: 24px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--rule);
+}
+.service-name h3 {
+  margin-bottom: 8px;
+}
+.service-name .offer-kind {
+  color: var(--green-dark);
+}
+.service-heading .offer-price {
+  font-size: 36px;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+.service-description {
+  grid-column: 1;
+  font-size: 16px;
+}
+.service-description .availability {
+  margin: 0 0 16px;
+}
+.service-inclusions {
+  grid-column: 2;
+  grid-row: 2 / 4;
+}
+.service-inclusions .offer-covers-head {
+  color: var(--green-dark);
+}
+.service-inclusions .offer-covers {
+  border-top: 0;
+  padding-top: 0;
+  margin-top: 8px;
+}
+.service-inclusions .offer-covers li {
+  padding-block: 6px;
+}
+.service-offer > .btn {
+  grid-column: 1;
+  justify-self: start;
+  align-self: end;
+}
+#cremation.service-offer {
+  margin-top: 0;
+}
+.service-addon {
+  display: block;
+  margin-top: 32px;
+  padding-top: 32px;
+}
+.service-addon .eyebrow {
+  margin-bottom: 12px;
+}
+.service-addon .service-heading {
+  padding-bottom: 0;
+  border: 0;
+}
+.service-addon-description {
+  margin-top: 16px;
+}
+.service-addon .btn {
+  margin-top: 24px;
+}
+@media (max-width: 1099px) {
+  :root {
+    --service-masthead-height: 92px;
+  }
+}
+@media (max-width: 767px) {
+  .service-index > summary {
+    gap: 16px;
+  }
+  .service-index-current {
+    font-size: 13px;
+  }
+  .service-index-links {
+    grid-template-columns: 1fr;
+    padding: 8px;
+    gap: 4px;
+  }
+  .service-offer {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    padding: 24px;
+  }
+  .service-heading {
+    gap: 16px;
+    padding-bottom: 20px;
+  }
+  .service-heading .offer-price {
+    font-size: 28px;
+  }
+  .service-inclusions,
+  .service-description,
+  .service-offer > .btn {
+    grid-column: 1;
+    grid-row: auto;
+  }
+  .service-addon .addon-price {
+    font-size: 28px;
+    text-align: right;
+  }
+}

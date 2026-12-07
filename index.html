@@ -28,6 +28,7 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="css/styles.css" />
+    <link rel="stylesheet" href="css/story.css" />
 
     <!-- Sets the flag that gates .rise's opacity: 0 start state. Inline and
        render-blocking on purpose: if the scroll reveals were hidden by default
@@ -116,15 +117,8 @@
           </p>
         </div>
 
-        <!-- Ground. Its own element, not a share of the hero's height: the darkness
-           the sand text needs has to be anchored to this content, because the
-           ground begins anywhere from 44% to 64% of the hero depending on how
-           the headline wraps. -->
         <div class="hero-ground">
-          <!-- Ground level, named. Belongs to the ground rather than to the air
-             above it: it labels the boundary, and it introduces the two doors
-             that sit under it. -->
-          <div class="wrap doors">
+          <div class="wrap doors home-pathways">
             <a class="door lift lift--4" href="services.html#immediate">
               <h2>Immediate Need</h2>
               <p>
@@ -143,7 +137,136 @@
               </p>
               <span class="door-go">Learn More</span>
             </a>
+            <a class="door" href="experience.html">
+              <h2>Experience</h2>
+              <p>A sanctuary for the living, too.</p>
+              <p>Visits, stays, events, and memberships are coming soon.</p>
+              <span class="door-go">Learn More</span>
+            </a>
           </div>
+        </div>
+      </section>
+
+      <section
+        class="band band--paper home-vision"
+        aria-labelledby="vision-title"
+      >
+        <div class="wrap">
+          <div class="grid grid--split">
+            <div class="rise">
+              <p class="eyebrow">Our Vision</p>
+              <h2 id="vision-title">
+                Forests that hold both the living and the returned
+              </h2>
+
+              <div class="notice stack-top">
+                <h3>We do not own the land yet</h3>
+                <p>
+                  We would rather say that plainly than imply more than is true.
+                  Soil transformation is available now through licensed
+                  partners. Natural burial, memorial trees, and cremation
+                  gardens are planned once the land is secured and ready.
+                </p>
+                <p>
+                  <a class="textlink" href="about.html#status"
+                    >Read exactly where we are</a
+                  >
+                </p>
+              </div>
+            </div>
+            <div class="prose rise rise--1">
+              <p>
+                Wild Sanctuary is place to come in the living, and return back
+                to the Earth once one has transitioned.
+              </p>
+              <p>
+                Our Friends and Family Forest will be home to the native species
+                of the land as well as for those who have passed via natural,
+                life-giving practices.
+              </p>
+              <p>
+                The land will serve many purposes in reverence to preservation,
+                regeneration, and education— trails to walk, gardens to eat
+                from, wisdom to share, and room to grieve and gather.
+              </p>
+              <p>
+                We are working toward conservation spaces in both rural and
+                urban places, so that we may remember, resource and relate to
+                the nature we are.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- The offerings follow the sanctuary introduction. -->
+      <section class="band band--paper" aria-labelledby="paths-title">
+        <div class="wrap">
+          <div class="head rise">
+            <p class="eyebrow">FOUR WAYS TO RETURN</p>
+            <h2 id="paths-title">What a natural return looks like</h2>
+            <p>
+              No embalming. No concrete. No barrier between a body and the
+              ground it came from.
+            </p>
+            <p class="lead">
+              A simple, beautiful, honorary, and natural way to return back to
+              the Earth in which we came and have been provided for.
+            </p>
+          </div>
+
+          <div class="grid grid--2">
+            <a class="card rise card-link" href="services.html#burial">
+              <span class="card-kind">Land plot</span>
+              <h3>Natural burial</h3>
+              <p>
+                A body is peacefully laid into the earth with option to be
+                wrapped in natural fibers; adorned with flowers, oils or herbs;
+                with or without a biodegradable casket. No chemicals, no metal,
+                no plastic, no concrete liner. The soil does what soil has
+                always done; we return back to Mother Earth and give to more
+                life.
+              </p>
+            </a>
+            <a
+              class="card rise rise--1 card-link"
+              href="services.html#transformation"
+            >
+              <span class="card-kind">Human composting</span>
+              <h3>Soil transformation</h3>
+              <p>
+                Over a matter of weeks, in a contained environment, a body
+                becomes nutrient-rich soil. That soil can come home to your
+                family, or stay here to feed the forest. Available today through
+                our licensed partners.
+              </p>
+            </a>
+            <a class="card rise rise--2 card-link" href="services.html#tree">
+              <span class="card-kind">Add on to any</span>
+              <h3>MEMORIAL TREE</h3>
+              <p>
+                A living, breathing landmark for your loved one — a legacy tree
+                planted on the land with them. A devotion of growth, connection,
+                giving back and remembrance.
+              </p>
+            </a>
+            <a class="card card-link rise" href="services.html#cremation"
+              ><span class="card-kind">Community Conservation</span>
+              <h3>Cremains Placement</h3>
+              <p>
+                Let your loved one, whom is cremated, have a forever home
+                amongst our community. Spread their ashes in our cremation
+                conservation areas, or through tree pod burial (aka our memorial
+                tree offering). Cremation services are not currently offered
+                here, yet we can support you in finding a place that can.
+              </p></a
+            >
+          </div>
+
+          <p class="stack-top rise rise--3">
+            Prices and what each one covers are on the
+            <a class="textlink" href="services.html">services page</a>.
+          </p>
         </div>
       </section>
 
@@ -233,77 +356,6 @@
         </div>
       </section>
 
-      <!-- Teaching, not selling. No prices on this page. -->
-      <section class="band band--paper" aria-labelledby="paths-title">
-        <div class="wrap">
-          <div class="head rise">
-            <p class="eyebrow">FOUR WAYS TO RETURN</p>
-            <h2 id="paths-title">What a natural return looks like</h2>
-            <p>
-              No embalming. No concrete. No barrier between a body and the
-              ground it came from.
-            </p>
-            <p class="lead">
-              A simple, beautiful, honorary, and natural way to return back to
-              the Earth in which we came and have been provided for.
-            </p>
-          </div>
-
-          <div class="grid grid--2">
-            <a class="card rise card-link" href="services.html#burial">
-              <span class="card-kind">Land plot</span>
-              <h3>Natural burial</h3>
-              <p>
-                A body is peacefully laid into the earth with option to be
-                wrapped in natural fibers; adorned with flowers, oils or herbs;
-                with or without a biodegradable casket. No chemicals, no metal,
-                no plastic, no concrete liner. The soil does what soil has
-                always done; we return back to Mother Earth and give to more
-                life.
-              </p>
-            </a>
-            <a
-              class="card rise rise--1 card-link"
-              href="services.html#transformation"
-            >
-              <span class="card-kind">Human composting</span>
-              <h3>Soil transformation</h3>
-              <p>
-                Over a matter of weeks, in a contained environment, a body
-                becomes nutrient-rich soil. That soil can come home to your
-                family, or stay here to feed the forest. Available today through
-                our licensed partners.
-              </p>
-            </a>
-            <a class="card rise rise--2 card-link" href="services.html#tree">
-              <span class="card-kind">Add on to any</span>
-              <h3>MEMORIAL TREE</h3>
-              <p>
-                A living, breathing landmark for your loved one — a legacy tree
-                planted on the land with them. A devotion of growth, connection,
-                giving back and remembrance.
-              </p>
-            </a>
-            <a class="card card-link rise" href="services.html#cremation"
-              ><span class="card-kind">Community Conservation</span>
-              <h3>Cremains Placement</h3>
-              <p>
-                Let your loved one, whom is cremated, have a forever home
-                amongst our community. Spread their ashes in our cremation
-                conservation areas, or through tree pod burial (aka our memorial
-                tree offering). Cremation services are not currently offered
-                here, yet we can support you in finding a place that can.
-              </p></a
-            >
-          </div>
-
-          <p class="stack-top rise rise--3">
-            Prices and what each one covers are on the
-            <a class="textlink" href="services.html">services page</a>.
-          </p>
-        </div>
-      </section>
-
       <!-- Every figure carries its source. -->
       <section class="band band--litter" aria-labelledby="why-title">
         <div class="wrap">
@@ -363,57 +415,6 @@
       </section>
 
       <section
-        class="band band--duff band--seam-top"
-        aria-labelledby="vision-title"
-      >
-        <div class="wrap">
-          <div class="grid grid--split">
-            <div class="rise">
-              <p class="eyebrow">Our Vision</p>
-              <h2 id="vision-title">
-                Forests that hold both the living and the returned
-              </h2>
-
-              <div class="notice stack-top">
-                <h3>We do not own the land yet</h3>
-                <p>
-                  We would rather say that plainly than imply more than is true.
-                  Soil transformation is available now through licensed
-                  partners. Natural burial, memorial trees, and cremation
-                  gardens are planned once the land is secured and ready.
-                </p>
-                <p>
-                  <a class="textlink" href="about.html#status"
-                    >Read exactly where we are</a
-                  >
-                </p>
-              </div>
-            </div>
-            <div class="prose rise rise--1">
-              <p>
-                Wild Sanctuary is place to come in the living, and return back
-                to the Earth once one has transitioned.
-              </p>
-              <p>
-                Our Friends and Family Forest will be home to the native species
-                of the land as well as for those who have passed via natural,
-                life-giving practices.
-              </p>
-              <p>
-                The land will serve many purposes in reverence to preservation,
-                regeneration, and education— trails to walk, gardens to eat
-                from, wisdom to share, and room to grieve and gather.
-              </p>
-              <p>
-                We are working toward conservation spaces in both rural and
-                urban places, so that we may remember, resource and relate to
-                the nature we are.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-      <section
         class="plate"
         style="
           background-image: url('https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?w=2000&amp;auto=format&amp;fit=crop&amp;q=80');
@@ -430,7 +431,10 @@
         </div>
       </section>
 
-      <section class="band band--tight band--humus" aria-labelledby="cta-title">
+      <section
+        class="band band--tight band--humus home-conversation"
+        aria-labelledby="cta-title"
+      >
         <div class="wrap">
           <div class="head head--center head--tight rise">
             <h2 id="cta-title">Come and see</h2>
@@ -444,9 +448,13 @@
             <a class="btn btn--sand btn--go" href="services.html#contact"
               >BOOK A CONSULTATION</a
             >
-            <a class="btn btn--ghost" href="tel:+17047719093">CALL</a>
-            <a class="btn btn--ghost" href="support.html">GET INVOLVED</a>
-            <a class="btn btn--ghost" href="experience.html">EXPERIENCE</a>
+            <a class="textlink home-secondary" href="tel:+17047719093">CALL</a>
+            <a class="textlink home-secondary" href="support.html"
+              >GET INVOLVED</a
+            >
+            <a class="textlink home-secondary" href="experience.html"
+              >EXPERIENCE</a
+            >
           </div>
         </div>
       </section>

@@ -1384,6 +1384,94 @@ blockquote {
   margin-top: 0;
 }
 
+/* Useful membership inquiries lead; the calculator is an optional preview. */
+.membership-actions {
+  padding: var(--s4);
+  border: 1px solid var(--rule);
+  border-radius: var(--r-sm);
+}
+.membership-actions .benefits {
+  grid-template-columns: 1fr;
+}
+.membership-actions .btn-row {
+  align-items: flex-start;
+  flex-direction: column;
+}
+.membership-actions .textlink {
+  font-size: 0.9375rem;
+  min-height: 44px;
+  display: inline-flex;
+  align-items: center;
+}
+.admission-disclosure {
+  margin-top: var(--s3);
+  border-top: 1px solid var(--rule);
+}
+.admission-disclosure summary {
+  position: relative;
+  padding: var(--s3) 28px var(--s2) 0;
+  cursor: pointer;
+  list-style: none;
+}
+.admission-disclosure summary::-webkit-details-marker {
+  display: none;
+}
+.admission-disclosure summary::after {
+  content: '+';
+  position: absolute;
+  right: 0;
+  top: var(--s3);
+  font-size: 1.5rem;
+  line-height: 1;
+}
+.admission-disclosure[open] summary::after {
+  content: '−';
+}
+.disclosure-title {
+  display: block;
+  font-size: var(--type-h3);
+  line-height: 1.3;
+}
+.admission-disclosure .field-hint {
+  display: block;
+}
+.visit-layout .admission-disclosure .admission-preview {
+  padding: var(--s3) 0 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+.admission-disclosure .admission-preview .btn:disabled {
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  font-size: 0.8125rem;
+}
+/* Form guidance is functional interface text, separate from source copy. */
+.field-required {
+  margin-left: 8px;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+.field-error {
+  margin-top: 8px;
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: var(--terracotta-dark);
+}
+.field [aria-invalid='true'] {
+  border-color: var(--terracotta-dark);
+  box-shadow: 0 0 0 1px var(--terracotta-dark);
+}
+.form-status[data-state='error'] {
+  color: var(--terracotta-dark);
+}
+.band--topsoil .field-error,
+.band--topsoil .form-status[data-state='error'] {
+  color: var(--cream-light);
+}
+
 /* The footer is another approved cream ground for the brand lockup. */
 .footer {
   padding-block: var(--s6) var(--s4);
@@ -1815,6 +1903,7 @@ blockquote {
     grid-template-columns: 48px 1fr;
     gap: var(--s2);
   }
+  .membership-actions,
   .giving-layout .give,
   .card,
   .offer,

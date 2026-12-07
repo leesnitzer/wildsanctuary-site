@@ -123,52 +123,174 @@
   /* --- Inquiry forms ----------------------------------------------------
      Forms prepare an email for the visitor to review and send. */
   function contactForm() {
-    document.querySelectorAll('[data-mailto]').forEach(function (form) {
-      var status = form.querySelector('.form-status');
+    document
+      .querySelectorAll('[data-mailto]')
+      .forEach(function (form, formIndex) {
+        var status = form.querySelector('.form-status');
+        var submitted = false;
+        var fields = Array.from(
+          form.querySelectorAll('input, select, textarea'),
+        ).filter(function (field) {
+          return field.willValidate;
+        });
+        var items = fields.map(function (field, index) {
+          var label = field.labels && field.labels[0];
+          if (field.required && label) {
+            var required = document.createElement('span');
+            required.className = 'field-required';
+            required.textContent = ' (required)';
+            required.setAttribute('aria-hidden', 'true');
+            label.appendChild(required);
+          }
 
-      form.addEventListener('submit', function (event) {
-        event.preventDefault();
+          var error = document.createElement('p');
+          error.id =
+            (field.id || 'inquiry-' + formIndex + '-field-' + index) + '-error';
+          error.className = 'field-error';
+          error.hidden = true;
+          field.parentElement.appendChild(error);
+          return { field: field, error: error };
+        });
 
-        if (!form.reportValidity()) {
-          var firstInvalid = form.querySelector(':invalid');
-          if (firstInvalid) firstInvalid.focus();
-          return;
+        function errorMessage(field) {
+          var value = field.value.trim();
+          if (field.required && !value) {
+            if (field.tagName === 'SELECT') return 'Choose an option.';
+            if (field.name === 'name') return 'Enter your name.';
+            if (field.type === 'email') return 'Enter your email address.';
+            if (field.name === 'message') return 'Enter your message.';
+            if (field.type === 'number') return 'Enter a number.';
+            return 'Complete this field.';
+          }
+          if (field.validity.badInput) return 'Enter a valid number.';
+          if (field.validity.typeMismatch && field.type === 'email') {
+            return 'Enter an email address, such as name@example.com.';
+          }
+          if (field.validity.rangeUnderflow) {
+            return 'Enter a number of at least ' + field.min + '.';
+          }
+          if (field.validity.rangeOverflow) {
+            return 'Enter a number no greater than ' + field.max + '.';
+          }
+          if (field.validity.stepMismatch && field.step === '1') {
+            return 'Enter a whole number.';
+          }
+          return field.validity.valid
+            ? ''
+            : field.validationMessage || 'Check this field.';
         }
 
-        var data = new FormData(form);
-        var name = (data.get('name') || '').toString().trim();
-        var email = (data.get('email') || '').toString().trim();
-        var topic = (data.get('topic') || '').toString().trim();
-        var message = (data.get('message') || '').toString().trim();
-
-        var subject = topic
-          ? 'Wild Sanctuary — ' + topic
-          : 'Wild Sanctuary enquiry';
-        var body = [
-          name ? 'From: ' + name : '',
-          email ? 'Email: ' + email : '',
-          topic ? 'About: ' + topic : '',
-          data.get('plots') ? 'Plots requested: ' + data.get('plots') : '',
-          '',
-          message,
-        ]
-          .filter(Boolean)
-          .join('\n');
-
-        window.location.href =
-          form.getAttribute('data-mailto') +
-          '?subject=' +
-          encodeURIComponent(subject) +
-          '&body=' +
-          encodeURIComponent(body);
-
-        if (status) {
-          status.textContent =
-            'Your email app should open with this message ready to send. ' +
-            'If it does not, call +1 704-771-9093 or write to guide@wildsanctuary.love.';
+        function validate(item) {
+          var message = errorMessage(item.field);
+          var descriptions = (item.field.getAttribute('aria-describedby') || '')
+            .split(/\s+/)
+            .filter(function (id) {
+              return id && id !== item.error.id;
+            });
+          item.error.textContent = message;
+          item.error.hidden = !message;
+          if (message) {
+            item.field.setAttribute('aria-invalid', 'true');
+            descriptions.push(item.error.id);
+          } else {
+            item.field.removeAttribute('aria-invalid');
+          }
+          if (descriptions.length) {
+            item.field.setAttribute('aria-describedby', descriptions.join(' '));
+          } else {
+            item.field.removeAttribute('aria-describedby');
+          }
+          return !message;
         }
+
+        function updateSummary() {
+          if (!status) return;
+          var count = items.filter(function (item) {
+            return !item.error.hidden;
+          }).length;
+          if (count) {
+            var message =
+              'Please correct ' +
+              (count === 1
+                ? 'the highlighted field.'
+                : 'the ' + count + ' highlighted fields.');
+            if (status.textContent !== message) status.textContent = message;
+            status.setAttribute('data-state', 'error');
+          } else if (status.getAttribute('data-state') === 'error') {
+            status.textContent = '';
+            status.removeAttribute('data-state');
+          }
+        }
+
+        items.forEach(function (item) {
+          item.field.addEventListener('blur', function () {
+            if (submitted || item.field.value.trim() || !item.error.hidden) {
+              validate(item);
+              updateSummary();
+            }
+          });
+          function onEdit() {
+            if (status && status.getAttribute('data-state') === 'ready') {
+              status.textContent = '';
+              status.removeAttribute('data-state');
+            }
+            if (!item.error.hidden) {
+              validate(item);
+              updateSummary();
+            }
+          }
+          item.field.addEventListener('input', onEdit);
+          item.field.addEventListener('change', onEdit);
+        });
+
+        form.addEventListener('submit', function (event) {
+          event.preventDefault();
+          submitted = true;
+          var invalid = items.filter(function (item) {
+            return !validate(item);
+          });
+          if (invalid.length) {
+            updateSummary();
+            invalid[0].field.focus();
+            return;
+          }
+          updateSummary();
+
+          var data = new FormData(form);
+          var name = (data.get('name') || '').toString().trim();
+          var email = (data.get('email') || '').toString().trim();
+          var topic = (data.get('topic') || '').toString().trim();
+          var message = (data.get('message') || '').toString().trim();
+
+          var subject = topic
+            ? 'Wild Sanctuary — ' + topic
+            : 'Wild Sanctuary enquiry';
+          var body = [
+            name ? 'From: ' + name : '',
+            email ? 'Email: ' + email : '',
+            topic ? 'About: ' + topic : '',
+            data.get('plots') ? 'Plots requested: ' + data.get('plots') : '',
+            '',
+            message,
+          ]
+            .filter(Boolean)
+            .join('\n');
+
+          window.location.href =
+            form.getAttribute('data-mailto') +
+            '?subject=' +
+            encodeURIComponent(subject) +
+            '&body=' +
+            encodeURIComponent(body);
+
+          if (status) {
+            status.textContent =
+              'Your email app should open with this message ready to send. ' +
+              'If it does not, call +1 704-771-9093 or write to guide@wildsanctuary.love.';
+            status.setAttribute('data-state', 'ready');
+          }
+        });
       });
-    });
   }
 
   /* --- Nav ---------------------------------------------------------------

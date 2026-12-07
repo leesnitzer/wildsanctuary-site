@@ -185,8 +185,9 @@
                 only.
               </p>
             </div>
-
-            <div class="prose stack-top">
+          </div>
+          <div class="membership-actions">
+            <div class="prose membership-inclusions">
               <h3>Membership Inclusions</h3>
               <ul class="benefits">
                 <li>Access to Community Events and Grounds</li>
@@ -201,82 +202,89 @@
                 >other ways to donate- one time or re-occurring</a
               >
             </div>
-          </div>
-          <form
-            class="form stack-top admission-preview"
-            data-admission
-            aria-labelledby="admission-title"
-          >
-            <h3 id="admission-title">Plan your visit</h3>
-            <p id="admission-note" class="field-hint">
-              Preview planned admission costs. Online checkout is coming soon.
-            </p>
-            <div class="field-pair">
-              <div class="field">
-                <label for="admission-type">Admission</label>
-                <select
-                  id="admission-type"
-                  name="admission"
-                  aria-describedby="admission-note"
+            <details class="admission-disclosure">
+              <summary>
+                <span id="admission-title" class="disclosure-title"
+                  >Plan your visit</span
                 >
-                  <option value="day" data-price="9">
-                    One-time access — $9 per person
-                  </option>
-                  <option value="individual" data-price="45">
-                    Individual membership — $45 per year
-                  </option>
-                  <option value="pair" data-price="63">
-                    Two-person membership — $63 per year
-                  </option>
-                  <option value="family" data-price="81">
-                    Family membership — $81 per year
-                  </option>
-                </select>
-              </div>
-              <div class="field">
-                <label for="admission-quantity">Quantity</label>
-                <input
-                  id="admission-quantity"
-                  name="quantity"
-                  type="number"
-                  min="1"
-                  max="99"
-                  step="1"
-                  value="1"
-                  inputmode="numeric"
-                  required
-                  aria-describedby="admission-unit"
-                />
-                <output
-                  id="admission-unit"
-                  class="field-hint"
-                  data-admission-unit
-                  for="admission-type"
-                  >People</output
+                <span id="admission-note" class="field-hint"
+                  >Preview planned admission costs. Online checkout is coming
+                  soon.</span
                 >
-              </div>
-            </div>
-            <div class="admission-summary">
-              <span>Planned total</span>
-              <output
-                class="admission-total"
-                data-admission-total
-                for="admission-type admission-quantity"
-                aria-live="polite"
-                >$9</output
+              </summary>
+              <form
+                class="form admission-preview"
+                data-admission
+                aria-labelledby="admission-title"
               >
-            </div>
-            <p class="form-status" role="status" aria-live="polite"></p>
-            <button class="btn btn--ground" type="button" disabled>
-              Online checkout coming soon
-            </button>
-            <noscript
-              ><p>
-                The prices above apply per person or membership. A total preview
-                is available when JavaScript is enabled.
-              </p></noscript
-            >
-          </form>
+                <div class="field-pair">
+                  <div class="field">
+                    <label for="admission-type">Admission</label>
+                    <select
+                      id="admission-type"
+                      name="admission"
+                      aria-describedby="admission-note"
+                    >
+                      <option value="day" data-price="9">
+                        One-time access — $9 per person
+                      </option>
+                      <option value="individual" data-price="45">
+                        Individual membership — $45 per year
+                      </option>
+                      <option value="pair" data-price="63">
+                        Two-person membership — $63 per year
+                      </option>
+                      <option value="family" data-price="81">
+                        Family membership — $81 per year
+                      </option>
+                    </select>
+                  </div>
+                  <div class="field">
+                    <label for="admission-quantity">Quantity</label>
+                    <input
+                      id="admission-quantity"
+                      name="quantity"
+                      type="number"
+                      min="1"
+                      max="99"
+                      step="1"
+                      value="1"
+                      inputmode="numeric"
+                      required
+                      aria-describedby="admission-unit"
+                    />
+                    <output
+                      id="admission-unit"
+                      class="field-hint"
+                      data-admission-unit
+                      for="admission-type"
+                      >People</output
+                    >
+                  </div>
+                </div>
+                <div class="admission-summary">
+                  <span>Planned total</span>
+                  <output
+                    class="admission-total"
+                    data-admission-total
+                    for="admission-type admission-quantity"
+                    aria-live="polite"
+                    >$9</output
+                  >
+                </div>
+                <p class="form-status" role="status" aria-live="polite"></p>
+                <button class="btn btn--ground" type="button" disabled>
+                  Online checkout coming soon
+                </button>
+                <noscript
+                  ><p>
+                    The prices above apply per person or membership. A total
+                    preview is available when JavaScript is enabled.
+                  </p></noscript
+                >
+              </form>
+            </details>
+          </div>
         </div>
       </section>
       <section

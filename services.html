@@ -25,6 +25,7 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="css/styles.css" />
+    <link rel="stylesheet" href="css/services.css" />
 
     <!-- Sets the flag that gates .rise's opacity: 0 start state. Inline and
        render-blocking on purpose: if the scroll reveals were hidden by default
@@ -113,6 +114,33 @@
         </div>
       </section>
 
+      <nav class="service-index-bar" aria-label="On this page">
+        <div class="wrap">
+          <details class="service-index">
+            <summary>
+              <span class="service-index-label">On this page</span
+              ><span class="service-index-current" aria-hidden="true"
+                >What we can arrange today</span
+              >
+            </summary>
+            <ul class="service-index-links">
+              <li><a href="#immediate">What we can arrange today</a></li>
+              <li><a href="#planning">Planning Ahead</a></li>
+              <li><a href="#offerings">Explore your options</a></li>
+              <li>
+                <a href="#benefits"
+                  >BENEFITS TO JOINING FRIENDS AND FAMILY FOREST:</a
+                >
+              </li>
+              <li><a href="#partners">We don't do this alone</a></li>
+              <li>
+                <a href="#plot-purchase">Put down roots for the future</a>
+              </li>
+              <li><a href="#contact">Book a consultation</a></li>
+            </ul>
+          </details>
+        </div>
+      </nav>
       <!-- The immediate-need door lands here. It has to be first, and honest. -->
       <section
         class="band band--litter"
@@ -189,7 +217,11 @@
 
       <!-- Pricing, itemised. The field's convention is no prices on the home
          page and full detail one click in; this is the click. -->
-      <section class="band band--humus" aria-labelledby="offer-title">
+      <section
+        class="band band--humus"
+        id="offerings"
+        aria-labelledby="offer-title"
+      >
         <div class="wrap">
           <div class="head rise">
             <p class="eyebrow">What It Costs</p>
@@ -201,107 +233,149 @@
             </p>
           </div>
 
-          <div class="grid grid--2">
-            <div class="offer rise" id="burial">
-              <h3>Natural burial</h3>
-              <p class="offer-kind">Land plot</p>
-              <p class="offer-price">$4,500</p>
-              <p>
-                Laid peacefully and naturally into the earth, in the living soil
-                layer. Option to be wrapped in natural fibers; adorned with
-                flowers, oils or herbs; with or without a biodegradable casket.
-              </p>
-              <p class="availability">
-                Burial services are coming soon. Ask about purchasing a future
-                plot while land is being secured.
-              </p>
-              <p>
-                Please note transportation and death certificate paperwork are
-                not taken care on our end at this time. You may contact a
-                funeral home for assistance before coming into our care.
-              </p>
-              <p class="offer-covers-head">What it covers</p>
-              <ul class="offer-covers">
-                <li>
-                  A Plot in the Friends &amp; Family Forest, Recorded in Your
-                  Name
-                </li>
-                <li>Opening and Closing the Grave in the Living Soil Layer</li>
-                <li>A Shroud or an Untreated Biodegradable Casket</li>
-                <li>A Located Record of the Site, with No Upright Headstone</li>
+          <div class="service-offers">
+            <article
+              class="service-offer"
+              id="burial"
+              aria-labelledby="burial-title"
+            >
+              <div class="service-heading">
+                <div class="service-name">
+                  <h3 id="burial-title">Natural burial</h3>
+                  <p class="offer-kind">Land plot</p>
+                </div>
+                <p class="offer-price">$4,500</p>
+              </div>
+              <div class="service-description content-flow">
+                <p class="availability">
+                  Burial services are coming soon. Ask about purchasing a future
+                  plot while land is being secured.
+                </p>
+                <p>
+                  Laid peacefully and naturally into the earth, in the living
+                  soil layer. Option to be wrapped in natural fibers; adorned
+                  with flowers, oils or herbs; with or without a biodegradable
+                  casket.
+                </p>
+                <p>
+                  Please note transportation and death certificate paperwork are
+                  not taken care on our end at this time. You may contact a
+                  funeral home for assistance before coming into our care.
+                </p>
+              </div>
+              <div class="service-inclusions">
+                <p class="offer-covers-head">What it covers</p>
+                <ul class="offer-covers">
+                  <li>
+                    A Plot in the Friends &amp; Family Forest, Recorded in Your
+                    Name
+                  </li>
+                  <li>
+                    Opening and Closing the Grave in the Living Soil Layer
+                  </li>
+                  <li>A Shroud or an Untreated Biodegradable Casket</li>
+                  <li>
+                    A Located Record of the Site, with No Upright Headstone
+                  </li>
 
-                <li>Can Be Combined with a Memorial Tree</li>
-                <li>Private Wake</li>
-                <li>Funeral Ceremony in Your Hands</li>
-                <li>Available for Pets, as Well as People</li>
-                <li>Wild Sanctuary Membership Access</li>
-              </ul>
+                  <li>Can Be Combined with a Memorial Tree</li>
+                  <li>Private Wake</li>
+                  <li>Funeral Ceremony in Your Hands</li>
+                  <li>Available for Pets, as Well as People</li>
+                  <li>Wild Sanctuary Membership Access</li>
+                </ul>
+              </div>
               <a class="btn btn--sand" href="#plot-purchase"
                 >Request a plot purchase</a
               >
-            </div>
+            </article>
+            <article
+              class="service-offer"
+              id="transformation"
+              aria-labelledby="transformation-title"
+            >
+              <div class="service-heading">
+                <div class="service-name">
+                  <h3 id="transformation-title">Soil transformation</h3>
+                  <p class="offer-kind">Human composting</p>
+                </div>
+                <p class="offer-price">$6,300</p>
+              </div>
+              <div class="service-description content-flow">
+                <p>
+                  A gentle process that returns a body to nutrient-rich soil
+                  over a matter of weeks. Carried out by a licensed partner
+                  until our own Transformation Temple is built.
+                </p>
+              </div>
+              <div class="service-inclusions">
+                <p class="offer-covers-head">What it covers</p>
+                <ul class="offer-covers">
+                  <li>The Full Transformation Process, Start to Finish</li>
+                  <li>
+                    Transportation and Paperwork Arrangements to Confirm with
+                    the Licensed Provider
+                  </li>
+                  <li>Roughly a Cubic Yard of Finished Soil</li>
+                  <li>
+                    Soil Returned to Your Family, Gifted to the Forest, or Both
+                  </li>
 
-            <div class="offer rise rise--1" id="transformation">
-              <h3>Soil transformation</h3>
-              <p class="offer-kind">Human composting</p>
-              <p class="offer-price">$6,300</p>
-              <p>
-                A gentle process that returns a body to nutrient-rich soil over
-                a matter of weeks. Carried out by a licensed partner until our
-                own Transformation Temple is built.
-              </p>
-              <p class="offer-covers-head">What it covers</p>
-              <ul class="offer-covers">
-                <li>The Full Transformation Process, Start to Finish</li>
-                <li>
-                  Transportation and Paperwork Arrangements to Confirm with the
-                  Licensed Provider
-                </li>
-                <li>Roughly a Cubic Yard of Finished Soil</li>
-                <li>
-                  Soil Returned to Your Family, Gifted to the Forest, or Both
-                </li>
-
-                <li>Can Be Combined with a Memorial Tree</li>
-                <li>Private Wake</li>
-                <li>Funeral Ceremony in Your Hands</li>
-                <li>Available for Pets, as Well as People</li>
-                <li>Wild Sanctuary Membership Access</li>
-              </ul>
+                  <li>Can Be Combined with a Memorial Tree</li>
+                  <li>Private Wake</li>
+                  <li>Funeral Ceremony in Your Hands</li>
+                  <li>Available for Pets, as Well as People</li>
+                  <li>Wild Sanctuary Membership Access</li>
+                </ul>
+              </div>
               <a class="btn btn--sand" href="#contact"
                 >Ask about soil transformation</a
               >
-            </div>
-          </div>
-
-          <div class="offer rise" id="cremation">
-            <h3>Cremation Gardens</h3>
-            <p class="offer-kind">Spreading Grounds</p>
-            <p class="offer-price">$450</p>
-            <p class="availability">
-              Planned offering — land is being secured.
-            </p>
-            <p>
-              Designated spreading grounds to allow your loved one’s ashes to be
-              free with the wind and amongst the flowers. Option to bury ashes
-              in eco-urns in designated areas.
-            </p>
-            <p class="offer-covers-head">What it covers</p>
-            <ul class="offer-covers">
-              <li>
-                A Wild and Free Resting Place to Pollinate Love &amp; Life
-              </li>
-              <li>Available for Pets, as Well as People</li>
-              <li>Wild Sanctuary Membership Access</li>
-            </ul>
-            <a class="btn btn--sand" href="#contact"
-              >Ask about cremation gardens</a
+            </article>
+            <article
+              class="service-offer"
+              id="cremation"
+              aria-labelledby="cremation-title"
             >
+              <div class="service-heading">
+                <div class="service-name">
+                  <h3 id="cremation-title">Cremation Gardens</h3>
+                  <p class="offer-kind">Spreading Grounds</p>
+                </div>
+                <p class="offer-price">$450</p>
+              </div>
+              <div class="service-description content-flow">
+                <p class="availability">
+                  Planned offering — land is being secured.
+                </p>
+                <p>
+                  Designated spreading grounds to allow your loved one’s ashes
+                  to be free with the wind and amongst the flowers. Option to
+                  bury ashes in eco-urns in designated areas.
+                </p>
+              </div>
+              <div class="service-inclusions">
+                <p class="offer-covers-head">What it covers</p>
+                <ul class="offer-covers">
+                  <li>
+                    A Wild and Free Resting Place to Pollinate Love &amp; Life
+                  </li>
+                  <li>Available for Pets, as Well as People</li>
+                  <li>Wild Sanctuary Membership Access</li>
+                </ul>
+              </div>
+              <a class="btn btn--sand" href="#contact"
+                >Ask about cremation gardens</a
+              >
+            </article>
           </div>
-          <div class="addon rise rise--2" id="tree">
-            <div>
-              <p class="eyebrow">ADD ONS</p>
+          <div class="addon service-addon rise rise--2" id="tree">
+            <p class="eyebrow">ADD ONS</p>
+            <div class="service-heading">
               <h3>Memorial tree</h3>
+              <p class="addon-price">$1,440<small>Add on</small></p>
+            </div>
+            <div class="service-addon-description">
               <p>
                 A living marker instead of a stone: a tree planted in the
                 Forest, in a place you choose. This is an add-on rather than a
@@ -310,13 +384,15 @@
                 arranged.
               </p>
             </div>
-            <p class="addon-price">$1,440<small>Add on</small></p>
           </div>
 
-          <div class="addon rise" id="officiant">
-            <div>
-              <p class="eyebrow">ADD ONS</p>
+          <div class="addon service-addon rise" id="officiant">
+            <p class="eyebrow">ADD ONS</p>
+            <div class="service-heading">
               <h3>FUNERAL OFFICIANT</h3>
+              <p class="addon-price">$1,800<small>Add on</small></p>
+            </div>
+            <div class="service-addon-description">
               <p>
                 Rest easy knowing your loved one will be honored with a personal
                 and unique ceremony at time of return, by a trusted officiant
@@ -327,7 +403,6 @@
                 >Ask about an officiant</a
               >
             </div>
-            <p class="addon-price">$1,800<small>Add on</small></p>
           </div>
           <p class="stack-top">
             <a class="textlink" href="#plot-purchase"
@@ -388,6 +463,7 @@
       </section>
       <section
         class="band band--tight band--paper"
+        id="partners"
         aria-labelledby="partners-title"
       >
         <div class="wrap">
@@ -651,5 +727,6 @@
     </footer>
 
     <script src="js/site.js" defer></script>
+    <script src="js/services.js" defer></script>
   </body>
 </html>
