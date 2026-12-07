@@ -58,11 +58,13 @@
   justify-content: center;
   align-items: center;
   text-align: center;
-  min-height: clamp(560px, 74svh, 720px);
+  min-height: calc(100svh + var(--pathway-overlap));
   padding-block: 88px 200px;
 }
 .hero--connected h1 {
+  max-width: none;
   margin-inline: auto;
+  text-wrap: balance;
 }
 .hero--connected .hero-inner .eyebrow {
   justify-content: center;
@@ -93,7 +95,6 @@
     filter: blur(2px) saturate(0.8);
   }
   .hero--connected .hero-inner {
-    min-height: clamp(480px, 68svh, 600px);
     padding-block: 64px 160px;
   }
 }
@@ -103,11 +104,7 @@
     --forest-fade: 112px;
   }
   .hero--connected .hero-inner {
-    min-height: 420px;
     padding-block: 56px 144px;
-  }
-  .hero--connected h1 {
-    max-width: none;
   }
 }
 
