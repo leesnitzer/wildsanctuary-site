@@ -131,30 +131,8 @@
   }
 }
 
-/* The forest opens once; sunlight keeps drifting until paused or out of view. */
-.forest-motion-toggle {
-  display: none;
-  position: absolute;
-  z-index: 4;
-  right: max(24px, calc((100% - var(--page)) / 2 + 24px));
-  bottom: calc(var(--pathway-overlap) + 24px);
-  min-height: 44px;
-  padding: 8px 14px;
-  border: 1px solid rgba(255, 249, 233, 0.4);
-  border-radius: 4px;
-  background: rgba(54, 71, 44, 0.64);
-  color: var(--cream-light);
-  font: inherit;
-  font-size: 0.75rem;
-  cursor: pointer;
-}
-.forest-motion-toggle:hover {
-  background: var(--green-dark);
-}
+/* The forest opens once; sunlight rests when the hero is out of view. */
 @media (prefers-reduced-motion: no-preference) {
-  .forest-motion-ready .forest-motion-toggle {
-    display: block;
-  }
   .forest-motion-ready .hero-forest {
     animation: forest-opening 7s ease-in-out both;
   }
