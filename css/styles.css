@@ -304,6 +304,7 @@ h3 + .prose {
   background: rgba(255, 249, 233, 0.64);
   border-radius: 6px;
   box-shadow: 0 6px 24px rgba(54, 71, 44, 0.08);
+  transition: background-color 160ms var(--ease-out);
 }
 @supports (
   (backdrop-filter: blur(2px)) or (-webkit-backdrop-filter: blur(2px))
@@ -312,6 +313,11 @@ h3 + .prose {
     -webkit-backdrop-filter: blur(2px);
     backdrop-filter: blur(2px);
   }
+}
+.nav--solid .nav-inner {
+  background: var(--cream-light);
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
 }
 .nav .brand-logo {
   padding: 8px 0;

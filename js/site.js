@@ -294,15 +294,52 @@
   }
 
   /* --- Nav ---------------------------------------------------------------
-     Track the page's scroll state. The floating cream surface keeps its text
-     legible over the forest and the sections below it. */
+     Keep the forest visible through the bar until the lighter page surface
+     reaches it. Home's cream fade starts before the photograph ends. */
   function stickyNav() {
-    var root = document.documentElement;
-    function onScroll() {
-      root.classList.toggle('is-scrolled', window.scrollY > 40);
+    var nav = document.querySelector('.nav');
+    if (!nav) return;
+    var forest = document.querySelector('.hero-stage, .pagehead');
+    if (!forest) {
+      nav.classList.add('nav--solid');
+      return;
     }
+    var fadeHeight = 0;
+    var framePending = false;
+
+    function update() {
+      framePending = false;
+      var lightStart = forest.getBoundingClientRect().bottom - fadeHeight;
+      nav.classList.toggle(
+        'nav--solid',
+        lightStart <= nav.getBoundingClientRect().bottom,
+      );
+    }
+
+    function refresh() {
+      var fade = parseFloat(
+        getComputedStyle(forest).getPropertyValue('--forest-fade'),
+      );
+      fadeHeight = Number.isFinite(fade) ? fade : 0;
+      update();
+    }
+
+    function onScroll() {
+      if (framePending) return;
+      framePending = true;
+      window.requestAnimationFrame(update);
+    }
+
     window.addEventListener('scroll', onScroll, { passive: true });
-    onScroll();
+    window.addEventListener('resize', refresh);
+    window.addEventListener('load', refresh);
+    window.addEventListener('pageshow', refresh);
+    if ('ResizeObserver' in window) {
+      var observer = new ResizeObserver(refresh);
+      observer.observe(nav);
+      observer.observe(forest);
+    }
+    refresh();
   }
 
   /* --- Experience navigation ------------------------------------------- */
