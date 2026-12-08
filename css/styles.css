@@ -288,7 +288,7 @@ h3 + .prose {
   max-width: var(--page);
   margin-inline: auto;
   z-index: 100;
-  color: var(--green-dark);
+  color: var(--brown-dark);
 }
 .nav-inner {
   position: relative;
@@ -301,17 +301,16 @@ h3 + .prose {
   min-height: var(--nav-height);
   padding: 12px var(--s3);
   margin-inline: auto;
-  background: var(--cream-light);
+  background: rgba(255, 249, 233, 0.64);
   border-radius: 6px;
   box-shadow: 0 6px 24px rgba(54, 71, 44, 0.08);
 }
 @supports (
-  (backdrop-filter: blur(14px)) or (-webkit-backdrop-filter: blur(14px))
+  (backdrop-filter: blur(2px)) or (-webkit-backdrop-filter: blur(2px))
 ) {
   .nav-inner {
-    background: rgba(255, 249, 233, 0.72);
-    -webkit-backdrop-filter: blur(14px);
-    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(2px);
+    backdrop-filter: blur(2px);
   }
 }
 .nav .brand-logo {
@@ -392,7 +391,7 @@ h3 + .prose {
   padding: 4px;
   border: 0;
   background: transparent;
-  color: var(--green-dark);
+  color: inherit;
 }
 .subnav-toggle svg {
   width: 12px;
