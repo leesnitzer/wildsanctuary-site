@@ -1,6 +1,8 @@
 /* Services: predictable reading groups and a compact index for a long page. */
 :root {
-  --service-masthead-height: 85px;
+  --service-masthead-height: calc(
+    var(--nav-offset) + var(--nav-height) + var(--nav-gap)
+  );
   --service-index-height: 56px;
 }
 html {
@@ -171,11 +173,6 @@ html {
 }
 .service-addon .btn {
   margin-top: 24px;
-}
-@media (max-width: 1099px) {
-  :root {
-    --service-masthead-height: 73px;
-  }
 }
 @media (max-width: 767px) {
   .service-index > summary {

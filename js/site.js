@@ -294,9 +294,8 @@
   }
 
   /* --- Nav ---------------------------------------------------------------
-     The bar is transparent over the page head so the photograph reaches the
-     top edge. Below the head it can sit over litter, cream, moss or humus, and
-     no single text colour is legible on all four — so it goes solid. */
+     Track the page's scroll state. The floating cream surface keeps its text
+     legible over the forest and the sections below it. */
   function stickyNav() {
     var root = document.documentElement;
     function onScroll() {
@@ -380,7 +379,7 @@
   }
 
   /* --- Mobile menu -------------------------------------------------------
-     Below 1100px the nav links leave the bar and become a full-screen overlay.
+     Below 1100px the nav links leave the bar and open in a floating panel.
      All the motion is in CSS; this only owns the open/closed state, the scroll
      lock, and the ways out of it. */
   function mobileMenu() {
@@ -399,8 +398,7 @@
     function setOpen(open) {
       root.classList.toggle('is-menu-open', open);
       toggle.setAttribute('aria-expanded', String(open));
-      /* The overlay covers the viewport; letting the page scroll behind it
-         means closing the menu drops you somewhere you did not choose. */
+      /* Keep the page still while the navigation panel has focus. */
       document.body.style.overflow = open ? 'hidden' : '';
       behind.forEach(function (el) {
         el.inert = open;

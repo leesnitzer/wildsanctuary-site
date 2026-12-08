@@ -37,6 +37,9 @@
   --content-gap: 20px;
   --measure: 66ch;
   --page: 1240px;
+  --nav-offset: 24px;
+  --nav-height: 76px;
+  --nav-gap: 12px;
   --s1: 8px;
   --s2: 16px;
   --s3: 24px;
@@ -277,25 +280,43 @@ h3 + .prose {
   transform: none;
 }
 
-/* A calm cream masthead keeps the supplied wordmark on its approved ground. */
+/* A translucent cream bar floats above the forest, with crisp brand lettering. */
 .nav {
-  position: sticky;
-  top: 0;
+  position: fixed;
+  top: var(--nav-offset);
+  inset-inline: var(--nav-offset);
+  max-width: var(--page);
+  margin-inline: auto;
   z-index: 100;
-  background: var(--cream-light);
   color: var(--green-dark);
-  border-bottom: 1px solid var(--rule);
 }
 .nav-inner {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: var(--s4);
   width: 100%;
   max-width: var(--page);
-  min-height: 84px;
-  padding: 16px var(--s5);
+  min-height: var(--nav-height);
+  padding: 12px var(--s3);
   margin-inline: auto;
+  background: var(--cream-light);
+  border-radius: 6px;
+  box-shadow: 0 6px 24px rgba(54, 71, 44, 0.08);
+}
+@supports (
+  (backdrop-filter: blur(14px)) or (-webkit-backdrop-filter: blur(14px))
+) {
+  .nav-inner {
+    background: rgba(255, 249, 233, 0.84);
+    -webkit-backdrop-filter: blur(14px);
+    backdrop-filter: blur(14px);
+  }
+}
+.nav .brand-logo {
+  padding: 8px 0;
+  margin: 0;
 }
 .nav-logo,
 .brand-logo {
@@ -383,7 +404,7 @@ h3 + .prose {
 }
 .subnav {
   position: absolute;
-  top: calc(100% + 8px);
+  top: calc(100% + var(--nav-gap) + (var(--nav-height) - 44px) / 2);
   left: -20px;
   display: none;
   list-style: none;
@@ -391,7 +412,7 @@ h3 + .prose {
   padding: 12px 20px;
   background: var(--cream-light);
   border: 1px solid var(--rule);
-  border-radius: 0 0 12px 12px;
+  border-radius: 6px;
   box-shadow: 0 12px 30px rgba(70, 49, 28, 0.08);
 }
 .nav-submenu-open > .subnav,
@@ -594,8 +615,8 @@ h3 + .prose {
   overflow: hidden;
   display: flex;
   align-items: center;
-  padding-block: 64px;
-  min-height: 320px;
+  padding-block: calc(64px + var(--nav-offset) + var(--nav-height)) 64px;
+  min-height: calc(320px + var(--nav-offset) + var(--nav-height));
   color: var(--cream-light);
   background: var(--green-dark);
 }
@@ -1710,8 +1731,11 @@ blockquote {
 
 /* Collapsed navigation through tablet widths. */
 @media (max-width: 1099px) {
+  :root {
+    --nav-offset: 16px;
+    --nav-height: 68px;
+  }
   .nav-inner {
-    min-height: 72px;
     padding: 10px var(--s3);
     gap: 10px;
   }
@@ -1730,16 +1754,20 @@ blockquote {
     display: inline-flex;
   }
   #nav-menu {
-    position: fixed;
+    position: absolute;
     z-index: 100;
-    top: 73px;
+    top: calc(100% + var(--nav-gap));
     left: 0;
     right: 0;
-    bottom: 0;
+    max-height: calc(
+      100svh - var(--nav-offset) - var(--nav-height) - var(--nav-gap) - 12px
+    );
     padding: var(--s3);
     overflow-y: auto;
     overscroll-behavior: contain;
     background: var(--cream-light);
+    border-radius: 6px;
+    box-shadow: 0 12px 30px rgba(70, 49, 28, 0.12);
     visibility: hidden;
     opacity: 0;
     transition:
@@ -1817,8 +1845,12 @@ blockquote {
     padding-inline: var(--s3);
   }
   :root {
+    --nav-offset: 12px;
     --section-space: 44px;
     --content-gap: 16px;
+  }
+  .nav-inner {
+    padding-inline: 16px;
   }
   body {
     font-size: 1rem;
@@ -1874,8 +1906,9 @@ blockquote {
     padding-top: var(--s4);
   }
   .pagehead {
-    padding-block: var(--s5);
-    min-height: 260px;
+    padding-block: calc(var(--s5) + var(--nav-offset) + var(--nav-height))
+      var(--s5);
+    min-height: calc(260px + var(--nav-offset) + var(--nav-height));
   }
   .pagehead h1 {
     font-size: 2.5rem;
@@ -1956,7 +1989,11 @@ blockquote {
 }
 @media (max-width: 359px) {
   .nav-inner {
-    padding-inline: 16px;
+    padding-inline: 12px;
+  }
+  .nav .brand-wordmark {
+    font-size: 1rem;
+    letter-spacing: 0.16em;
   }
   .brand-logo img,
   .brand-logo svg {

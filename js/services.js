@@ -13,10 +13,16 @@
   });
   var ticking = false;
 
+  function mastheadBottom() {
+    var gap = parseFloat(
+      getComputedStyle(document.documentElement).getPropertyValue('--nav-gap'),
+    );
+    return masthead.getBoundingClientRect().bottom + gap;
+  }
+
   function updateCurrent() {
     ticking = false;
-    var offset =
-      masthead.getBoundingClientRect().height + bar.offsetHeight + 24;
+    var offset = mastheadBottom() + bar.offsetHeight + 24;
     var active = 0;
     sections.forEach(function (section, i) {
       if (section && section.getBoundingClientRect().top <= offset) active = i;
@@ -37,7 +43,7 @@
   function updateOffset() {
     document.documentElement.style.setProperty(
       '--service-masthead-height',
-      masthead.getBoundingClientRect().height + 'px',
+      mastheadBottom() + 'px',
     );
     scheduleUpdate();
   }
