@@ -21,28 +21,33 @@
   transform: scale(1);
   transform-origin: 50% 43%;
 }
-/* A soft passage of daylight replaces the doubled, blurred photograph. */
+/* Reveal brighter areas of the same aligned photo, preserving leaf texture. */
 .hero--connected .hero-forest::after {
-  inset: -16%;
-  background:
-    radial-gradient(
-      ellipse 28% 34% at 24% 28%,
-      rgba(255, 249, 233, 0.95),
-      rgba(255, 249, 233, 0) 72%
-    ),
-    radial-gradient(
-      ellipse 22% 40% at 76% 44%,
-      rgba(255, 249, 233, 0.72),
-      rgba(255, 249, 233, 0) 72%
-    ),
-    radial-gradient(
-      ellipse 28% 18% at 48% 78%,
-      rgba(226, 208, 170, 0.45),
-      rgba(226, 208, 170, 0) 72%
-    );
-  opacity: 0.5;
-  filter: none;
-  transform: translate(0, 0);
+  --dappled-light:
+    radial-gradient(ellipse 8% 12% at 15% 22%, #000 22%, transparent 72%),
+    radial-gradient(ellipse 5% 7% at 22% 29%, #000 18%, transparent 74%),
+    radial-gradient(ellipse 6% 10% at 29% 17%, #000 20%, transparent 76%),
+    radial-gradient(ellipse 4% 8% at 12% 46%, #000 18%, transparent 72%),
+    radial-gradient(ellipse 7% 10% at 79% 27%, #000 22%, transparent 74%),
+    radial-gradient(ellipse 4% 7% at 85% 37%, #000 20%, transparent 72%),
+    radial-gradient(ellipse 6% 12% at 91% 52%, #000 20%, transparent 76%),
+    radial-gradient(ellipse 5% 8% at 73% 56%, #000 18%, transparent 74%),
+    radial-gradient(ellipse 8% 6% at 31% 74%, #000 20%, transparent 76%),
+    radial-gradient(ellipse 5% 8% at 43% 82%, #000 20%, transparent 72%),
+    radial-gradient(ellipse 6% 7% at 67% 77%, #000 18%, transparent 74%);
+  inset: 0;
+  background: inherit;
+  opacity: 0.68;
+  filter: brightness(1.8) saturate(1.08);
+  transform: none;
+  -webkit-mask-image: var(--dappled-light);
+  mask-image: var(--dappled-light);
+  -webkit-mask-size: 100% 100%;
+  mask-size: 100% 100%;
+  -webkit-mask-repeat: no-repeat;
+  mask-repeat: no-repeat;
+  -webkit-mask-position: 0 0;
+  mask-position: 0 0;
 }
 .hero-stage::before,
 .hero-stage::after {
@@ -151,10 +156,10 @@
     display: block;
   }
   .forest-motion-ready .hero-forest {
-    animation: forest-opening 4s cubic-bezier(0.22, 1, 0.36, 1) both;
+    animation: forest-opening 10s ease-in-out both;
   }
   .forest-motion-ready .hero-forest::after {
-    animation: forest-daylight 12s ease-in-out infinite alternate;
+    animation: forest-daylight 16s ease-in-out infinite alternate;
   }
   .forest-motion-paused .hero-forest,
   .forest-motion-paused .hero-forest::after {
@@ -163,7 +168,7 @@
 }
 @keyframes forest-opening {
   from {
-    transform: scale(1.02);
+    transform: scale(1.012);
   }
   to {
     transform: scale(1);
@@ -171,15 +176,17 @@
 }
 @keyframes forest-daylight {
   0% {
-    opacity: 0.48;
-    transform: translate(-7%, 2%);
+    opacity: 0.46;
+    -webkit-mask-position: -24px 12px;
+    mask-position: -24px 12px;
   }
-  50% {
-    opacity: 0.8;
+  55% {
+    opacity: 0.9;
   }
   100% {
     opacity: 0.64;
-    transform: translate(7%, -2%);
+    -webkit-mask-position: 24px -12px;
+    mask-position: 24px -12px;
   }
 }
 @media (min-width: 768px) and (max-height: 600px) {
