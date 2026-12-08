@@ -471,6 +471,41 @@
       });
   }
 
+  /* Sunlight is decorative: it can be paused and rests when off screen. */
+  function forestMotion() {
+    var stage = document.querySelector('.hero-stage');
+    var toggle = document.querySelector('.forest-motion-toggle');
+    if (!stage || !toggle) return;
+
+    var preference = window.matchMedia('(prefers-reduced-motion: reduce)');
+    var paused = false;
+    var inView = true;
+
+    function update() {
+      stage.classList.toggle('forest-motion-ready', !preference.matches);
+      stage.classList.toggle(
+        'forest-motion-paused',
+        paused || !inView || document.hidden,
+      );
+      toggle.hidden = preference.matches;
+      toggle.textContent = paused ? 'Resume motion' : 'Pause motion';
+    }
+
+    toggle.addEventListener('click', function () {
+      paused = !paused;
+      update();
+    });
+    preference.addEventListener('change', update);
+    document.addEventListener('visibilitychange', update);
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (entries) {
+        inView = entries[0].isIntersecting;
+        update();
+      }).observe(stage);
+    }
+    update();
+  }
+
   function init() {
     reveal();
     giving();
@@ -479,6 +514,7 @@
     mobileMenu();
     experienceMenu();
     admissionPreview();
+    forestMotion();
   }
 
   if (document.readyState === 'loading') {
