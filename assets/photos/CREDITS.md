@@ -187,3 +187,13 @@ which is already a generation down from whatever Nikki shot.
 - `ferns-*`: `forest-floor/ferns-lush-fronds.jpg` — Jordan Sanchez.
 - `sunlit-grove-*`: `hero/eucalyptus-grove-sunbeams.jpg` — Matt Bango.
 - `woodland-walk-*`: `trails/bluebell-woodland-path.jpg` — AndyScott.
+
+## Four ways to return
+
+The homepage uses resized or cropped copies of these CC0 photographs from the library above.
+
+- `returns/sunlit-moss-*` comes from `forest-floor/moss-mushroom-backlit.jpg` by Michael Fertig.
+- `returns/leaf-litter.jpg` comes from `forest-floor/leaf-litter-with-stones.jpg` by Timothy Meinberg.
+- `returns/seedling.jpg` comes from `life/seedling-dew-dark-soil.jpg` by Bob Richards.
+- `returns/oak.jpg` comes from `trees/solitary-oak-field.jpg` by Matt Bango.
+- `returns/snowdrops.jpg` comes from `life/snowdrops-through-leaf-litter.jpg` by Ian Livesey.

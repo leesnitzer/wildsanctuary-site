@@ -528,6 +528,174 @@
     padding: 24px;
   }
 }
+
+/* Four ways to return: a sunlit forest floor opens onto an illustrated guide. */
+.return-guide {
+  color: var(--green-dark);
+  background:
+    linear-gradient(
+      155deg,
+      rgba(226, 208, 170, 0.25),
+      rgba(226, 208, 170, 0.06) 65%
+    ),
+    var(--cream-light);
+}
+.return-opening {
+  position: relative;
+  isolation: isolate;
+  color: var(--cream-light);
+  background: var(--green-dark);
+}
+.return-landscape {
+  position: absolute;
+  inset: 0 0 0 auto;
+  z-index: -1;
+  width: 60%;
+}
+.return-landscape img {
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+  object-position: center 54%;
+}
+.return-landscape::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    var(--green-dark) 8%,
+    rgba(54, 71, 44, 0.96) 18%,
+    rgba(54, 71, 44, 0.58) 32%,
+    rgba(54, 71, 44, 0) 63%
+  );
+}
+.return-intro {
+  width: 51%;
+  padding-block: clamp(36px, 3.8vw, 56px);
+}
+.return-intro .eyebrow {
+  margin-bottom: 12px;
+  color: var(--cream-dark);
+}
+.return-intro h2 {
+  font-weight: 600;
+}
+.return-statement {
+  max-width: 35ch;
+  margin-top: 20px;
+  font: 400 clamp(1.625rem, 2.2vw, 2rem) / 1.3 var(--font-spoken);
+  text-wrap: pretty;
+}
+.return-lead {
+  max-width: 50ch;
+  margin-top: 12px;
+  font-size: 1rem;
+}
+.return-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: clamp(32px, 4vw, 56px);
+  padding-top: 8px;
+  list-style: none;
+}
+.return-option {
+  position: relative;
+  display: grid;
+  grid-template:
+    'photo name' auto
+    'photo copy' 1fr / clamp(104px, 10vw, 136px) minmax(0, 1fr);
+  align-items: start;
+  gap: 10px clamp(16px, 1.8vw, 26px);
+  padding-block: clamp(24px, 2.3vw, 34px);
+  border-bottom: 1px solid var(--rule);
+}
+.return-portrait {
+  grid-area: photo;
+  width: 100%;
+  aspect-ratio: 5 / 6;
+  object-fit: cover;
+  border-radius: 3px;
+}
+.return-name {
+  grid-area: name;
+}
+.return-name .card-kind {
+  margin-bottom: 5px;
+}
+.return-option > p {
+  grid-area: copy;
+  max-width: var(--measure);
+  font-size: 1rem;
+}
+.return-link {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.6em;
+  color: var(--green-dark);
+}
+.return-link::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+}
+.return-link > span {
+  align-self: center;
+  color: var(--terracotta-dark);
+  line-height: 1;
+}
+.return-link:hover,
+.return-link:focus-visible {
+  color: var(--terracotta-dark);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.23em;
+}
+.return-pricing {
+  padding-block: 20px 32px;
+  font-size: 1rem;
+}
+@media (max-width: 959px) {
+  .return-options {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (max-width: 700px) {
+  .return-opening {
+    display: flex;
+    flex-direction: column;
+  }
+  .return-landscape {
+    position: relative;
+    order: 1;
+    width: 100%;
+    height: clamp(96px, 23vw, 144px);
+  }
+  .return-landscape::after {
+    background: linear-gradient(
+      var(--green-dark),
+      rgba(54, 71, 44, 0.6) 32%,
+      rgba(54, 71, 44, 0) 80%
+    );
+  }
+  .return-intro {
+    width: 100%;
+    padding-block: 32px 4px;
+  }
+}
+@media (max-width: 539px) {
+  .return-option {
+    grid-template:
+      'photo name' auto
+      'copy copy' auto / 76px minmax(0, 1fr);
+    align-items: center;
+    gap: 14px 16px;
+  }
+  .return-portrait {
+    aspect-ratio: 1;
+  }
+}
+
 .home-conversation .btn-row {
   gap: var(--s2) var(--s4);
 }

@@ -35,7 +35,7 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="css/styles.css?v=5c85ee88" />
-    <link rel="stylesheet" href="css/story.css?v=35a9675f" />
+    <link rel="stylesheet" href="css/story.css?v=97bc3120" />
 
     <!-- Sets the flag that gates .rise's opacity: 0 start state. Inline and
        render-blocking on purpose: if the scroll reveals were hidden by default
@@ -346,26 +346,63 @@
         </div>
       </section>
 
-      <!-- The offerings follow the sanctuary introduction. -->
-      <section class="band band--paper" aria-labelledby="paths-title">
-        <div class="wrap">
-          <div class="head rise">
-            <p class="eyebrow">FOUR WAYS TO RETURN</p>
-            <h2 id="paths-title">What a natural return looks like</h2>
-            <p>
-              No embalming. No concrete. No barrier between a body and the
-              ground it came from.
-            </p>
-            <p class="lead">
-              A simple, beautiful, honorary, and natural way to return back to
-              the Earth in which we came and have been provided for.
-            </p>
+      <section
+        class="return-guide"
+        id="four-ways-to-return"
+        aria-labelledby="paths-title"
+      >
+        <header class="return-opening">
+          <div class="return-landscape" aria-hidden="true">
+            <img
+              src="assets/photos/returns/sunlit-moss-640.jpg"
+              srcset="
+                assets/photos/returns/sunlit-moss-640.jpg   640w,
+                assets/photos/returns/sunlit-moss-1280.jpg 1280w
+              "
+              sizes="(max-width: 700px) 100vw, 60vw"
+              width="1280"
+              height="852"
+              loading="lazy"
+              decoding="async"
+              alt=""
+            />
           </div>
+          <div class="wrap">
+            <div class="return-intro">
+              <p class="eyebrow">FOUR WAYS TO RETURN</p>
+              <h2 id="paths-title">What a natural return looks like</h2>
+              <p class="return-statement">
+                No embalming. No concrete. No barrier between a body and the
+                ground it came from.
+              </p>
+              <p class="return-lead">
+                A simple, beautiful, honorary, and natural way to return back to
+                the Earth in which we came and have been provided for.
+              </p>
+            </div>
+          </div>
+        </header>
 
-          <div class="grid grid--2">
-            <a class="card rise card-link" href="services.html#burial">
-              <span class="card-kind">Land plot</span>
-              <h3>Natural burial</h3>
+        <div class="wrap">
+          <ul class="return-options" role="list">
+            <li class="return-option">
+              <img
+                class="return-portrait"
+                src="assets/photos/returns/leaf-litter.jpg"
+                width="420"
+                height="504"
+                loading="lazy"
+                decoding="async"
+                alt=""
+              />
+              <div class="return-name">
+                <span class="card-kind">Land plot</span>
+                <h3>
+                  <a class="return-link" href="services.html#burial"
+                    >Natural burial<span aria-hidden="true">→</span></a
+                  >
+                </h3>
+              </div>
               <p>
                 A body is peacefully laid into the earth with option to be
                 wrapped in natural fibers; adorned with flowers, oils or herbs;
@@ -374,43 +411,85 @@
                 always done; we return back to Mother Earth and give to more
                 life.
               </p>
-            </a>
-            <a
-              class="card rise rise--1 card-link"
-              href="services.html#transformation"
-            >
-              <span class="card-kind">Human composting</span>
-              <h3>Soil transformation</h3>
+            </li>
+            <li class="return-option">
+              <img
+                class="return-portrait"
+                src="assets/photos/returns/seedling.jpg"
+                width="420"
+                height="504"
+                loading="lazy"
+                decoding="async"
+                alt=""
+              />
+              <div class="return-name">
+                <span class="card-kind">Human composting</span>
+                <h3>
+                  <a class="return-link" href="services.html#transformation"
+                    >Soil transformation<span aria-hidden="true">→</span></a
+                  >
+                </h3>
+              </div>
               <p>
                 Over a matter of weeks, in a contained environment, a body
                 becomes nutrient-rich soil. That soil can come home to your
                 family, or stay here to feed the forest. Available today through
                 our licensed partners.
               </p>
-            </a>
-            <a class="card rise rise--2 card-link" href="services.html#tree">
-              <span class="card-kind">Add on to any</span>
-              <h3>MEMORIAL TREE</h3>
+            </li>
+            <li class="return-option">
+              <img
+                class="return-portrait"
+                src="assets/photos/returns/oak.jpg"
+                width="420"
+                height="504"
+                loading="lazy"
+                decoding="async"
+                alt=""
+              />
+              <div class="return-name">
+                <span class="card-kind">Add on to any</span>
+                <h3>
+                  <a class="return-link" href="services.html#tree"
+                    >MEMORIAL TREE<span aria-hidden="true">→</span></a
+                  >
+                </h3>
+              </div>
               <p>
                 A living, breathing landmark for your loved one — a legacy tree
                 planted on the land with them. A devotion of growth, connection,
                 giving back and remembrance.
               </p>
-            </a>
-            <a class="card card-link rise" href="services.html#cremation"
-              ><span class="card-kind">Community Conservation</span>
-              <h3>Cremains Placement</h3>
+            </li>
+            <li class="return-option">
+              <img
+                class="return-portrait"
+                src="assets/photos/returns/snowdrops.jpg"
+                width="420"
+                height="504"
+                loading="lazy"
+                decoding="async"
+                alt=""
+              />
+              <div class="return-name">
+                <span class="card-kind">Community Conservation</span>
+                <h3>
+                  <a class="return-link" href="services.html#cremation"
+                    >Cremains Placement<span aria-hidden="true">→</span></a
+                  >
+                </h3>
+              </div>
               <p>
                 Let your loved one, whom is cremated, have a forever home
                 amongst our community. Spread their ashes in our cremation
                 conservation areas, or through tree pod burial (aka our memorial
                 tree offering). Cremation services are not currently offered
                 here, yet we can support you in finding a place that can.
-              </p></a
-            >
-          </div>
+              </p>
+            </li>
+          </ul>
 
-          <p class="stack-top rise rise--3">
+          <p class="return-pricing">
             Prices and what each one covers are on the
             <a class="textlink" href="services.html">services page</a>.
           </p>
