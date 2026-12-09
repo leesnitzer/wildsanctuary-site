@@ -49,6 +49,7 @@ _Family Fern (Unsplash)_
 371 KB · CC0 1.0 · wikimedia · by Annie Spratt anniespratt  
 _Crunchy Fern (Unsplash)_  
 <https://commons.wikimedia.org/w/index.php?curid=61820369>  
+The Our Vision section uses `fern-detail-840.jpg`, a resized copy.
 
 **`mossy-rocky-ground.jpg`** — Forest floor, real and unstyled  
 758 KB · CC0 1.0 · wikimedia · by Marcus T. V. Stassinopolus  
