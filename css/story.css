@@ -425,14 +425,79 @@
   align-items: start;
 }
 .home-vision .vision-status {
+  position: relative;
+  isolation: isolate;
   margin: 0;
-  padding: 24px;
-  border-left: 0;
-  border-top: 2px solid var(--green-dark);
-  background: rgba(226, 208, 170, 0.32);
+  padding: 28px;
+  border: 1px solid rgba(70, 49, 28, 0.14);
+  border-radius: 8px;
+  background:
+    radial-gradient(
+      ellipse at 0% 0%,
+      rgba(255, 249, 233, 0.95),
+      rgba(255, 249, 233, 0) 72%
+    ),
+    linear-gradient(
+      145deg,
+      rgba(226, 208, 170, 0.16),
+      rgba(226, 208, 170, 0.62)
+    );
+  background-color: var(--cream-light);
+  box-shadow:
+    0 18px 30px -22px rgba(70, 49, 28, 0.35),
+    0 3px 8px -5px rgba(70, 49, 28, 0.16),
+    inset 0 1px 0 rgba(255, 249, 233, 0.9);
+}
+.vision-status::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: url('../assets/textures/forest-grain.svg') repeat;
+  background-size: 180px 180px;
+  opacity: 0.18;
+  mix-blend-mode: multiply;
+  pointer-events: none;
 }
 .vision-status h3 {
   font-weight: 600;
+}
+.vision-status h3::before {
+  content: '';
+  display: block;
+  width: 40px;
+  height: 3px;
+  margin-bottom: 16px;
+  border-radius: 2px;
+  background: var(--green-dark);
+}
+.vision-status > p:last-child {
+  margin-top: 24px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(54, 71, 44, 0.2);
+}
+.vision-status .textlink {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 44px;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  line-height: 1.4;
+  text-decoration: none;
+}
+.vision-status .textlink span {
+  text-decoration: underline;
+  text-underline-offset: 0.23em;
+  text-decoration-thickness: 1px;
+}
+.vision-status .textlink:hover {
+  color: var(--brown-dark);
+}
+.vision-status .textlink svg {
+  flex: 0 0 22px;
 }
 @media (max-width: 900px) {
   .vision-layout {
@@ -441,6 +506,9 @@
   }
   .vision-heading {
     margin-bottom: 24px;
+  }
+  .home-vision .vision-status {
+    padding: 24px;
   }
 }
 .home-conversation .btn-row {
