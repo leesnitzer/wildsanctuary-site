@@ -190,7 +190,7 @@ which is already a generation down from whatever Nikki shot.
 
 ## Four ways to return
 
-The homepage uses resized or cropped copies of these CC0 photographs from the library above.
+The homepage uses the sunlit moss photograph. The other files in this folder are alternate crops from the same CC0 library.
 
 - `returns/sunlit-moss-*` comes from `forest-floor/moss-mushroom-backlit.jpg` by Michael Fertig.
 - `returns/leaf-litter.jpg` comes from `forest-floor/leaf-litter-with-stones.jpg` by Timothy Meinberg.
