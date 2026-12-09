@@ -1757,6 +1757,28 @@ blockquote {
   }
 }
 
+/* Equal link padding keeps the desktop labels compact and evenly spaced. */
+@media (min-width: 1100px) {
+  .nav-links {
+    gap: 0;
+  }
+  .nav-links > li > a {
+    padding-inline: 8px;
+  }
+  .nav-group {
+    gap: 0;
+  }
+  .nav-links > .nav-group > a {
+    padding-inline-end: 2px;
+  }
+  .subnav-toggle {
+    width: 24px;
+  }
+  .subnav {
+    left: -12px;
+  }
+}
+
 /* Collapsed navigation through tablet widths. */
 @media (max-width: 1099px) {
   :root {
