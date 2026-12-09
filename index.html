@@ -35,7 +35,7 @@
       rel="stylesheet"
     />
     <link rel="stylesheet" href="css/styles.css?v=5c85ee88" />
-    <link rel="stylesheet" href="css/story.css?v=40e934f3" />
+    <link rel="stylesheet" href="css/story.css?v=cf1692c8" />
 
     <!-- Sets the flag that gates .rise's opacity: 0 start state. Inline and
        render-blocking on purpose: if the scroll reveals were hidden by default
@@ -279,32 +279,18 @@
 
       <section
         class="band band--paper home-vision"
+        id="vision"
         aria-labelledby="vision-title"
       >
         <div class="wrap">
-          <div class="grid grid--split">
-            <div class="rise">
-              <p class="eyebrow">Our Vision</p>
-              <h2 id="vision-title">
-                Forests that hold both the living and the returned
-              </h2>
-
-              <div class="notice stack-top">
-                <h3>We do not own the land yet</h3>
-                <p>
-                  We would rather say that plainly than imply more than is true.
-                  Soil transformation is available now through licensed
-                  partners. Natural burial, memorial trees, and cremation
-                  gardens are planned once the land is secured and ready.
-                </p>
-                <p>
-                  <a class="textlink" href="about.html#status"
-                    >Read exactly where we are</a
-                  >
-                </p>
-              </div>
-            </div>
-            <div class="prose rise rise--1">
+          <header class="head vision-heading">
+            <p class="eyebrow">Our Vision</p>
+            <h2 id="vision-title">
+              Forests that hold both the living and the returned
+            </h2>
+          </header>
+          <div class="vision-layout">
+            <div class="prose vision-copy">
               <p>
                 Wild Sanctuary is place to come in the living, and return back
                 to the Earth once one has transitioned.
@@ -325,6 +311,23 @@
                 the nature we are.
               </p>
             </div>
+            <aside
+              class="notice vision-status"
+              aria-labelledby="vision-status-title"
+            >
+              <h3 id="vision-status-title">We do not own the land yet</h3>
+              <p>
+                We would rather say that plainly than imply more than is true.
+                Soil transformation is available now through licensed partners.
+                Natural burial, memorial trees, and cremation gardens are
+                planned once the land is secured and ready.
+              </p>
+              <p>
+                <a class="textlink" href="about.html#status"
+                  >Read exactly where we are</a
+                >
+              </p>
+            </aside>
           </div>
         </div>
       </section>

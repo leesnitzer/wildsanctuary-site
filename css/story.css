@@ -403,8 +403,45 @@
   }
 }
 
-.home-vision .notice {
-  background: var(--cream-dark);
+/* Section headings lead the reading flow with a clearer weight. */
+.hero--connected ~ .band h2 {
+  font-weight: 600;
+}
+.hero--connected ~ .band .eyebrow {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+}
+.vision-heading {
+  margin-bottom: 32px;
+}
+.vision-heading h2 {
+  max-width: 30ch;
+}
+.vision-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.55fr) minmax(280px, 0.95fr);
+  gap: 48px;
+  align-items: start;
+}
+.home-vision .vision-status {
+  margin: 0;
+  padding: 24px;
+  border-left: 0;
+  border-top: 2px solid var(--green-dark);
+  background: rgba(226, 208, 170, 0.32);
+}
+.vision-status h3 {
+  font-weight: 600;
+}
+@media (max-width: 900px) {
+  .vision-layout {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 24px;
+  }
+  .vision-heading {
+    margin-bottom: 24px;
+  }
 }
 .home-conversation .btn-row {
   gap: var(--s2) var(--s4);
