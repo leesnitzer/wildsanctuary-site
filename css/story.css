@@ -441,11 +441,18 @@
   text-wrap: pretty;
 }
 .vision-fern {
+  /* Two overlapping fades follow the curl and let the cream show through. */
+  --fern-feather:
+    #000 48%, rgb(0 0 0 / 90%) 61%, rgb(0 0 0 / 30%) 82%, transparent 100%;
+  --fern-mask:
+    radial-gradient(ellipse 46% 43% at 46% 57%, var(--fern-feather)),
+    radial-gradient(ellipse 38% 45% at 62% 45%, var(--fern-feather));
   grid-area: fern;
   align-self: stretch;
   position: relative;
   overflow: hidden;
-  background: var(--green-dark);
+  -webkit-mask-image: var(--fern-mask);
+  mask-image: var(--fern-mask);
 }
 .vision-fern img {
   position: absolute;
