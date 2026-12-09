@@ -471,20 +471,42 @@
       });
   }
 
-  /* Decorative sunlight rests off screen and respects reduced motion. */
+  /* Wait for the canopy before opening; rest off screen and respect reduced motion. */
   function forestMotion() {
     var stage = document.querySelector('.hero-stage');
     if (!stage) return;
 
     var preference = window.matchMedia('(prefers-reduced-motion: reduce)');
+    var imageSource = document.querySelector('[data-forest-image]');
+    var imageReady = !imageSource;
     var inView = true;
 
     function update() {
-      stage.classList.toggle('forest-motion-ready', !preference.matches);
+      stage.classList.toggle(
+        'forest-motion-ready',
+        imageReady && !preference.matches,
+      );
       stage.classList.toggle(
         'forest-motion-paused',
         !inView || document.hidden,
       );
+    }
+
+    function imageLoaded() {
+      imageReady = true;
+      update();
+    }
+
+    if (imageSource) {
+      var canopy = new Image();
+      if (typeof canopy.decode !== 'function') {
+        canopy.onload = imageLoaded;
+        canopy.onerror = imageLoaded;
+      }
+      canopy.src = imageSource.href;
+      if (typeof canopy.decode === 'function') {
+        canopy.decode().then(imageLoaded, imageLoaded);
+      }
     }
 
     preference.addEventListener('change', update);

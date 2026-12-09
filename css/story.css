@@ -15,6 +15,7 @@
   background: var(--green-dark);
 }
 .hero--connected .hero-forest {
+  --forest-opening-scale: 1.012;
   inset: -12px;
   background-position: center 46%;
   filter: blur(1.5px) saturate(0.92) brightness(1.06);
@@ -123,8 +124,18 @@
     --forest-fade: 128px;
   }
   .hero--connected .hero-forest {
+    --forest-opening-scale: 1.025;
     background-position: 58% center;
     filter: blur(1px) saturate(0.92) brightness(1.06);
+  }
+  .hero--connected .hero-forest::after {
+    --dappled-light:
+      radial-gradient(ellipse 16% 11% at 13% 19%, #000 22%, transparent 74%),
+      radial-gradient(ellipse 11% 7% at 29% 24%, #000 20%, transparent 74%),
+      radial-gradient(ellipse 15% 10% at 84% 22%, #000 22%, transparent 74%),
+      radial-gradient(ellipse 10% 7% at 94% 32%, #000 18%, transparent 74%),
+      radial-gradient(ellipse 16% 9% at 16% 73%, #000 20%, transparent 76%),
+      radial-gradient(ellipse 13% 8% at 74% 78%, #000 20%, transparent 74%);
   }
   .hero--connected .hero-inner {
     padding-block: 64px 160px;
@@ -146,7 +157,7 @@
 }
 @keyframes forest-opening {
   from {
-    transform: scale(1.012);
+    transform: scale(var(--forest-opening-scale));
   }
   to {
     transform: scale(1);
