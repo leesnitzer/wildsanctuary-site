@@ -423,12 +423,11 @@
 .vision-layout {
   display: grid;
   grid-template-columns: minmax(0, 1.45fr) minmax(24.5rem, 1fr);
-  grid-template-areas: 'heading founder' 'copy status';
+  grid-template-areas: 'heading heading' 'copy status';
   gap: clamp(24px, 2.2vw, 32px) clamp(32px, 4vw, 48px);
 }
 .vision-heading {
   grid-area: heading;
-  align-self: center;
 }
 .vision-heading .eyebrow {
   margin-bottom: 12px;
@@ -446,38 +445,6 @@
 .vision-copy {
   grid-area: copy;
   max-width: 54ch;
-}
-.vision-founder {
-  grid-area: founder;
-  align-self: center;
-  display: flex;
-  align-items: center;
-  gap: clamp(16px, 1.8vw, 24px);
-}
-.vision-founder img {
-  width: clamp(112px, 12vw, 166px);
-  height: auto;
-  border-radius: 2px;
-}
-.vision-founder figcaption {
-  color: var(--brown-light);
-  font-size: 0.875rem;
-  line-height: 1.45;
-}
-.vision-founder figcaption::before {
-  content: '';
-  display: block;
-  width: 34px;
-  height: 39px;
-  margin-bottom: 8px;
-  background: url('../assets/brand/nikki-hands-roots-terracotta.png') center /
-    contain no-repeat;
-}
-.vision-founder-name {
-  display: block;
-  color: var(--green-dark);
-  font-size: 1.125rem;
-  font-weight: 600;
 }
 .home-vision .vision-status {
   grid-area: status;
@@ -556,6 +523,23 @@
   flex: 0 0 22px;
 }
 @media (min-width: 1024px) {
+  .vision-heading {
+    text-align: center;
+  }
+  .vision-heading .eyebrow {
+    justify-content: center;
+  }
+  .vision-heading .eyebrow::before {
+    display: none;
+  }
+  .vision-heading h2 {
+    max-width: none;
+  }
+  .vision-opening {
+    max-width: 46ch;
+    margin-inline: auto;
+    text-wrap: balance;
+  }
   .vision-copy {
     display: flex;
     flex-direction: column;
@@ -573,29 +557,11 @@
   .vision-layout {
     max-width: 45rem;
     grid-template-columns: minmax(0, 1fr);
-    grid-template-areas: 'heading' 'founder' 'copy' 'status';
+    grid-template-areas: 'heading' 'copy' 'status';
     gap: 24px;
   }
   .vision-copy {
     max-width: var(--measure);
-  }
-  .vision-founder img {
-    width: 68px;
-  }
-  .vision-founder figcaption {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
-    column-gap: 12px;
-  }
-  .vision-founder figcaption::before {
-    grid-area: 1 / 2 / 3 / 3;
-    align-self: center;
-    width: 26px;
-    height: 30px;
-    margin: 0;
-  }
-  .vision-founder figcaption span {
-    grid-column: 1;
   }
   .home-vision .vision-status {
     padding: 24px;

@@ -168,7 +168,6 @@ _White-tailed Deer track from the piedmont region of North Carolina_
 _Nikki Seward among high-desert sagebrush at golden hour_
 Source: the "Meet Our Founder" slide (page 7) of **WSC The Bones Deck**, Canva design
 `DAGys7Gx81g`. Exported at 3840×2160 and cropped to 4:5 around the photo frame.
-The homepage uses a 480×600 copy of this portrait, `people/nikki-seward-480.jpg`.
 
 This one sits outside the CC0 rule at the top of this file, deliberately: it is the
 client's own image of a real person, so there is no licence to honour and no attribution
