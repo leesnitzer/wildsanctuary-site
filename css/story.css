@@ -499,6 +499,23 @@
 .vision-status .textlink svg {
   flex: 0 0 22px;
 }
+@media (min-width: 901px) {
+  .vision-layout {
+    align-items: stretch;
+  }
+  .vision-copy {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .home-vision .vision-status {
+    padding-block: 24px;
+  }
+  .vision-status > p:last-child {
+    margin-top: 16px;
+    padding-top: 12px;
+  }
+}
 @media (max-width: 900px) {
   .vision-layout {
     grid-template-columns: minmax(0, 1fr);
