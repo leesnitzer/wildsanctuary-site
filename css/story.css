@@ -200,24 +200,32 @@
   scroll-margin-top: 120px;
 }
 .pathway {
-  --pathway-surface: var(--cream-dark);
-  --pathway-ink: var(--green-dark);
-  --pathway-rule: var(--rule);
+  --pathway-surface: var(--green-dark);
+  --pathway-ink: var(--cream-light);
+  --pathway-rule: rgba(255, 249, 233, 0.24);
+  --pathway-shadow:
+    0 18px 32px -22px rgba(24, 36, 20, 0.5),
+    0 5px 12px -8px rgba(24, 36, 20, 0.22);
+  position: relative;
+  isolation: isolate;
   display: flex;
   flex-direction: column;
   min-width: 0;
   border-radius: 8px;
   background: var(--pathway-surface);
   color: var(--pathway-ink);
-  box-shadow: inset 0 0 0 1px var(--pathway-rule);
+  box-shadow: var(--pathway-shadow);
 }
-.pathway--immediate {
-  --pathway-surface: var(--green-dark);
-  --pathway-ink: var(--cream-light);
-  --pathway-rule: var(--rule-dark);
-}
-.pathway--experience {
-  --pathway-surface: var(--cream-light);
+.pathway::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border-radius: inherit;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 249, 233, 0.2),
+    inset 0 0 0 1px rgba(255, 249, 233, 0.12);
+  pointer-events: none;
 }
 .pathway-media {
   position: relative;
@@ -236,6 +244,17 @@
   transform: scale(1.025);
   transition: transform 300ms var(--ease-out);
 }
+.pathway-media::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(54, 71, 44, 0) 55%,
+    rgba(54, 71, 44, 0.65) 100%
+  );
+  pointer-events: none;
+}
 .pathway--immediate .pathway-media img {
   object-position: center 45%;
 }
@@ -243,10 +262,34 @@
   object-position: center 72%;
 }
 .pathway-content {
+  position: relative;
+  isolation: isolate;
   display: flex;
   flex-direction: column;
   flex: 1;
   padding: 28px;
+  border-radius: 0 0 8px 8px;
+  background:
+    radial-gradient(
+      ellipse at 0% 0%,
+      rgba(124, 139, 111, 0.24),
+      rgba(124, 139, 111, 0) 70%
+    ),
+    linear-gradient(145deg, rgba(24, 36, 20, 0), rgba(24, 36, 20, 0.28));
+  background-color: var(--pathway-surface);
+}
+/* A quiet, seamless grain gives the green a tactile surface. */
+.pathway-content::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: url('../assets/textures/forest-grain.svg') repeat;
+  background-size: 180px 180px;
+  opacity: 0.22;
+  mix-blend-mode: soft-light;
+  pointer-events: none;
 }
 .pathway h2 {
   margin-bottom: 16px;
@@ -285,7 +328,10 @@
 }
 .pathway:focus-visible {
   outline: 2px solid var(--terracotta-dark);
-  outline-offset: 5px;
+  outline-offset: 4px;
+  box-shadow:
+    0 0 0 4px var(--cream-light),
+    var(--pathway-shadow);
 }
 .pathway:focus-visible .pathway-action > span:first-child,
 .pathway:active .pathway-action > span:first-child {
@@ -320,8 +366,16 @@
     position: absolute;
     inset: 0;
   }
+  .pathway-media::after {
+    background: linear-gradient(
+      to right,
+      rgba(54, 71, 44, 0) 55%,
+      rgba(54, 71, 44, 0.65) 100%
+    );
+  }
   .pathway-content {
     min-width: 0;
+    border-radius: 0 8px 8px 0;
   }
 }
 @media (max-width: 599px) {
