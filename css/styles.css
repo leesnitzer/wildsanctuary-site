@@ -328,17 +328,12 @@ h3 + .prose {
   margin: 0;
   color: inherit;
 }
-/* Use the original mark's transparency to match the wordmark's brand ink. */
 .nav .brand-mark {
   display: block;
   flex: 0 0 auto;
   width: 36px;
   height: 52px;
-  background: currentColor;
-  -webkit-mask: url('../assets/brand/nikki-hands-roots.png') center / auto 108%
-    no-repeat;
-  mask: url('../assets/brand/nikki-hands-roots.png') center / auto 108%
-    no-repeat;
+  object-fit: contain;
 }
 .nav .brand-wordmark {
   font-weight: 500;

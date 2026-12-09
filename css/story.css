@@ -470,10 +470,8 @@
   width: 34px;
   height: 39px;
   margin-bottom: 8px;
-  background-color: var(--terracotta-dark);
-  -webkit-mask: url('../assets/brand/nikki-hands-roots.png') center / contain
-    no-repeat;
-  mask: url('../assets/brand/nikki-hands-roots.png') center / contain no-repeat;
+  background: url('../assets/brand/nikki-hands-roots-terracotta.png') center /
+    contain no-repeat;
 }
 .vision-founder-name {
   display: block;
