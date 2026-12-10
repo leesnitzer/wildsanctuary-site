@@ -1,7 +1,7 @@
 /* Wild Sanctuary — December 2026 brand system.
    Nunito carries the site; Crimson Pro is reserved for the tagline and quotes.
    Cream grounds, forest green, brown ink, and a sparing terracotta accent.
-   Existing soil-profile class names remain to preserve page structure. */
+*/
 :root {
   --cream-light: #fff9e9;
   --cream-dark: #e2d0aa;
@@ -755,90 +755,97 @@ h3 + .prose {
   height: 1px;
   background: var(--rule);
 }
-.scale-col {
-  position: relative;
-  height: 560px;
-  overflow: hidden;
-  background: var(--brown-dark);
-  border-radius: 8px 8px 46% 8px;
-}
-.scale-col::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: url('../assets/soil-profile.jpg') center / cover;
-  filter: brightness(0.5) saturate(0.5);
-}
-.layer {
-  position: relative;
-  height: var(--h);
-  display: flex;
-  align-items: flex-start;
-  padding: 7px 20px;
-  color: var(--cream-light);
-}
-.layer::after {
-  content: '';
-  position: absolute;
-  inset: 0;
-}
-.layer-name {
-  position: relative;
-  z-index: 1;
-  font-size: 0.75rem;
-  letter-spacing: 0.08em;
-  line-height: 1.4;
-  text-transform: uppercase;
-}
-.layer--litter {
-  color: var(--green-dark);
-}
-.layer--litter::after {
-  background: var(--cream-dark);
-}
-.layer--topsoil::after {
-  background: rgba(70, 49, 28, 0.8);
-}
-.layer--living::after {
-  background: var(--green-dark) url('../assets/roots.jpg') center / cover;
-  background-blend-mode: multiply;
-}
-.layer--sub::after {
-  background: rgba(70, 49, 28, 0.8);
-}
-.mark {
-  position: absolute;
-  z-index: 2;
-  left: 0;
-  right: 0;
-  top: var(--at);
-  display: flex;
-  align-items: center;
-  gap: 8px;
-}
-.mark::before {
-  content: '';
-  height: 1px;
-  flex: 1;
+.oak-study {
+  width: 100%;
+  max-width: 540px;
+  justify-self: center;
+  align-self: center;
+  container-type: inline-size;
   background: var(--cream-light);
 }
-.mark-label {
+.oak-drawing {
+  --label-space: clamp(92px, 22cqi, 116px);
+  --ground-level: 57.5%;
+  --six-foot-span: 37%;
+  position: relative;
+  margin: 0 var(--label-space) 16px 0;
+}
+.oak-drawing img {
+  width: 100%;
+  height: auto;
+  mix-blend-mode: multiply;
+  filter: contrast(1.07);
+}
+.oak-ruler {
+  position: absolute;
+  top: var(--ground-level);
+  left: 100%;
+  width: 1px;
+  height: var(--six-foot-span);
+  background: var(--green-light);
+}
+.oak-ruler::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 4px;
+  background: repeating-linear-gradient(
+    to bottom, var(--green-light) 0 1px, transparent 1px calc(100% / 6)
+  );
+}
+.oak-level {
+  position: absolute;
+  left: 100%;
+  top: var(--depth);
+  width: var(--label-space);
+  padding-left: 9px;
+  transform: translateY(-0.6em);
+  color: var(--terracotta-dark);
+  font-size: clamp(1rem, 4cqi, 1.3125rem);
+  font-weight: 700;
+  line-height: 1.2;
+  font-variant-numeric: tabular-nums;
+}
+.oak-level::before {
+  content: '';
+  position: absolute;
+  top: 0.6em;
+  right: calc(100% - 3px);
+  width: var(--tick, 16px);
+  border-top: 1px solid currentColor;
+}
+.oak-level small {
   display: block;
-  padding: 7px 12px;
-  border-radius: 20px 0 0 20px;
-  font-size: 0.75rem;
-  line-height: 1.4;
+  margin-top: 3px;
   color: var(--green-dark);
-  background: var(--cream-light);
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.25;
 }
-.mark--there .mark-label {
-  background: var(--cream-dark);
-}
-.scale-caption {
+.oak-level--ground {
+  --depth: var(--ground-level);
   color: var(--brown-light);
-  font-size: 0.8125rem;
-  margin-top: var(--s3);
-  line-height: 1.5;
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+.oak-level--natural {
+  --depth: calc(var(--ground-level) + var(--six-foot-span) * 3.5 / 6);
+  --tick: 30px;
+}
+.oak-level--conventional {
+  --depth: calc(var(--ground-level) + var(--six-foot-span));
+  --tick: 23px;
+}
+@container (max-width: 360px) {
+  .oak-drawing {
+    margin-bottom: 30px;
+  }
+  .oak-level--natural small {
+    position: absolute;
+    bottom: calc(100% + 2px);
+    inset-inline: 9px 0;
+    margin: 0;
+  }
 }
 .depths {
   list-style: none;
@@ -1987,9 +1994,6 @@ blockquote {
   .profile,
   .visit-layout {
     gap: var(--s4);
-  }
-  .scale-col {
-    height: 440px;
   }
   .depths li {
     grid-template-columns: 48px 1fr;

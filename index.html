@@ -34,7 +34,7 @@
       href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;500;600&amp;family=Crimson+Pro:ital,wght@0,400;1,300&amp;display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="css/styles.css?v=7024f0f1" />
+    <link rel="stylesheet" href="css/styles.css?v=5171f3d0" />
     <link rel="stylesheet" href="css/story.css?v=f2752363" />
 
     <!-- Sets the flag that gates .rise's opacity: 0 start state. Inline and
@@ -448,40 +448,30 @@
 
       <!-- SIGNATURE: the depth scale. This is the argument of the whole site. -->
       <section
+        id="forest-floor"
         class="band band--humus band--seam"
         aria-labelledby="depth-title"
       >
         <div class="wrap profile">
-          <figure class="scale">
-            <p class="surface surface--profile">the forest floor</p>
-            <div
-              class="scale-col"
-              role="img"
-              aria-label="A cross-section of ground from the surface to eight feet down. The top four feet hold leaf litter, topsoil, and the root and fungal zone. Below four feet is subsoil, where little biological activity happens. Natural burial sits at approximately three and a half feet, inside the living layer. Conventional burial sits at six feet, below it."
-            >
-              <div class="layer layer--litter" style="--h: 6.25%">
-                <span class="layer-name">Leaf litter</span>
-              </div>
-              <div class="layer layer--topsoil" style="--h: 18.75%">
-                <span class="layer-name">Topsoil</span>
-              </div>
-              <div class="layer layer--living" style="--h: 25%">
-                <span class="layer-name">Roots &amp; fungi</span>
-              </div>
-              <div class="layer layer--sub" style="--h: 50%">
-                <span class="layer-name">Subsoil</span>
-              </div>
-
-              <p class="mark mark--here" style="--at: 43.75%">
-                <span class="mark-label"
-                  ><span>~3.5 ft — natural burial</span></span
-                >
-              </p>
-              <p class="mark mark--there" style="--at: 75%">
-                <span class="mark-label"
-                  ><span>6 ft — vault &amp; embalming</span></span
-                >
-              </p>
+          <figure class="scale oak-study">
+            <figcaption class="surface">The forest floor</figcaption>
+            <div class="oak-drawing">
+              <img
+                src="assets/photos/forest-floor/oak-and-roots.jpg"
+                width="940"
+                height="1174"
+                loading="lazy"
+                decoding="async"
+                alt="Pencil sketch of a mature oak with a full canopy. Its trunk flows into tapering roots among fallen leaves, soil, and stones."
+              />
+              <span class="oak-ruler" aria-hidden="true"></span>
+              <span class="oak-level oak-level--ground">Ground level</span>
+              <span class="oak-level oak-level--natural">
+                ~3½ ft <small>Natural burial</small>
+              </span>
+              <span class="oak-level oak-level--conventional">
+                6 ft <small>Conventional burial</small>
+              </span>
             </div>
           </figure>
 
