@@ -744,9 +744,10 @@ h3 + .prose {
   align-items: center;
   gap: var(--s2);
   margin-bottom: var(--s3);
-  font-size: 0.75rem;
-  font-weight: 400;
-  letter-spacing: 0.14em;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
 }
 .surface::after {
@@ -759,7 +760,6 @@ h3 + .prose {
   width: 100%;
   max-width: 540px;
   justify-self: center;
-  align-self: center;
   container-type: inline-size;
   background: var(--cream-light);
 }
@@ -854,6 +854,7 @@ h3 + .prose {
 .depths li {
   display: grid;
   grid-template-columns: 60px 1fr;
+  align-items: baseline;
   gap: var(--s3);
   padding-block: var(--s3);
   border-top: 1px solid var(--rule);
